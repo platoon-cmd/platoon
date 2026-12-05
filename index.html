@@ -270,7 +270,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .kn,.tr .n,.pd,.dv,.bv,.bx span,.until{font-variant-numeric:tabular-nums}
 
 /* polish: KPI row is 4-up or 2×2, never 3 + an orphan */
-.kp{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kp{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 @media (max-width:1360px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* polish: loading skeleton in the shape of the page */
@@ -1110,7 +1110,7 @@ var KI = {
 KI['Найбільше на локації'] = KI['Найбільше чергувань']; KI['Вільних локацій'] = KI['Локацій задіяно'];
 // One-line cards (icon, number, label and note side by side) on every tab.
 function kpis(list) {
-  return '<div class="kp sm">' + list.map(function (k) {
+  return '<div class="kp sm" style="--n:' + list.length + '">' + list.map(function (k) {
     return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || I_FLAG, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
   }).join('') + '</div>';
 }
@@ -1227,14 +1227,11 @@ function vWeek(c) {
     sum('На постах', function (d, i) { return pf ? on[i].spp[pf - 1] : on[i].n; }) + '</tfoot></table></div></section>';
   return ['Розклад', html];
 }
-// Birthday strip and the four cards for day D, over both the day and the week view.
+// Birthday strip and the two cards for day D, over both the day and the week view.
 function dayKpis(c, D) {
-  var dd = postsOn(D), aw = absOn(D, c), act = c.locs.filter(function (l) { return l.active; });
-  var used = act.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).length;
+  var aw = absOn(D, c);
   return bdStrip(c) + kpis([
     ['В наявності', 'kn', c.act.length - aw.length, 'за списком ' + c.act.length],
-    ['Людей на постах', 'kn ok', dd.n, 'взводи ' + dd.spp.join(' · ')],
-    ['Локацій задіяно', 'kn', used, 'з ' + act.length + ' у довіднику'],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
   ]);
 }
