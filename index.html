@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Platoon</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&amp;display=swap">
 <style>
 :root{--bg:#060606;--sb:#0B0B0C;--card:#0E0E0F;--dlg:#121213;--line:rgba(255,255,255,.09);--ac:#F2AF00;--ac-ink:#0A0A0A}
-body{margin:0;background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color:#F5F5F4;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);font-family:'Rubik',system-ui,sans-serif;color:#F5F5F4;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 .btn:hover{background:rgba(255,255,255,.1)}.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6;cursor:default;border-color:rgba(242,175,0,.45);color:var(--ac)}
 .fi::placeholder{color:rgba(245,245,244,.6)}
-.dpk input{color:transparent}.dpk input::-webkit-datetime-edit{color:transparent}.dpk .dv{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:400 14px/1 'IBM Plex Sans',system-ui,sans-serif;color:#F5F5F4;pointer-events:none}
+.dpk input{color:transparent}.dpk input::-webkit-datetime-edit{color:transparent}.dpk .dv{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:400 14px/1 'Rubik',system-ui,sans-serif;color:#F5F5F4;pointer-events:none}
 .btn.sq{width:44px;padding:0;justify-content:center}
 .ct{display:flex;flex-direction:column;gap:16px;padding:20px 28px 40px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 .kc{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
 .ki{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#F5F5F4;color:#0A0A0A;margin-bottom:10px}
 .kl{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(245,245,244,.72)}
-.kn{font:500 36px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.05em;line-height:1.1}
+.kn{font:500 36px 'Rubik',system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1}
 .ks{font-size:13px;color:rgba(245,245,244,.62)}
 .rw{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .ch{flex:999 1 520px;min-width:0;padding:20px}
@@ -53,17 +53,17 @@ button{font:inherit;color:inherit}
 .bc:hover{background:rgba(255,255,255,.05)}
 .bc.sel{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .bc i{display:block;width:100%;max-width:44px;margin:0 auto}
-.bc .bv{display:block;margin:0 auto 4px;font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:rgba(245,245,244,.85)}
+.bc .bv{display:block;margin:0 auto 4px;font:500 12px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.85)}
 .bc.nx::before{content:'';position:absolute;left:-4px;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.3)}
 .bc i:first-child{border-radius:3px 3px 0 0}
 .bc.fut{opacity:.5}
 .bx{display:flex;gap:8px;margin-top:8px}
-.bx span{flex:1 1 0;min-width:0;text-align:center;font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:rgba(245,245,244,.78)}
+.bx span{flex:1 1 0;min-width:0;text-align:center;font:500 12px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.78)}
 .bx span.td{color:var(--ac);font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:rgba(245,245,244,.72)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .q1{background:#F2F2F2}.q2{background:#B5B5B5}.q3{background:#7A7A7A}
-.bd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',ui-monospace,monospace;color:#050505;flex:none}
+.bd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px 'Rubik',system-ui,sans-serif;color:#050505;flex:none}
 .p1{background:#F2F2F2}.p2{background:#B5B5B5}.p3{background:#7A7A7A}
 .ar{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px}
 .ar:first-of-type{border-top:0}
@@ -74,12 +74,12 @@ button{font:inherit;color:inherit}
 .tb-t{display:flex;flex-direction:column;gap:2px}
 .tb-t span{font-size:13px;color:rgba(245,245,244,.62)}
 .tb-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.fi{height:44px;width:220px;max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F5F5F4;padding:0 14px;font:400 14px 'IBM Plex Sans',system-ui,sans-serif}
+.fi{height:44px;width:220px;max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F5F5F4;padding:0 14px;font:400 14px 'Rubik',system-ui,sans-serif}
 .tw{overflow-x:auto}
 .tr{display:grid;grid-template-columns:200px minmax(280px,1fr) 64px;gap:16px;align-items:center;min-width:560px;padding:12px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .tr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .tr b{font-weight:500;font-size:14px}
-.tr .n{text-align:right;font:500 15px 'IBM Plex Mono',ui-monospace,monospace}
+.tr .n{text-align:right;font:500 15px 'Rubik',system-ui,sans-serif}
 .tr .n.z{color:rgba(245,245,244,.58)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;font-size:13px;font-weight:500}
@@ -121,11 +121,11 @@ button{font:inherit;color:inherit}
 .dy.sel{box-shadow:inset 0 0 0 1.5px #F5F5F4}
 .dy.fut .dv,.dy.fut .dp{opacity:.6}
 .dt{display:flex;justify-content:space-between;align-items:baseline}
-.dn{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:rgba(245,245,244,.78)}
+.dn{font:500 12px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.78)}
 .dy.td .dn{color:#F5F5F4;font-weight:600}
-.dw{font:600 10px 'IBM Plex Mono',ui-monospace,monospace;color:#F5A25D}
-.dv{font:500 20px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.04em}
-.dp{display:flex;gap:6px;font:600 10px 'IBM Plex Mono',ui-monospace,monospace}
+.dw{font:600 10px 'Rubik',system-ui,sans-serif;color:#F5A25D}
+.dv{font:500 20px 'Rubik',system-ui,sans-serif;letter-spacing:-.01em}
+.dp{display:flex;gap:6px;font:600 10px 'Rubik',system-ui,sans-serif}
 .dp .m1{color:#F2F2F2}.dp .m2{color:#B5B5B5}.dp .m3{color:#7A7A7A}
 .sh{display:flex;align-items:center;gap:10px}
 .sh .bd{flex:none}
@@ -135,16 +135,16 @@ button{font:inherit;color:inherit}
 .pr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .pr.g,.rr.g{border-top:1px solid rgba(255,255,255,.1);font-weight:600;color:#f5f5f4}
 .pn{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
-.pd{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;text-align:right}
+.pd{font:500 15px 'Rubik',system-ui,sans-serif;text-align:right}
 .mb{height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
 .mb i{display:block;height:100%;border-radius:4px;background:#F5F5F4}
 .wlc{font-size:13px;color:rgba(245,245,244,.72)}
 .rr{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1.4fr) 56px;gap:16px;align-items:center;min-width:520px;padding:10px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .rr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
-.sel2{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#F5F5F4;padding:0 10px;font:400 14px 'IBM Plex Sans',system-ui,sans-serif;color-scheme:dark}
+.sel2{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#F5F5F4;padding:0 10px;font:400 14px 'Rubik',system-ui,sans-serif;color-scheme:dark}
 .tag.ok{background:rgba(52,211,153,.18);color:#3EE6A6}
 .tag.po{background:rgba(80,150,255,.2);color:#6FA8FF}
-.xr{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:rgba(245,245,244,.85);cursor:pointer;font:500 12px 'IBM Plex Sans',system-ui,sans-serif}
+.xr{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:rgba(245,245,244,.85);cursor:pointer;font:500 12px 'Rubik',system-ui,sans-serif}
 .xr:hover{background:rgba(255,255,255,.08);color:#F5F5F4}
 .xr.cf{width:auto;padding:0 10px;color:#F28B82}
 .add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -175,16 +175,22 @@ button{font:inherit;color:inherit}
 .dh h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
 .lead{margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(245,245,244,.62)}
 .fl{display:block;margin:16px 4px 8px;font-size:13px;font-weight:500;color:rgba(245,245,244,.72)}
-/* site build: sign-in card; «Вийти» only there, hidden on the sign-in screen with the export button */
+.fln{font-weight:400;color:rgba(245,245,244,.45)}
+.nts{display:grid;gap:6px}
+.nt{display:grid;grid-template-columns:minmax(72px,auto) 1fr;align-items:center;gap:10px;font-size:14px}
+.nt .fi{width:auto;min-width:0}
+.nt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wnn .wnt,.chip.wnn{text-decoration:underline dotted rgba(245,245,244,.45);text-underline-offset:3px}
+/* site build: sign-in card; «Вийти» is hidden on the sign-in screen with the export button */
 .lgn{max-width:420px;padding:4px 16px 16px}.whr{display:flex;gap:8px}.whr .fi{flex:1;width:auto}.lgn .err{margin-top:10px}
-.lo{display:none}.remote .lo{display:inline-flex}
+
 /* «Вийти» sits with the logo: bottom of the sidebar on desktop, right end of the top bar on phones */
 .sb .lo{margin-top:auto;align-self:flex-start}@media (max-width:1100px){.sb .lo{margin:0 0 0 auto;align-self:center}}.login .hr{display:none}
 .login .hd,.login .sb{display:none}.login .ct{min-height:100vh;min-height:100dvh;justify-content:center;align-items:center}
 .lgn{width:100%;padding:28px 24px 24px}.lgn .logo{display:block;height:34px;width:auto;color:var(--ac);margin:0 0 22px}
 .pww{position:relative;flex:1;display:flex;min-width:0}.pww .fi{flex:1;width:auto;min-width:0;padding-right:48px}.whr .btn{flex:none}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(245,245,244,.64);cursor:pointer}
-/* IBM Plex draws the password dot (●) very large; the system font has the usual small one */
+/* Rubik draws the password dot (●) very large; the system font has the usual small one */
 .pww input[type=password]{font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:.06em}
 .eye:hover{color:#F5F5F4}.eye:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 /* copy-the-day icon beside the day title: quiet until hovered, a ✓ for a moment after copying */
@@ -207,6 +213,7 @@ button{font:inherit;color:inherit}
 .tg{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:6px;font-size:14px;cursor:pointer}
 .tg input{width:20px;height:20px;margin:0;accent-color:var(--ac);flex:none}
 .sum{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(242,175,0,.07);border:1px solid rgba(242,175,0,.24);font-size:14px;line-height:1.5}
+.sum.sure{background:rgba(242,175,0,.16);border-color:var(--ac)}
 .sum:empty{display:none}
 .acts{display:flex;gap:8px;margin-top:20px}
 .acts .btn{flex:1;justify-content:center;min-height:48px;border-radius:999px}
@@ -216,13 +223,14 @@ button{font:inherit;color:inherit}
 .pk:hover{border-color:rgba(255,255,255,.3)}
 .pk.on{border-color:#F5F5F4;background:rgba(255,255,255,.1)}
 .pk.off{opacity:.5;cursor:not-allowed}
+.pk.dim{opacity:.5}
 .pk:focus-within{outline:2px solid var(--ac);outline-offset:2px}
 .pn2{font-size:12px;font-weight:400;color:rgba(245,245,244,.62)}
 .pg{margin:16px 4px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.2em;font-weight:500;color:rgba(245,245,244,.6)}
 .plist{max-height:340px;overflow-y:auto;padding:6px;margin:0 -4px}
 .sr{display:flex;align-items:center;gap:8px}
 .sr .fi{flex:1;width:auto}
-.lnk{border:0;background:transparent;padding:0 6px;min-height:44px;color:rgba(245,245,244,.72);font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.lnk{border:0;background:transparent;padding:0 6px;min-height:44px;color:rgba(245,245,244,.72);font:500 13px 'Rubik',system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .tb-t{gap:4px}
 .tb-t .big{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.035em}
 .tb-t .dsub{font-size:15px;color:rgba(245,245,244,.72)}
@@ -230,7 +238,7 @@ button{font:inherit;color:inherit}
 .fi.dt{width:170px;color-scheme:dark}
 .cb{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .cb:hover{text-decoration:underline;text-underline-offset:3px}
-.until{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
+.until{font:500 12px 'Rubik',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
 .cxb.cf{width:auto;padding:0 9px;border-radius:999px;font-size:12px;color:#F28B82}
 @media (max-width:760px){.hd h1{font-size:22px}.tb-t h2.big{font-size:18px!important}}
 .btn{border-radius:999px}
@@ -242,11 +250,19 @@ button{font:inherit;color:inherit}
 .nvb{border-radius:999px}
 .xr{border-radius:999px}
 .dpk{position:relative;display:inline-flex;align-items:center;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
-.dpk input{width:176px;height:100%;border:0;border-radius:999px;background:transparent;color:#F5F5F4;padding:0 46px 0 18px;font:400 14px/1 'IBM Plex Sans',system-ui,sans-serif;color-scheme:dark;cursor:pointer}
+.dpk input{width:176px;height:100%;border:0;border-radius:999px;background:transparent;color:#F5F5F4;padding:0 46px 0 18px;font:400 14px/1 'Rubik',system-ui,sans-serif;color-scheme:dark;cursor:pointer}
 .dpk input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 .dpk svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:rgba(245,245,244,.8)}
 .dpk:focus-within{outline:2px solid var(--ac);outline-offset:2px}
 .ov.st .bk,.ov.st .dlg{animation:none}
+/* wide screens: the dialog as a panel on the right; the page makes room for it */
+.ov.side{left:auto;width:440px;padding:0;align-items:stretch;justify-content:stretch}
+.ov.side .dlg{max-width:none;max-height:none;height:100%;border-radius:0;border:0;border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:sideIn .25s cubic-bezier(.32,.72,0,1)}
+.ov.side .plist{max-height:none;flex:1 1 auto;min-height:120px}
+.ov.side.st .dlg{animation:none}
+@keyframes sideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+body.panel .mn{margin-right:440px}
+body.panel .kp{grid-template-columns:repeat(2,minmax(0,1fr))}body.panel .wk .ln{width:112px;padding-left:16px}
 
 /* polish: browser surfaces */
 html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
@@ -303,6 +319,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 .pri:hover{background:#FFC21F}
 .pk.on{border-color:var(--ac);background:rgba(242,175,0,.08)}
+.pk.bz{border-color:rgba(111,168,232,.4);background:rgba(111,168,232,.1)}.pk.bz .pn2{color:#9CC4F0} /* already on another post that day */
 .dy.sel{box-shadow:inset 0 0 0 1.5px var(--ac)}
 .bc.sel{box-shadow:inset 0 0 0 1px rgba(242,175,0,.6)}
 .mb i{background:var(--ac)}
@@ -340,7 +357,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .hn{font-size:14px;font-weight:500}
 .hb{display:flex;height:14px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}
 .hb i{display:block;height:100%}
-.hc{text-align:right;font:500 15px 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.hc{text-align:right;font:500 15px 'Rubik',system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .hc.z{color:rgba(245,245,244,.45)}
 .hl.e .hn{color:rgba(245,245,244,.6);font-weight:400}
 .hp{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:rgba(245,245,244,.75)}
@@ -378,7 +395,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .rr .fc{display:flex;align-items:center;justify-content:center;gap:6px}
 .rr .fc.y{color:var(--ac)}
 .rr .fc.n{color:rgba(245,245,244,.38)}
-.rr .bdc{font:500 13px 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;color:rgba(245,245,244,.8);white-space:nowrap}
+.rr .bdc{font:500 13px 'Rubik',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(245,245,244,.8);white-space:nowrap}
 .rr .ml{display:none}
 @media (max-width:760px){
   .rr{grid-template-columns:auto auto auto minmax(0,1fr) 44px;min-width:0;gap:6px 14px}
@@ -389,7 +406,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
   .rr>:nth-child(5){grid-column:3;grid-row:3}
   .rr>:nth-child(6){grid-column:5;grid-row:1/4}
   .rr.h>:nth-child(n+2){display:none}
-  .rr .ml{display:inline;font:500 11px 'IBM Plex Sans',system-ui,sans-serif;color:rgba(245,245,244,.6)}
+  .rr .ml{display:inline;font:500 11px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.6)}
   .rr .fc{justify-content:flex-start;gap:4px}
 }
 /* roster delete: round outline button like the schedule +, set apart from the flags */
@@ -406,7 +423,7 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
   .rr>:nth-child(5){grid-column:3;grid-row:3}
   .rr>:nth-child(6){grid-column:5;grid-row:1/4}
   .rr.h>:nth-child(n+2){display:none}
-  .rr .ml{display:inline;font:500 11px 'IBM Plex Sans',system-ui,sans-serif;color:rgba(245,245,244,.6)}
+  .rr .ml{display:inline;font:500 11px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.6)}
   .rr .fc{justify-content:flex-start;gap:4px}
 }
 /* every schedule row the height of one with a person in it, empty ones included */
@@ -416,18 +433,18 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .kp.sm .ki{grid-area:i;margin:0}
 .kp.sm .kn{grid-area:n;font-size:28px;min-width:1.4ch}
 .kp.sm .kl{grid-area:l;align-self:end}
-.kp.sm .ks{grid-area:s;align-self:start;font-size:12px;line-height:1.35}
+.kp.sm .ks{grid-area:s;align-self:start;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one line in every card: text sits level and the cards keep their height; full text in the title */
 .bdr{padding:10px 16px;border-radius:14px}
 .bdr p{font-size:13px}
 .bdi{font-size:18px}
 /* «Повернути» inside the toast */
 .toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);border-radius:22px}.tub{flex:none}
-.tub{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.14);color:inherit;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;position:relative}
+.tub{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.14);color:inherit;font:600 13px 'Rubik',system-ui,sans-serif;cursor:pointer;position:relative}
 .tub::before{content:'';position:absolute;inset:-6px}
 .tub:hover{background:rgba(0,0,0,.22)}
 /* phone: compact cards one per row, so label and note have the full width */
 /* phones: 2×2 so the schedule shows on the first screen; number on top, icon right, label and note below */
-@media (max-width:760px){.kp.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp.sm .kc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n i' 'l l' 's s';row-gap:0;padding:10px 12px}.kp.sm .kn{font-size:24px;line-height:1.1}.kp.sm .ki{width:28px;height:28px;border-radius:8px;align-self:start}.kp.sm .ki svg{width:15px;height:15px}.kp.sm .kl{font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp.sm .ks{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:760px){.kp.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp.sm .kc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n i' 'l l' 's s';row-gap:0;padding:10px 12px}.kp.sm .kn{font-size:24px;line-height:1.1}.kp.sm .ki{width:28px;height:28px;border-radius:8px;align-self:start}.kp.sm .ki svg{width:15px;height:15px}.kp.sm .kl{font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp.sm .ks{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-height:0}}
 /* empty location: «нікого» already says it, so the 0 is hidden (column keeps its width) */
 .tr .n.z{visibility:hidden}
 /* stats day: platoon legend under the title, a thin gap between platoon segments so the greys read apart */
@@ -475,6 +492,88 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 /* menu tabs: no lime focus ring (re-render refocuses the tapped tab); keyboard focus shows as a tint */
 .nvb:focus-visible{outline:none}
 .nvb:not([aria-current]):focus-visible{background:rgba(255,255,255,.08)}
+/* week table (desktop) and the day strip (phones) */
+.wk{width:100%;border-collapse:collapse;table-layout:fixed}
+/* the week table fits the page instead of scrolling sideways, so its day row can stick to the top of the window */
+.tw.ww{overflow:visible}
+.wk thead th{position:sticky;top:var(--sbh,0);z-index:3;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.tbar .wqn{font-size:13px;color:rgba(245,245,244,.62)}
+.wahb{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.wahb svg{width:14px;height:14px;transition:transform .2s cubic-bezier(.23,1,.32,1)}.wahb[aria-expanded=true] svg{transform:rotate(90deg)}
+.wahb:hover{color:#F5F5F4}.wahb:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}body:not(.kb) .wahb:focus-visible{outline:none}
+/* hover a name: that person across the week; search: the matching names */
+.wk.qon .wn:not(.hit){opacity:.35}
+.wk .wn.whl,.wk.qon .wn.hit{opacity:1;background:rgba(242,175,0,.14);color:#F7C948}
+/* drag a name to another post cell */
+.wcl .wn[draggable=true]{pointer-events:auto;cursor:grab}
+.wn.drg{opacity:.4}
+.wk td.dro{background:rgba(242,175,0,.1);box-shadow:inset 0 0 0 1px rgba(242,175,0,.5)}
+.wk th,.wk td{padding:0;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);text-align:left}
+.wk thead th{padding:6px 4px;font-size:12px;font-weight:500;color:rgba(245,245,244,.62);border-top:0;background:#141415}
+.wk .ln{width:150px;padding:12px 12px 12px 20px;font-size:14px;font-weight:500;color:#F5F5F4}
+.wk td.td{background:rgba(242,175,0,.04)}
+@media (hover:hover) and (pointer:fine){.wk tbody tr:not(.wah):hover>*{background-color:rgba(255,255,255,.035)}.wk tbody tr:not(.wah):hover>td.td{background-color:rgba(242,175,0,.07)}} /* the hovered row, across the week */
+.wk td.wcell{position:relative}
+.wcl{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;min-height:52px;padding:8px 6px;pointer-events:none}
+.wcl .wx,.wcl .wne{pointer-events:auto}
+.wne{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.wne:hover{text-decoration:underline;text-underline-offset:2px}
+.wne:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+body:not(.kb) .wne:focus-visible{outline:none}
+.wc{position:absolute;inset:0;width:100%;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.wc:disabled{cursor:default;opacity:.5}
+.wc:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: no ring unless the keyboard is in use */
+@media (hover:hover) and (pointer:fine){.wc:not(:disabled):hover{background:rgba(255,255,255,.06)}}
+.wn{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap;color:#F5F5F4}
+.wn{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.wcl .wn{padding-right:2px}
+.wx{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(245,245,244,.6);font-family:inherit;font-size:14px;line-height:1;cursor:pointer}
+.wx:hover{background:rgba(255,255,255,.16);color:#F5F5F4}
+@media (hover:hover) and (pointer:fine){.wx{opacity:0;transition:opacity .15s ease}.wk td:hover .wx,.wx:focus-visible{opacity:1}} /* × shows on the hovered cell; touch screens keep it visible */.wx:focus-visible{outline:2px solid var(--ac);outline-offset:0}.wx:disabled{display:none}
+.wnt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wz{color:rgba(245,245,244,.3);font-size:13px;padding:2px 4px}
+.wk tr.rec .ln{color:rgba(245,245,244,.72)}
+.wk tr.wah th{padding:14px 20px 8px;font-size:12px;font-weight:500;color:rgba(245,245,244,.62);border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02)}
+.wk tr.wab .ln{font-size:13px;color:rgba(245,245,244,.72);padding-top:10px;padding-bottom:10px}
+.tb-c .btn .ci{display:grid;place-items:center}.tb-c .btn .ci svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.wk thead .wd:not(.on):hover{background:rgba(255,255,255,.05)}}
+.wk tr.rec th,.wk tr.rec td{border-top:1px solid rgba(255,255,255,.12)}
+.wk tfoot th,.wk tfoot td{padding:10px 8px;font:500 14px 'Rubik',system-ui,sans-serif;color:rgba(245,245,244,.72);background:rgba(255,255,255,.02)}
+.wk tfoot .ln{font-family:inherit;font-size:13px;color:rgba(245,245,244,.62);padding-left:20px}
+.wk thead .wd{width:100%;margin:0}
+.wd:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 16px 2px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 0;border:0;border-radius:14px;background:transparent;color:rgba(245,245,244,.62);font-size:12px;cursor:pointer;transition:background-color .2s ease}
+.wd b{font:500 16px 'Rubik',system-ui,sans-serif;color:#F5F5F4}
+.wd.t b{color:var(--ac)}
+.wd.on{background:var(--ac);color:var(--ac-ink)}.wd.on b{color:var(--ac-ink)}
+.wd:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.wc,.wd{transition:none}.wd:active{transform:none}}
+/* phone: dialogs are sheets from the bottom edge; dragging the header down closes one */
+@media (max-width:760px){
+  .ov{align-items:flex-end;padding:0}
+  .dlg{max-width:none;max-height:calc(100dvh - 24px);padding:10px 20px calc(20px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;border-bottom:0;animation:sheetIn .32s cubic-bezier(.32,.72,0,1)}
+  .dlg::before{content:'';display:block;width:36px;height:4px;margin:0 auto 10px;border-radius:2px;background:rgba(255,255,255,.22)}
+  .dh{touch-action:none}
+}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+/* phone schedule: the week as one list; each day's heading sticks to the top while that day scrolls by */
+.dsec{border-top:1px solid rgba(255,255,255,.08)}
+.wsk{position:sticky;top:var(--sbh,0);z-index:5;background:#121213}
+.dsh{position:sticky;top:calc(var(--sbh,0px) + var(--wsk,0px));z-index:4;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;background:#121213;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.dsec{scroll-margin-top:calc(var(--sbh,0px) + var(--wsk,0px))}
+.dshb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;justify-content:center;padding:0;border:0;background:none;color:#F5F5F4;font:inherit;text-align:left;cursor:pointer}
+.dshb b{font-size:16px;font-weight:600}.dshb span{font-size:12px;color:rgba(245,245,244,.62)}
+.dsec.t .dshb b{color:var(--ac)}
+.dsec.on .dsh{background:#1A1810;box-shadow:inset 3px 0 0 var(--ac),0 1px 0 rgba(255,255,255,.06)}
+.dshb:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}body:not(.kb) .dshb:focus-visible{outline:none}
+.frl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(245,245,244,.62)}
+.frb{min-height:32px;padding:0 10px;border:1px dashed rgba(255,255,255,.2);border-radius:999px;background:none;color:rgba(245,245,244,.82);font:500 12px inherit;font-family:inherit;cursor:pointer}
+.frb:active{transform:scale(.97)}.frb:disabled{opacity:.4}
+.dnone{padding:12px 16px;margin:0}
+.wl .tr .n{text-align:right}
+.fbm{display:grid;gap:8px;margin-top:12px}.fbm .btn{justify-content:flex-start;min-height:52px;font-size:15px}
 </style>
 </head>
 <body>
@@ -574,12 +673,26 @@ function applyAssign(posts, date, locId, personIds, peopleById, absences) {
     var here = posts.filter(function (x) { return x.date === date && x.locId === locId && x.personId === id; })[0];
     if (!here && absentOn(absences, id, date)) throw new Error(p.name + ' відсутній цього дня');
     if (!here && !p.active) throw new Error(p.name + ' не в складі');
-    return { date: date, locId: locId, personId: id, p: here ? here.p : p.p };
+    var x = { date: date, locId: locId, personId: id, p: here ? here.p : p.p };
+    if (here && here.note) x.note = here.note; // what they do there stays with them on that post
+    return x;
   });
   var keep = posts.filter(function (x) {
     return !(x.date === date && (x.locId === locId || personIds.indexOf(x.personId) >= 0));
   });
   return keep.concat(add);
+}
+
+// Short «що робить» notes for people on one post that day: notes = { personId: text }; '' clears one.
+var NOTE_MAX = 80;
+function applyNotes(posts, date, locId, notes) {
+  if (!notes) return posts;
+  return posts.map(function (x) {
+    if (x.date !== date || x.locId !== locId || !Object.prototype.hasOwnProperty.call(notes, x.personId)) return x;
+    var y = { date: x.date, locId: x.locId, personId: x.personId, p: x.p }, n = String(notes[x.personId] == null ? '' : notes[x.personId]).trim().slice(0, NOTE_MAX);
+    if (n) y.note = n;
+    return y;
+  });
 }
 
 // «Відновлення» is booked per day, like a location: ids = everyone on recovery that date, each as a one-day
@@ -754,6 +867,7 @@ var google = { script: { get run() { return runner(); } } };
 <script>
 // Dashboard client: state -> HTML strings, one render(), delegated data-act events. Rules.js and Xlsx are inlined before this.
 var TYPES = ['Відрядження', 'Відпустка', 'Лікарняний', 'Навчання', 'Відновлення'];
+var WDS = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 var WDL = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'Пʼятниця', 'Субота'];
 var MG = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 var MN = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
@@ -769,9 +883,10 @@ var I_PLUS = svg(['M12 5v14M5 12h14'], 18), I_X = svg(['M6 6l12 12M18 6L6 18'], 
 var I_CAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>';
 
 var S = {
-  tab: window.VIEW ? 'stats' : 'sched', day: '', f: 0, q: '', range: 'day', sf: 0, all: false, rf: 0, rq: '',
+  tab: window.VIEW ? 'stats' : 'sched', day: '', q: '', range: 'day', sf: 0, all: false, rf: 0, rq: '',
   data: null, loaded: null, loadErr: '', busy: false, toast: '',
-  assign: null, sheet: null, rm: null, pe: null
+  assign: null, sheet: null, rm: null, pe: null, fab: null, wf: 0,
+  absOff: (function () { try { return localStorage.getItem('platoonAbsOff') === '1'; } catch (e) { return false; } })() // week table: «Відсутні» folded
 };
 var T = {}, seq = 0, shownSeq = 0, base = '', baseSeq = 0, pending = '', lastDay = '', lastDlg = '', retFocus = '', lastView = '';
 
@@ -793,11 +908,18 @@ function span(a, b, sep) { if (a === b) return lg(a); return a.slice(0, 7) === b
 function daysFrom(a, b) { var out = []; for (var d = a; d <= b; d = addDays(d, 1)) out.push(d); return out; }
 function byId(list) { var m = {}; list.forEach(function (x) { m[x.id] = x; }); return m; }
 function today() { return S.data ? S.data.today : normDate(new Date(), 'Europe/Kyiv'); }
-// Loaded range: month of the selected day ∪ current week ∪ current month.
+// Loaded range: month and week of the selected day ∪ current week ∪ current month.
 function need(d) {
-  var t = today(), r = [monthRange(d), weekRange(t), monthRange(t)];
-  return { from: r.map(function (x) { return x.from; }).sort()[0], to: r.map(function (x) { return x.to; }).sort()[2] };
+  var t = today(), r = [monthRange(d), weekRange(d), weekRange(t), monthRange(t)];
+  return { from: r.map(function (x) { return x.from; }).sort()[0], to: r.map(function (x) { return x.to; }).sort()[r.length - 1] };
 }
+// Phones get the day view with a strip of the week's days; the week table needs a wider screen.
+var NARROW = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+function narrow() { return !!NARROW && NARROW.matches; }
+// wide screens: choosing people or editing an absence opens as a panel beside the week table, which stays in view
+var WIDE = window.matchMedia ? window.matchMedia('(min-width:1101px)') : null;
+function side() { return !!WIDE && WIDE.matches && !narrow() && S.tab === 'sched' && !!(S.assign || S.sheet); }
+if (NARROW && NARROW.addEventListener) NARROW.addEventListener('change', function () { render(); });
 // Who is on a location that day; REC (from Rules.js) is the recovery row, picked the same way.
 function hereOf(locId, D) { return locId === REC ? recOn(S.data.absences, D) : postsOn(D).byLoc[locId] || []; }
 function inRange(d) { return !!S.loaded && d >= S.loaded.from && d <= S.loaded.to; }
@@ -808,9 +930,10 @@ function ctx() {
   return { pb: byId(d.people), lb: byId(d.locs), act: act, R: R, locs: d.locs.slice().sort(function (a, b) { return a.order - b.order; }) };
 }
 function postsOn(D) {
-  var o = { byLoc: {}, where: {}, spp: [0, 0, 0], n: 0 };
+  var o = { byLoc: {}, where: {}, note: {}, spp: [0, 0, 0], n: 0 };
   S.data.posts.forEach(function (x) {
     if (x.date !== D) return;
+    if (x.note) o.note[x.personId] = x.note;
     (o.byLoc[x.locId] = o.byLoc[x.locId] || []).push(x.personId);
     o.where[x.personId] = x.locId;
     if (o.spp[x.p - 1] != null) o.spp[x.p - 1]++;
@@ -861,11 +984,12 @@ function load() {
 // Schedule edits show at once and reach the server one at a time, in order: each sends a location's full list,
 // so two in flight could land swapped. A failure drops the rest of the queue and puts back what the server has.
 var Q = [];
-function assignNow(day, locId, ids) {
+function assignNow(day, locId, ids, notes) {
   var rec = locId === REC, edit = { before: hereOf(locId, day).slice(), ids: ids };
+  if (notes && !rec) edit.notes = notes; // { personId: «що робить» }, '' clears
   try {
     if (rec) { var r = applyRecovery(S.data, day, ids, ctx().pb); S.data.absences = r.absences; S.data.posts = r.posts; }
-    else S.data.posts = applyAssign(S.data.posts, day, locId, ids, ctx().pb, S.data.absences);
+    else S.data.posts = applyNotes(applyAssign(S.data.posts, day, locId, ids, ctx().pb, S.data.absences), day, locId, edit.notes);
   } catch (e) { flash(e.message); render(); return false; }
   render();
   Q.push(function () {
@@ -874,6 +998,22 @@ function assignNow(day, locId, ids) {
   });
   if (Q.length === 1) Q[0]();
   return true;
+}
+// Drag in the week table: from = 'loc|id|day', to = 'loc|day'. The person joins the target cell (which takes them off any
+// other post that day); a move to another day also clears the old cell. «Повернути» re-saves every list it touched.
+function moveTo(from, to) {
+  var a = from.split('|'), b = to.split('|'), src = a[0], id = a[1], sd = a[2], tl = b[0], td = b[1], c = ctx();
+  if (src === tl && sd === td) return;
+  var other = postsOn(td).where[id], touched = [[td, tl]].concat(other && other !== tl ? [[td, other]] : []).concat(sd !== td ? [[sd, src]] : []);
+  var before = touched.map(function (k) { return [k[0], k[1], hereOf(k[1], k[0]).slice()]; });
+  var tgt = hereOf(tl, td).filter(function (x) { return x !== id; }).concat([id]);
+  if (!assignNow(td, tl, tgt)) return;
+  if (sd !== td) assignNow(sd, src, hereOf(src, sd).filter(function (x) { return x !== id; }));
+  var name = c.pb[id].name, L = function (k) { return c.lb[k].name; };
+  flash(name + ': ' + L(src) + (sd !== td ? ', ' + lg(sd) : '') + ' → ' + L(tl) + (sd !== td ? ', ' + lg(td) : ''), function () {
+    before.slice().reverse().forEach(function (k) { assignNow(k[0], k[1], k[2]); });
+    flash('Повернуто: ' + name + ', ' + L(src));
+  });
 }
 // closing the tab while edits are still on their way would lose them
 window.addEventListener('beforeunload', function (e) { if (Q.length) { e.preventDefault(); e.returnValue = ''; } });
@@ -903,11 +1043,11 @@ function focusKey(k, sel) { if (k) focusEl(document.querySelector(k), sel); }
 // opener: the clicked control (Safari does not focus buttons on click, so activeElement is unreliable).
 function openDlg(patch, focusSel, opener) {
   retFocus = fkey(opener || document.activeElement);
-  S.assign = patch.assign || null; S.sheet = patch.sheet || null; S.rm = patch.rm || null; S.pe = patch.pe || null;
+  S.assign = patch.assign || null; S.sheet = patch.sheet || null; S.rm = patch.rm || null; S.pe = patch.pe || null; S.fab = patch.fab || null;
   render();
   focusEl(document.querySelector(focusSel));
 }
-function closeDlg() { S.assign = null; S.sheet = null; S.rm = null; S.pe = null; render(); focusKey(retFocus); }
+function closeDlg() { S.assign = null; S.sheet = null; S.rm = null; S.pe = null; S.fab = null; render(); focusKey(retFocus); }
 
 // ---- render ----
 function render() {
@@ -920,6 +1060,7 @@ function render() {
   // site build (app/Remote.html): sign-in form until the password is known; «Вийти» in the header
   document.body.classList.toggle('login', login);
   document.body.classList.toggle('remote', 'NEEDPW' in window);
+  document.body.classList.toggle('panel', !!S.data && side());
   var tab = TABS.filter(function (x) { return x.k === S.tab; })[0], v;
   if (login) v = ['Вхід', vLogin()];
   else if (!S.data) v = [tab.label, S.loadErr ? '<p class="err" role="alert">Не вдалося завантажити дані: ' + esc(S.loadErr) + '</p><p><button class="btn" data-act="reload" data-arg="">Спробувати ще</button></p>' : '<div class="kp" aria-hidden="true"><div class="cd sk"></div><div class="cd sk"></div><div class="cd sk"></div><div class="cd sk"></div></div><div class="cd sk skp" aria-hidden="true"></div><p class="vh" role="status">Завантаження…</p>'];
@@ -933,15 +1074,24 @@ function render() {
   ct.className = 'ct' + (vk !== lastView ? ' in' : '');
   ct.innerHTML = v[1];
   lastView = vk;
-  var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : '') : '';
-  document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson })[dk](ctx(), dk === lastDlg) : '';
+  var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : S.fab ? 'f' : '') : '';
+  document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson, f: vAdd })[dk](ctx(), dk === lastDlg) : '';
   [].forEach.call(document.querySelectorAll('.plist,.tw,.bsc'), function (e, i) { if (keep[i]) { e.scrollTop = keep[i][0]; e.scrollLeft = keep[i][1]; } });
   // a scrolled month chart opens on today rather than on the 1st
   var bsc = document.querySelector('.bsc.many'), tdx = bsc && bsc.querySelector('.bx .td');
   if (tdx && ct.className.indexOf(' in') > 0) bsc.scrollLeft = tdx.offsetLeft - bsc.clientWidth / 2;
   focusKey(fk, sel);
   lastDlg = dk; lastDay = S.day;
+  topBar();
 }
+// where the sidebar turns into a bar stuck to the top, the stuck day headings sit just below it
+function topBar() {
+  var sb = document.querySelector('.sb'), h = sb && sb.getBoundingClientRect && sb.offsetWidth > window.innerWidth / 2 ? sb.offsetHeight : 0;
+  if (sb) document.documentElement.style.setProperty('--sbh', h + 'px');
+  var wsk = document.querySelector('.wsk'); // phone: the day strip and search stick too; day headings go under them
+  if (wsk) document.documentElement.style.setProperty('--wsk', wsk.offsetHeight + 'px');
+}
+window.addEventListener('resize', topBar);
 var I_EYE = ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'], I_EYE_OFF = I_EYE.concat(['M4 4l16 16']);
 function vLogin() {
   var logo = document.querySelector('.brand svg'); // the sidebar (and its logo) is hidden on this screen
@@ -961,7 +1111,7 @@ KI['Найбільше на локації'] = KI['Найбільше чергу
 // One-line cards (icon, number, label and note side by side) on every tab.
 function kpis(list) {
   return '<div class="kp sm">' + list.map(function (k) {
-    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || I_FLAG, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks">' + esc(k[3]) + '</span></div>';
+    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || I_FLAG, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
   }).join('') + '</div>';
 }
 function seg(label, items, act, cur) {
@@ -1001,23 +1151,10 @@ function has(name, q) { return !q || name.toLowerCase().indexOf(q) >= 0; }
 function busyBtn(act, label, attrs) { return '<button class="btn pri" data-act="' + act + '" data-arg=""' + (attrs || '') + (S.busy ? ' disabled>Збереження…' : '>' + label) + '</button>'; }
 
 // One-day recoveries read like a location row; longer «Відновлення» records keep the usual edit chip.
-function recRow(c, D, ok) {
-  var day = recOn(S.data.absences, D).filter(function (id) { return (c.pb[id] || {}).active; });
-  var long = S.data.absences.filter(function (a) { return a.t === REC && onAbs(a, D) && !(a.from === D && a.to === D) && (c.pb[a.personId] || {}).active; });
-  var n = day.length + long.length;
-  return '<div class="' + (n ? 'tr' : 'tr e') + '"><b>' + REC + '</b><span class="chips">' + day.map(function (id) {
-    var p = c.pb[id];
-    return '<span class="chip pc k' + esc(p.p) + '">' + bd(p) + esc(p.name) + cake(p, D) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з відновлення') + '" data-act="rmChip" data-arg="' + esc(REC + '|' + id) + '">×</button></span>';
-  }).join('') + long.map(function (a) {
-    var p = c.pb[a.personId];
-    return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', відновлення ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
-      '<span class="until">' + (a.to ? 'до ' + shortDate(a.to) : 'без дати') + '</span></button><button class="cxb" aria-label="' + esc('Видалити запис: ' + p.name + ', відновлення') + '" data-act="delAbs" data-arg="' + esc(a.id) + '">×</button></span>';
-  }).join('') + (n ? '' : '<span class="none">нікого</span>') + '</span><span class="' + (n ? 'n' : 'n z') + '">' + n + '</span><button class="btn sq" aria-label="Додати людей: відновлення" data-act="openAssign" data-arg="' + REC + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button></div>';
-}
 // Plain text of one day's schedule for the WhatsApp group: locations with names, then recovery, then a count of the absent.
 function dayText(D) {
   var c = ctx(), dd = postsOn(D), aw = absOn(D, c), name = function (id) { return (c.pb[id] || {}).name; };
-  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(function (l) { return l.name + ' — ' + dd.byLoc[l.id].map(name).join(', '); });
+  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(function (l) { return l.name + ' — ' + dd.byLoc[l.id].map(function (id) { return name(id) + (dd.note[id] ? ' (' + dd.note[id] + ')' : ''); }).join(', '); });
   var rec = aw.filter(function (a) { return a.t === REC; }), away = aw.filter(function (a) { return a.t !== REC; });
   return ['Розклад на ' + lg(D) + ' (' + wdOf(D).toLowerCase() + ')', ''].concat(posts.length ? posts : ['Нікого не поставлено'], [''],
     rec.length ? ['Відновлення — ' + rec.map(function (a) { return name(a.personId); }).join(', ')] : [],
@@ -1033,49 +1170,108 @@ function copyOld(t) {
   return ok;
 }
 var I_COPY = svg(['M8.5 8.5h10v11h-10z', 'M5.5 15.5v-11h10'], 18), I_OK = svg(['M5 12.5l4.5 4.5L19 7.5'], 18);
-function vSched(c) {
-  var D = S.day, t = today(), dd = postsOn(D), f = S.f, q = S.q.trim().toLowerCase(), ok = inRange(D);
-  var act = c.locs.filter(function (l) { return l.active; });
-  var used = act.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).length;
-  var aw = absOn(D, c);
-  var kind = D === t ? 'сьогодні' : D > t ? 'план' : 'минуле';
+// Mon–Sun of the selected day's week, one tap to switch the day.
+function strip(D, t) {
+  var w = weekRange(D);
+  return '<div class="wstrip" role="group" aria-label="Дні тижня">' + daysFrom(w.from, w.to).map(function (d) {
+    var wd = new Date(d + 'T00:00:00Z').getUTCDay();
+    return '<button class="wd' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" data-act="setDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + ' aria-label="' + esc(WDL[wd] + ', ' + lg(d)) + '">' + WDS[wd] + '<b>' + +d.slice(8, 10) + '</b></button>';
+  }).join('') + '</div>';
+}
+// Week table (the schedule on wider screens): the selected day's cards, then locations × Mon–Sun and absences by type.
+// A cell opens the usual dialog for that day (assign, or a new absence from that day); × takes a name off; an absent name opens its record.
+// A day heading picks the day the cards show and «Копіювати» copies.
+function vWeek(c) {
+  var D = S.day, t = today(), w = weekRange(D), days = daysFrom(w.from, w.to), on = days.map(postsOn);
+  var act = c.locs.filter(function (l) { return l.active; }), q = S.q.trim().toLowerCase(), hits = 0, pf = S.wf;
+  var mine = function (id) { return !pf || (c.pb[id] || {}).p === pf; }; // «1/2/3 взвод» above the table: only that platoon's names
+  var hit = function (p) { var h = !!q && has(p.name, q); if (h) hits++; return h ? ' hit' : ''; };
+  var cell = function (locId, name, ids, d) {
+    var ok = inRange(d), dnd = ok && locId !== REC; // names drag between post cells; «Відновлення» goes through its dialog
+    // the cell button lies under the names, so a click anywhere opens the dialog and × on a name takes that person off
+    return '<td class="wcell' + (d === t ? ' td' : '') + '"' + (dnd ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
+      (ids.length ? ids.map(function (id) {
+        var p = c.pb[id], nt = locId === REC ? '' : on[days.indexOf(d)].note[id];
+        return '<span class="wn k' + esc(p.p) + hit(p) + (nt ? ' wnn' : '') + '" data-pid="' + esc(id) + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + (dnd ? ' draggable="true" data-drag="' + esc(locId + '|' + id + '|' + d) + '"' : '') + '><span class="wnt">' + esc(p.name) + '</span><button class="wx" data-act="rmChip" data-arg="' + esc(locId + '|' + id + '|' + d) + '" aria-label="' + esc('Прибрати ' + p.name + ' з «' + name + '», ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>×</button></span>';
+      }).join('') : '<span class="wz">—</span>') + '</div></td>';
+  };
   var rows = act.map(function (l) {
-    var ppl = (dd.byLoc[l.id] || []).filter(function (id) { var p = c.pb[id]; return (!f || p.p === f) && has(p.name, q); });
-    return { l: l, ppl: ppl };
-  }).filter(function (r) { return !q || r.ppl.length; }).map(function (r) {
-    var l = r.l, n = r.ppl.length;
-    return '<div class="' + (n ? 'tr' : 'tr e') + '"><b>' + esc(l.name) + '</b><span class="chips">' + r.ppl.map(function (id) {
-      var p = c.pb[id], k = l.id + '|' + id;
-      return '<span class="chip pc k' + esc(p.p) + '">' + bd(p) + esc(p.name) + cake(p, D) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з локації ' + l.name) + '" data-act="rmChip" data-arg="' + esc(k) + '">×</button></span>';
-    }).join('') + (n ? '' : '<span class="none">нікого</span>') + '</span><span class="' + (n ? 'n' : 'n z') + '">' + n + '</span><button class="btn sq" aria-label="' + esc('Додати людей: ' + l.name) + '" data-act="openAssign" data-arg="' + esc(l.id) + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button></div>';
+    return '<tr><th scope="row" class="ln">' + esc(l.name) + '</th>' + days.map(function (d, i) { return cell(l.id, l.name, (on[i].byLoc[l.id] || []).filter(mine), d); }).join('') + '</tr>';
+  }).join('') + '<tr class="rec"><th scope="row" class="ln">' + REC + '</th>' + days.map(function (d) {
+    return cell(REC, REC, recOn(S.data.absences, d).filter(function (id) { return (c.pb[id] || {}).active && mine(id); }), d);
+  }).join('') + '</tr>' + '<tr class="wah"><th scope="rowgroup" colspan="8"><button class="wahb" data-act="absFold" data-arg="" aria-expanded="' + !S.absOff + '">' + I_NEXT + 'Відсутні</button></th></tr>' + (S.absOff ? [] : TYPES.filter(function (TT) { return TT !== REC; })).map(function (TT) {
+    var tl = TT.toLowerCase();
+    return '<tr class="wab"><th scope="row" class="ln">' + TT + '</th>' + days.map(function (d) {
+      var rs = S.data.absences.filter(function (a) { return a.t === TT && onAbs(a, d) && (c.pb[a.personId] || {}).active && mine(a.personId); }).sort(bySort);
+      // same as a post cell: a click on the cell adds a record from that day, × deletes one (with undo), a name opens its record
+      return '<td class="wcell' + (d === t ? ' td' : '') + '"><button class="wc" data-act="addOn" data-arg="' + esc(TT + '|' + d) + '" aria-label="' + esc('Додати: ' + tl + ' з ' + lg(d)) + '"></button><div class="wcl">' +
+        (rs.length ? rs.map(function (a) {
+          var p = c.pb[a.personId];
+          return '<span class="wn k' + esc(p.p) + hit(p) + '" data-pid="' + esc(a.personId) + '"><button class="wnt wne" data-act="editAbs" data-arg="' + esc(a.id) + '" title="' + esc(absRange(a)) + '" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '">' + esc(p.name) + '</button><button class="wx" data-act="delAbs" data-arg="' + esc(a.id) + '" aria-label="' + esc('Видалити запис: ' + p.name + ', ' + tl) + '">×</button></span>';
+        }).join('') : '<span class="wz">—</span>') + '</div></td>';
+    }).join('') + '</tr>';
   }).join('');
-  var absRows = TYPES.map(function (TT) {
-    if (TT === REC) return recRow(c, D, ok);
-    var rs = S.data.absences.filter(function (a) { return a.t === TT && (c.pb[a.personId] || {}).active && (onAbs(a, D) || a.from > D); }).sort(bySort);
-    var n = rs.filter(function (a) { return onAbs(a, D); }).length;
-    return '<div class="tr"><b>' + TT + '</b><span class="chips">' + rs.map(function (a) {
-      var p = c.pb[a.personId], tl = TT.toLowerCase();
-      return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
-        '<span class="until">' + (a.from > D ? 'з ' + shortDate(a.from) : a.to ? 'до ' + shortDate(a.to) : 'без дати') + '</span></button>' +
-        '<button class="cxb" aria-label="' + esc('Видалити запис: ' + p.name + ', ' + tl) + '" data-act="delAbs" data-arg="' + esc(a.id) + '">×</button></span>';
-    }).join('') + (rs.length ? '' : '<span class="none">немає записів</span>') + '</span><span class="' + (n ? 'n' : 'n z') + '">' + n + '</span><button class="btn sq" aria-label="Додати: ' + TT + '" data-act="openAdd" data-arg="' + TT + '">' + I_PLUS + '</button></div>';
-  }).join('');
-  var html = bdStrip(c) + kpis([
+  var sum = function (label, f) { return '<tr class="sm"><th scope="row" class="ln">' + label + '</th>' + days.map(function (d, i) { return '<td' + (d === t ? ' class="td"' : '') + '>' + (inRange(d) ? f(d, i) : '') + '</td>'; }).join('') + '</tr>'; };
+  var html = dayKpis(c, D) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
+    '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + span(w.from, w.to, '–') + '</h2>' +
+    '<span class="dsub" style="font-size:13px;color:rgba(245,245,244,.62)">клітинка відкриває вибір людей; імʼя можна перетягнути в іншу клітинку</span></div>' +
+    '<div class="tb-c"><button class="btn" data-act="copyDay" data-arg="" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (inRange(D) ? '' : ' disabled') + '><span class="ci">' + I_COPY + '</span>Копіювати ' + lg(D) + '</button><button class="btn" data-act="today" data-arg=""' + (t >= w.from && t <= w.to ? ' disabled' : '') + '>Цей тиждень</button>' +
+    '<button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button></div></div>' +
+    '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) + search('w-q', 'q', S.q) + '<span class="wqn" aria-live="polite">' + (q ? (hits ? 'знайдено: ' + hits : 'нікого не знайдено') : '') + '</span></div>' +
+    '<div class="tw ww"><table class="wk' + (q ? ' qon' : '') + '"><thead><tr><th class="ln"><span class="vh">Локація</span></th>' + days.map(function (d) {
+      var wd = new Date(d + 'T00:00:00Z').getUTCDay();
+            // same day button as the phone strip
+      return '<th scope="col"' + (d === t ? ' class="td"' : '') + '><button class="wd' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" data-act="setDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + ' aria-label="' + esc('Вибрати ' + wdOf(d).toLowerCase() + ', ' + lg(d) + (d === t ? ' (сьогодні)' : '')) + '">' + WDS[wd] + '<b>' + +d.slice(8, 10) + '</b></button></th>';
+    }).join('') + '</tr></thead><tbody>' + rows + '</tbody><tfoot>' +
+    sum('Відсутні', function (d) { return absOn(d, c).filter(function (a) { return a.t !== REC && mine(a.personId); }).length; }) +
+    sum('На постах', function (d, i) { return pf ? on[i].spp[pf - 1] : on[i].n; }) + '</tfoot></table></div></section>';
+  return ['Розклад', html];
+}
+// Birthday strip and the four cards for day D, over both the day and the week view.
+function dayKpis(c, D) {
+  var dd = postsOn(D), aw = absOn(D, c), act = c.locs.filter(function (l) { return l.active; });
+  var used = act.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).length;
+  return bdStrip(c) + kpis([
     ['В наявності', 'kn', c.act.length - aw.length, 'за списком ' + c.act.length],
     ['Людей на постах', 'kn ok', dd.n, 'взводи ' + dd.spp.join(' · ')],
     ['Локацій задіяно', 'kn', used, 'з ' + act.length + ' у довіднику'],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
-  ]) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
-    '<div class="tb-t"><div class="tbr"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + wdOf(D) + ', ' + lg(D) + '</h2>' +
-    '<button class="cpi" data-act="copyDay" data-arg="" title="Копіювати розклад" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (ok ? '' : ' disabled') + '>' + I_COPY + '</button></div>' +
-    '<span class="dsub" style="font-size:13px;color:rgba(245,245,244,.62)">' + (ok ? kind + ' · ' + persons(dd.n) + ' на постах, ' + pl(used, 'локація', 'локації', 'локацій') : 'завантаження…') + '</span></div>' +
+  ]);
+}
+function vSched(c) {
+  if (!narrow()) return vWeek(c);
+  // phone: the week as one list, a section per day with its heading stuck to the top while that day scrolls by
+  var D = S.day, t = today(), w = weekRange(D), q = S.q.trim().toLowerCase();
+  var act = c.locs.filter(function (l) { return l.active; });
+  var secs = daysFrom(w.from, w.to).map(function (d) {
+    var dd = postsOn(d), ok = inRange(d), kind = d === t ? 'сьогодні' : d > t ? 'план' : 'минуле';
+    var chip = function (p, x, label) { var nt = dd.note[p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '>' + bd(p) + esc(p.name) + cake(p, d) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
+    var add = function (x, label) { return '<button class="btn sq" aria-label="' + esc('Додати людей: ' + label + ', ' + lg(d)) + '" data-act="cell" data-arg="' + esc(x + '|' + d) + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button>'; };
+    var free = [], rows = act.map(function (l) {
+      var ppl = (dd.byLoc[l.id] || []).filter(function (id) { return has(c.pb[id].name, q); });
+      if (!ppl.length) { if (!q) free.push(l); return ''; }
+      return '<div class="tr"><b>' + esc(l.name) + '</b><span class="chips">' + ppl.map(function (id) { return chip(c.pb[id], l.id, 'локації ' + l.name); }).join('') + '</span><span class="n">' + ppl.length + '</span>' + add(l.id, l.name) + '</div>';
+    }).join('');
+    var rec = recOn(S.data.absences, d).filter(function (id) { return (c.pb[id] || {}).active && has(c.pb[id].name, q); });
+    if (rec.length) rows += '<div class="tr"><b>' + REC + '</b><span class="chips">' + rec.map(function (id) { return chip(c.pb[id], REC, 'відновлення'); }).join('') + '</span><span class="n">' + rec.length + '</span>' + add(REC, REC) + '</div>';
+    else if (!q) free.push({ id: REC, name: REC });
+    var aw = absOn(d, c).filter(function (a) { return !(a.t === REC && a.from === d && a.to === d) && has(c.pb[a.personId].name, q); }).sort(bySort);
+    if (aw.length || !q) rows += '<div class="' + (aw.length ? 'tr' : 'tr e') + '"><b>Відсутні</b><span class="chips">' + aw.map(function (a) {
+      var p = c.pb[a.personId], tl = a.t.toLowerCase();
+      return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
+        '<span class="until">' + esc(tl) + (a.to ? ' до ' + shortDate(a.to) : '') + '</span></button><button class="cxb" aria-label="' + esc('Видалити запис: ' + p.name + ', ' + tl) + '" data-act="delAbs" data-arg="' + esc(a.id) + '">×</button></span>';
+    }).join('') + '</span><span class="' + (aw.length ? 'n' : 'n z') + '">' + aw.length + '</span><button class="btn sq" aria-label="' + esc('Додати відсутність, ' + lg(d)) + '" data-act="addMenu" data-arg="' + d + '">' + I_PLUS + '</button></div>';
+    var freeRow = free.length ? '<div class="frl"><span>Вільні:</span>' + free.map(function (l) { return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + d) + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(d)) + '">' + esc(l.name) + '</button>'; }).join('') + '</div>' : '';
+    return '<section class="dsec' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" id="ds-' + d + '" aria-label="' + esc(wdOf(d) + ', ' + lg(d)) + '"><div class="dsh"><button class="dshb" data-act="pickDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + '><b>' + wdOf(d) + ', ' + lg(d) + '</b><span>' + (ok ? kind + ' · ' + persons(dd.n) + ' на постах' : 'завантаження…') + '</span></button>' +
+      '<button class="cpi" data-act="copyDay" data-arg="' + d + '" title="Копіювати розклад" aria-label="' + esc('Копіювати розклад на ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>' + I_COPY + '</button></div>' +
+      (rows || (q ? '<p class="none dnone">нікого не знайдено</p>' : '')) + freeRow + '</section>';
+  }).join('');
+  var html = dayKpis(c, D) + '<section class="cd wl" aria-labelledby="tb-t"><div class="tb-h">' +
+    '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + span(w.from, w.to, '–') + '</h2></div>' +
     '<div class="tb-c"><button class="btn" data-act="today" data-arg=""' + (D === t ? ' disabled' : '') + '>Сьогодні</button><label class="vh" for="d-pick">Обрати дату</label>' +
     '<span class="dpk"><input id="d-pick" type="date" value="' + D + '" data-act="date"><span class="dv">' + dots(D) + '</span>' + I_CAL + '</span>' +
-    '<button class="btn sq" aria-label="Попередній день" data-act="prev" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний день" data-act="next" data-arg="">' + I_NEXT + '</button></div></div>' +
-    '<div class="tbar">' + seg('Взвод', FILTERS, 'f', f) + search('d-q', 'q', S.q) + '</div>' +
-    '<div class="tw' + (D !== lastDay ? ' dA' : '') + '"><div class="tr h"><span>Локація</span><span>Люди</span><span style="text-align:right">К-сть</span><span></span></div>' + rows +
-    '<div class="tr h"><span>Відсутні</span><span>Відпустки, лікарняні, відрядження, навчання, відновлення</span><span></span><span></span></div>' + absRows + '</div>' +
-    '<div class="ft">«+» біля локації додає людей на цей день, × прибирає. У блоці «Відсутні» «+» додає відпустку, лікарняний, відрядження чи навчання, натисніть на запис, щоб змінити період. Відновлення — на один день: «+» позначає кількох людей одразу.</div></section>';
+    '<button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button></div></div>' +
+    '<div class="wsk">' + strip(D, t) + '<div class="tbar">' + search('d-q', 'q', S.q) + '</div></div>' + secs + '</section>';
   return ['Розклад', html];
 }
 
@@ -1183,8 +1379,9 @@ function vRoster(c) {
 }
 
 function dlgHead(id, title, still) {
-  return '<div class="ov' + (still ? ' st' : '') + '"><button class="bk" aria-label="Закрити без збереження" tabindex="-1" data-act="close" data-arg=""></button>' +
-    '<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="' + id + '"><div class="dh"><h2 id="' + id + '" class="mt0">' + esc(title) + '</h2><button class="btn sq" aria-label="Закрити без збереження" data-act="close" data-arg="">' + I_X + '</button></div>';
+  var sd = side();
+  return '<div class="ov' + (sd ? ' side' : '') + (still ? ' st' : '') + '">' + (sd ? '' : '<button class="bk" aria-label="Закрити без збереження" tabindex="-1" data-act="close" data-arg=""></button>') +
+    '<div class="dlg" role="dialog" aria-modal="' + !sd + '" aria-labelledby="' + id + '"><div class="dh"><h2 id="' + id + '" class="mt0">' + esc(title) + '</h2><button class="btn sq" aria-label="Закрити без збереження" data-act="close" data-arg="">' + I_X + '</button></div>';
 }
 function dlgActs(act, label) { return '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn(act, label) + '</div></div></div>'; }
 function vAssign(c, still) {
@@ -1196,17 +1393,27 @@ function vAssign(c, still) {
   var groups = [1, 2, 3].map(function (p) {
     var items = c.R[p].concat(gone.filter(function (x) { return x.p === p; })).filter(function (x) { return has(x.name, aq); }).map(function (x) {
       var on = A.sel.indexOf(x.id) >= 0, off = !!awayNow[x.id] && here.indexOf(x.id) < 0, other = where[x.id] && where[x.id] !== A.locId ? locName(where[x.id]) : '';
-      return '<label class="pk' + (on ? ' on' : '') + (off ? ' off' : '') + '"><input type="checkbox" class="vh" data-act="pick" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '>' + bd(x) + esc(x.name) +
+      return '<label class="pk' + (on ? ' on' : '') + (off ? ' off' : '') + (other && !on ? ' bz' : '') + '"><input type="checkbox" class="vh" data-act="pick" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '>' + bd(x) + esc(x.name) +
         '<span class="pn2">' + esc(off ? awayNow[x.id] : other ? (on ? 'з: ' + other : other) : '') + '</span></label>';
     });
     return items.length ? '<p class="pg">' + p + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
   }).join('');
+  var notes = A.locId === REC || !A.sel.length ? '' : '<p class="fl">Що робить <span class="fln">— необовʼязково, видно при наведенні, у копії та в Excel</span></p><div class="nts">' + A.sel.map(function (id) {
+    return '<label class="nt"><span>' + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off"></label>';
+  }).join('') + '</div>';
   var moved = A.sel.filter(function (id) { return where[id] && where[id] !== A.locId; });
   var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (moved.length ? ' · ' + moved.map(function (id) { return c.pb[id].name + (rec ? ' знімається з «' : ' перейде з «') + locName(where[id]) + '»'; }).join(', ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
   return dlgHead('as-t', locName(A.locId), still) +
     '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину з локації буде знято з посту.</p>' : '. Позначте, хто стоїть на цій локації. Людина з іншої локації цього дня перейде сюди.</p>') +
     '<div class="sr">' + search('as-q', 'asq', A.q) + '<button class="lnk" data-act="clearAssign" data-arg="">Зняти всіх</button></div>' +
-    '<div class="plist" role="group" aria-label="Люди">' + groups + '</div><p class="sum" aria-live="polite">' + esc(sum) + '</p>' + dlgActs('saveAssign', 'Зберегти');
+    '<div class="plist" role="group" aria-label="Люди">' + groups + '</div>' + notes + '<p class="sum' + (A.sure ? ' sure' : '') + '" aria-live="polite">' + (A.sure ? '<b>Перенести? </b>' : '') + esc(sum) + '</p>' + dlgActs('saveAssign', A.sure ? 'Так, перенести' : 'Зберегти');
+}
+// «+» in a day's «Відсутні» row on a phone: what to add on that day. Posts are filled from their own rows.
+function vAdd(c, still) {
+  var d = S.fab.day;
+  return dlgHead('fb-t', 'Додати · ' + lg(d), still) + '<div class="fbm">' + TYPES.map(function (TT) {
+    return '<button class="btn" data-act="' + (TT === REC ? 'cell' : 'addOn') + '" data-arg="' + esc(TT + '|' + d) + '">' + TT + '</button>';
+  }).join('') + '</div></div></div>';
 }
 function sheetSum(SH) {
   return !SH.from ? '' : SH.open ? 'З ' + lg(SH.from) + ', дата повернення невідома. Людина буде ' + ABS_PLACE[SH.t] + ' щодня, доки ви не видалите запис.' :
@@ -1222,10 +1429,12 @@ function patchSheet() {
 }
 function vSheet(c, still) {
   var SH = S.sheet, er = SH.err || {}, p = c.pb[SH.personId];
+  var away = {}; // already absent on the start date: dimmed like in the schedule, still pickable for other dates
+  if (SH.id === null) absOn(SH.from || S.day, c).forEach(function (a) { away[a.personId] = a.t.toLowerCase() + (a.to ? ' до ' + shortDate(a.to) : ''); });
   var who = SH.id === null ? '<p class="fl" id="ab-wl">Хто</p><div class="plist" role="radiogroup" aria-labelledby="ab-wl">' + [1, 2, 3].map(function (pl) {
     var items = c.R[pl].slice().sort(function (x, y) { return x.name.localeCompare(y.name, 'uk'); }).map(function (x) {
-      var on = SH.personId === x.id;
-      return '<label class="pk' + (on ? ' on' : '') + '"><input type="radio" name="ab-who" class="vh" data-act="pickWho" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' + bd(x) + esc(x.name) + '</label>';
+      var on = SH.personId === x.id, off = !on && away[x.id];
+      return '<label class="pk' + (on ? ' on' : '') + (off ? ' dim' : '') + '"><input type="radio" name="ab-who" class="vh" data-act="pickWho" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' + bd(x) + esc(x.name) + (away[x.id] ? '<span class="pn2">' + esc(away[x.id]) + '</span>' : '') + '</label>';
     });
     return items.length ? '<p class="pg">' + pl + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
   }).join('') + '</div>' : '<p class="fl">Хто</p><div class="who">' + bd(p) + esc(p.name) + '</div>';
@@ -1266,14 +1475,14 @@ function exportXls() {
   if (!S.data) return;
   var c = ctx(), name;
   if (S.tab === 'sched') {
-    var ds = daysFrom(monthRange(S.day).from, monthRange(S.day).to), P = {};
+    var wr = weekRange(S.day), ds = daysFrom(wr.from, wr.to), P = {}; // the week on screen
     if (!inRange(ds[0]) || !inRange(ds[ds.length - 1])) { flash('Дані ще завантажуються.'); return; }
     ds.forEach(function (d) { P[d] = postsOn(d); });
-    var rows1 = [['Локація'].concat(ds.map(function (d) { return d.slice(8, 10) + '.' + d.slice(5, 7); }))].concat(c.locs.map(function (l) {
-      return [l.name].concat(ds.map(function (d) { return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name; }).join(', '); }));
+    var rows1 = [['Локація'].concat(ds.map(function (d) { return WDS[new Date(d + 'T00:00:00Z').getUTCDay()] + ' ' + d.slice(8, 10) + '.' + d.slice(5, 7); }))].concat(c.locs.map(function (l) {
+      return [l.name].concat(ds.map(function (d) { return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name + (P[d].note[id] ? ' (' + P[d].note[id] + ')' : ''); }).join(', '); }));
     }));
     var rows2 = [['Дата', 'День', '1 взвод', '2 взвод', '3 взвод', 'Разом']].concat(ds.map(function (d) { var v = P[d].spp; return [dots(d), wdOf(d), v[0], v[1], v[2], P[d].n]; }));
-    name = 'zainyatist_' + S.day.slice(0, 7) + '.xlsx';
+    name = 'zainyatist_' + wr.from + '_' + wr.to + '.xlsx';
     xlSave(name, xlBook([
       { name: 'Зайнятість', rows: rows1, widths: [24].concat(ds.map(function () { return 24; })), freezeCol: true, boldFirstCol: true },
       { name: 'Кількість по днях', rows: rows2, widths: [14, 14, 10, 10, 10, 10] }
@@ -1299,15 +1508,25 @@ function exportXls() {
 }
 
 // ---- actions (data-act / data-in) ----
-function setDay(v) { S.day = v; render(); ensure(); }
+function addAbs(t, from, el) { openDlg({ sheet: { id: null, t: t, personId: '', from: from, to: '', open: t === 'Лікарняний', err: {} } }, 'input[name="ab-who"]', el); }
+function setDay(v) {
+  S.day = v; render(); ensure();
+  var sec = narrow() && document.getElementById('ds-' + v); // phone: bring that day into view
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
 function upd(k) { return function (v) { S[k] = v; render(); }; }
 var ACT = {
-  tab: function (v) { if (v === S.tab) return; S.tab = v; render(); window.scrollTo(0, 0); }, f: function (v) { S.f = +v; render(); }, rf: function (v) { S.rf = +v; render(); },
+  tab: function (v) { if (v === S.tab) return; S.tab = v; render(); window.scrollTo(0, 0); }, rf: function (v) { S.rf = +v; render(); },
   sf: function (v) { S.sf = +v; S.all = false; render(); }, range: function (v) { S.range = v; S.all = false; render(); },
   more: function () { S.all = !S.all; render(); },
   q: upd('q'), rq: upd('rq'), asq: function (v) { S.assign.q = v; render(); },
+  asn: function (v, el) { S.assign.notes[el.getAttribute('data-arg')] = v; }, // no render, so typing is not interrupted
   peN: function (v) { S.pe.name = v; S.pe.err = ''; document.getElementById('pe-err').textContent = ''; }, peP: function (a, el) { S.pe.p = el.value; },
-  today: function () { setDay(today()); }, prev: function () { setDay(addDays(S.day, -1)); }, next: function () { setDay(addDays(S.day, 1)); },
+  today: function () { setDay(today()); }, setDay: setDay,
+  pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
+  addMenu: function (d, el) { openDlg({ fab: { day: d || S.day } }, '.fbm .btn', el); },
+  prevW: function () { setDay(addDays(S.day, -7)); }, nextW: function () { setDay(addDays(S.day, 7)); },
+  cell: function (k, el) { var i = k.indexOf('|'); S.day = k.slice(i + 1); ACT.openAssign(k.slice(0, i), el); }, prev: function () { setDay(addDays(S.day, -1)); }, next: function () { setDay(addDays(S.day, 1)); },
   // Keyboard entry passes through partial years (0002-…, 0020-…): ignore those and apply the day after a short pause.
   date: function (a, el) {
     var v = normDate(el.value);
@@ -1318,9 +1537,10 @@ var ACT = {
   },
   reload: load, export: exportXls, close: closeDlg,
   copyDay: function (a, el) {
-    var t = dayText(S.day), done = function () {
+    var t = dayText(a || S.day), done = function () {
       flash('Розклад скопійовано — вставляйте у WhatsApp');
-      el.innerHTML = I_OK; clearTimeout(T.cpi); T.cpi = setTimeout(function () { el.innerHTML = I_COPY; }, 1500); // a re-render resets it anyway
+      var ic = el.querySelector && el.querySelector('.ci') || el; // the week's labelled button swaps only its icon
+      ic.innerHTML = I_OK; clearTimeout(T.cpi); T.cpi = setTimeout(function () { ic.innerHTML = I_COPY; }, 1500); // a re-render resets it anyway
     }, old = function () { if (copyOld(t)) done(); else flash('Не вдалося скопіювати'); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, old); else old();
   },
@@ -1336,35 +1556,46 @@ var ACT = {
     if (!v) return;
     setPw(v); S.loadErr = ''; pending = ''; render(); load();
   },
-  logout: function () { setPw(''); S.data = null; S.loaded = null; S.loadErr = ''; Q.length = 0; base = ''; render(); focusKey('#pw-in'); },
+  logout: function () {
+    if (!('NEEDPW' in window)) return flash('У превʼю входу немає, тому й вийти нікуди.'); // preview build: no sign-in, so nothing to sign out of
+    setPw(''); S.data = null; S.loaded = null; S.loadErr = ''; Q.length = 0; base = ''; render(); focusKey('#pw-in'); },
   openAssign: function (locId, el) {
     if (!inRange(S.day)) return;
-    openDlg({ assign: { locId: locId, sel: hereOf(locId, S.day).slice(), q: '' } }, '#as-q', el);
+    var here = hereOf(locId, S.day), nt = postsOn(S.day).note, notes = {};
+    here.forEach(function (id) { if (nt[id]) notes[id] = nt[id]; }); // a note from another post does not follow the person here
+    openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: notes } }, '#as-q', el);
   },
   pick: function (id) {
     var A = S.assign, i = A.sel.indexOf(id);
+    A.sure = false;
     var here = hereOf(A.locId, S.day).indexOf(id) >= 0;
     if (i >= 0) A.sel.splice(i, 1); else if (here || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
     render();
   },
-  clearAssign: function () { S.assign.sel = []; render(); },
+  clearAssign: function () { S.assign.sel = []; S.assign.sure = false; render(); },
   saveAssign: function () {
-    var A = S.assign, c = ctx(), before = hereOf(A.locId, S.day), parts = [], L = A.locId === REC ? REC : c.lb[A.locId].name;
+    var A = S.assign, where = postsOn(S.day).where;
+    // moving someone off another location takes one more press: the dialog lists who moves from where
+    if (!A.sure && A.sel.some(function (id) { return where[id] && where[id] !== A.locId; })) { A.sure = true; render(); return; }
+    var c = ctx(), before = hereOf(A.locId, S.day), parts = [], L = A.locId === REC ? REC : c.lb[A.locId].name;
     var add = A.sel.filter(function (id) { return before.indexOf(id) < 0; }).length, gone = before.filter(function (id) { return A.sel.indexOf(id) < 0; }).length;
     if (add) parts.push('додано ' + persons(add));
     if (gone) parts.push('прибрано ' + persons(gone));
-    if (assignNow(S.day, A.locId, A.sel.slice())) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
+    var notes = {};
+    A.sel.forEach(function (id) { notes[id] = A.notes[id] || ''; });
+    if (assignNow(S.day, A.locId, A.sel.slice(), notes)) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
   },
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
   rmChip: function (k) {
-    var i = k.indexOf('|'), L = k.slice(0, i), id = k.slice(i + 1), c = ctx(), day = S.day;
+    var parts = k.split('|'), L = parts[0], id = parts[1], c = ctx(), day = parts[2] || S.day; // the week table names the day
     var before = hereOf(L, day).slice(), rest = before.filter(function (x) { return x !== id; });
     var LN = L === REC ? 'відновлення' : c.lb[L].name;
     if (assignNow(day, L, rest)) flash(c.pb[id].name + ' — прибрано з «' + LN + '»', function () {
       if (assignNow(day, L, before)) flash('Повернуто: ' + c.pb[id].name + ', ' + LN);
     });
   },
-  openAdd: function (t, el) { openDlg({ sheet: { id: null, t: t, personId: '', from: S.day, to: '', open: t === 'Лікарняний', err: {} } }, 'input[name="ab-who"]', el); },
+  openAdd: function (t, el) { addAbs(t, S.day, el); },
+  addOn: function (k, el) { var i = k.indexOf('|'); addAbs(k.slice(0, i), k.slice(i + 1), el); },
   editAbs: function (id, el) {
     var a = S.data.absences.filter(function (x) { return String(x.id) === id; })[0];
     if (a) openDlg({ sheet: { id: a.id, t: a.t, personId: a.personId, from: a.from, to: a.to || '', open: !a.to, err: {} } }, '#ab-from', el);
@@ -1389,6 +1620,8 @@ var ACT = {
     });
   },
   undo: function () { var fn = T.undo; flash(''); if (fn) fn(); },
+  wf: function (v) { S.wf = +v; render(); },
+  absFold: function () { S.absOff = !S.absOff; try { localStorage.setItem('platoonAbsOff', S.absOff ? '1' : ''); } catch (e) { /* private mode */ } render(); },
   openNew: function (a, el) { openDlg({ pe: { id: null, name: '', p: '1', bd: '', kibr: false, kvid: false, err: '' } }, '#pe-n', el); },
   editPerson: function (id, el) { var x = ctx().pb[id]; openDlg({ pe: { id: id, bd: bdNorm(x.bd) || x.bd || '', kibr: !!x.kibr, kvid: !!x.kvid, err: '' } }, '#pe-bd', el); },
   peK: function (k, el) { S.pe[k] = el.checked; },
@@ -1414,9 +1647,52 @@ var ACT = {
   }
 };
 
+// .kb while the keyboard is in use: focus rings put back after a dialog then show only for keyboard users
+document.addEventListener('keydown', function () { document.body.classList.add('kb'); });
+document.addEventListener('pointerdown', function () { document.body.classList.remove('kb'); });
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('button[data-act]');
+  if (!b && e.target.closest && e.target.closest('.wcl .wn')) b = e.target.closest('td').querySelector('.wc'); // a draggable name catches the click its cell used to get
   if (b && !b.disabled && b.getAttribute('type') !== 'submit') ACT[b.getAttribute('data-act')](b.getAttribute('data-arg'), b);
+});
+// Week table, mouse only: hovering a name lights that person up across the week; names drag to another post cell.
+// The light goes off a moment after the mouse leaves the names, so crossing the gap between two names does not blink.
+function hlSet(pid) {
+  var wk = document.querySelector('.wk');
+  if (!wk || pid === (wk.getAttribute('data-hl') || '')) return;
+  wk.setAttribute('data-hl', pid);
+  [].forEach.call(wk.querySelectorAll('.wn'), function (x) { x.classList.toggle('whl', !!pid && x.getAttribute('data-pid') === pid); });
+}
+document.addEventListener('mouseover', function (e) {
+  var n = e.target.closest && e.target.closest('.wk .wn[data-pid]');
+  clearTimeout(T.hl);
+  if (n) hlSet(n.getAttribute('data-pid')); else T.hl = setTimeout(function () { hlSet(''); }, 150);
+});
+var DRAG = null;
+document.addEventListener('dragstart', function (e) {
+  var n = e.target.closest && e.target.closest('[data-drag]');
+  if (!n) return;
+  DRAG = n.getAttribute('data-drag');
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', n.textContent.replace('×', '')); } catch (x) { /* old Edge */ }
+  n.classList.add('drg');
+});
+document.addEventListener('dragend', function () {
+  DRAG = null;
+  [].forEach.call(document.querySelectorAll('.drg,.dro'), function (x) { x.classList.remove('drg'); x.classList.remove('dro'); });
+});
+document.addEventListener('dragover', function (e) {
+  var td = DRAG && e.target.closest && e.target.closest('td[data-drop]');
+  [].forEach.call(document.querySelectorAll('.dro'), function (x) { if (x !== td) x.classList.remove('dro'); });
+  if (!td) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  td.classList.add('dro');
+});
+document.addEventListener('drop', function (e) {
+  var td = DRAG && e.target.closest && e.target.closest('td[data-drop]'), from = DRAG;
+  if (!td) return;
+  e.preventDefault(); DRAG = null;
+  moveTo(from, td.getAttribute('data-drop'));
 });
 document.addEventListener('change', function (e) {
   var t = e.target, a = t.getAttribute && t.getAttribute('data-act');
@@ -1424,7 +1700,24 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('input', function (e) { var a = e.target.getAttribute && e.target.getAttribute('data-in'); if (a) ACT[a](e.target.value, e.target); });
 document.addEventListener('submit', function (e) { e.preventDefault(); var a = e.target.getAttribute('data-act'); if (a) ACT[a](); });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (S.assign || S.sheet || S.rm || S.pe)) closeDlg(); });
+// phone sheets: drag the header down to close; a short flick is enough
+var SW = null;
+document.addEventListener('touchstart', function (e) {
+  var h = e.target.closest && e.target.closest('.dlg .dh');
+  SW = h && narrow() && !e.target.closest('button') ? { y: e.touches[0].clientY, t: Date.now(), d: h.closest('.dlg'), dy: 0 } : null;
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+  if (!SW) return;
+  SW.dy = Math.max(0, e.touches[0].clientY - SW.y);
+  SW.d.style.transition = 'none'; SW.d.style.transform = 'translateY(' + SW.dy + 'px)';
+}, { passive: true });
+document.addEventListener('touchend', function () {
+  if (!SW) return;
+  var s = SW; SW = null;
+  if (s.dy > 120 || s.dy / Math.max(1, Date.now() - s.t) > 0.5) { closeDlg(); return; }
+  s.d.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1)'; s.d.style.transform = '';
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (S.assign || S.sheet || S.rm || S.pe || S.fab)) closeDlg(); });
 setInterval(function () { if (S.data && !S.assign && !S.sheet && !S.busy) load(); }, 60000); // load() skips while edits are queued
 if (window.BOOT) { S.data = window.BOOT; S.day = S.data.today; S.loaded = need(S.day); } // first snapshot came with the page
 render();
