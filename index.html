@@ -177,9 +177,14 @@ button{font:inherit;color:inherit}
 .fl{display:block;margin:16px 4px 8px;font-size:13px;font-weight:500;color:rgba(245,245,244,.72)}
 /* site build: sign-in card; «Вийти» only there, hidden on the sign-in screen with the export button */
 .lgn{max-width:420px;padding:4px 16px 16px}.whr{display:flex;gap:8px}.whr .fi{flex:1;width:auto}.lgn .err{margin-top:10px}
-.lo{display:none}.remote .lo{display:inline-flex}.login .hr{display:none}
+.lo{display:none}.remote .lo{display:inline-flex}
+/* «Вийти» sits with the logo: bottom of the sidebar on desktop, right end of the top bar on phones */
+.sb .lo{margin-top:auto;align-self:flex-start}@media (max-width:1100px){.sb .lo{margin:0 0 0 auto;align-self:center}}.login .hr{display:none}
 .login .hd,.login .sb{display:none}.login .ct{min-height:100vh;min-height:100dvh;justify-content:center;align-items:center}
 .lgn{width:100%;padding:28px 24px 24px}.lgn .logo{display:block;height:34px;width:auto;color:var(--ac);margin:0 0 22px}
+.pww{position:relative;flex:1;display:flex}.pww .fi{flex:1;width:auto;padding-right:48px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(245,245,244,.64);cursor:pointer}
+.eye:hover{color:#F5F5F4}.eye:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .lgt{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.lgs{margin:6px 0 4px;font-size:14px;line-height:1.45;color:rgba(245,245,244,.64)}
 /* iOS zooms into any field under 16px on focus and the page slides sideways */
 @media (max-width:1100px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
@@ -472,11 +477,12 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 <p class="sg">Розділи</p>
 <nav class="nv" id="nav" aria-label="Розділи"></nav>
 </div>
+<button class="btn lo" data-act="logout" data-arg="">Вийти</button>
 </aside>
 <div class="mn">
 <header class="hd">
 <h1 id="h1"></h1>
-<div class="hr"><button class="btn lo" data-act="logout" data-arg="">Вийти</button><button class="btn" data-act="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 11 12 15.5 16.5 11"></path><path d="M5 19.5h14"></path></svg>Експорт в Excel</button></div>
+<div class="hr"><button class="btn" data-act="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 11 12 15.5 16.5 11"></path><path d="M5 19.5h14"></path></svg>Експорт в Excel</button></div>
 </header>
 <div class="ct" id="ct"></div>
 </div>
@@ -914,9 +920,10 @@ function render() {
   focusKey(fk, sel);
   lastDlg = dk; lastDay = S.day;
 }
+var I_EYE = ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'], I_EYE_OFF = I_EYE.concat(['M4 4l16 16']);
 function vLogin() {
   var logo = document.querySelector('.brand svg'); // the sidebar (and its logo) is hidden on this screen
-  return '<form class="cd lgn" data-act="login">' + (logo ? logo.outerHTML : '') + '<h2 class="lgt">Ваші документи, будь ласка.</h2><p class="lgs">Жартую. Лише пароль.</p><label class="fl" for="pw-in">Пароль</label><div class="whr"><input id="pw-in" class="fi" type="password" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button></div>' +
+  return '<form class="cd lgn" data-act="login">' + (logo ? logo.outerHTML : '') + '<h2 class="lgt">Ваші документи, будь ласка.</h2><p class="lgs">Жартую. Лише пароль.</p><label class="fl" for="pw-in">Пароль</label><div class="whr"><span class="pww"><input id="pw-in" class="fi" type="password" autocomplete="current-password" required><button class="eye" type="button" data-act="pwEye" data-arg="" aria-label="Показати пароль" aria-pressed="false">' + svg(I_EYE, 18) + '</button></span><button class="btn" type="submit">Увійти</button></div>' +
     (S.loadErr ? '<p class="err" role="alert">' + esc(S.loadErr) + '</p>' : '') + '</form>';
 }
 var I_FLAG = ['M5 21V4', 'M5 4h12l-2.5 4 2.5 4H5'], I_PPL = TABS[2].d;
@@ -1268,6 +1275,13 @@ var ACT = {
     T.date = setTimeout(function () { if (v !== S.day) setDay(v); }, 500);
   },
   reload: load, export: exportXls, close: closeDlg,
+  // changes the field in place: a render would wipe what was typed
+  pwEye: function (a, el) {
+    var i = document.getElementById('pw-in'), show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    el.setAttribute('aria-pressed', String(show)); el.setAttribute('aria-label', show ? 'Сховати пароль' : 'Показати пароль');
+    el.innerHTML = svg(show ? I_EYE_OFF : I_EYE, 18);
+  },
   login: function () {
     var v = document.getElementById('pw-in').value;
     if (!v) return;
