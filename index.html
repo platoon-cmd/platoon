@@ -557,6 +557,16 @@ function validateAbsence(a, absences, peopleById) {
   return '';
 }
 
+// A schedule edit arrives as {before, ids}: the list the commander saw and the one they saved. Applying only that
+// difference to the list the server has now keeps people another commander added meanwhile.
+// A plain array (a page from before this change) replaces the list as it did then.
+function mergeEdit(cur, edit) {
+  if (Array.isArray(edit)) return edit;
+  var before = (edit && edit.before || []).map(String), ids = (edit && edit.ids || []).map(String);
+  return cur.filter(function (id) { return ids.indexOf(id) >= 0 || before.indexOf(id) < 0; })
+    .concat(ids.filter(function (id) { return before.indexOf(id) < 0 && cur.indexOf(id) < 0; }));
+}
+
 function applyAssign(posts, date, locId, personIds, peopleById, absences) {
   var add = personIds.map(function (id) {
     var p = peopleById[id];
@@ -763,7 +773,7 @@ var S = {
   data: null, loaded: null, loadErr: '', busy: false, toast: '',
   assign: null, sheet: null, rm: null, pe: null
 };
-var T = {}, seq = 0, shownSeq = 0, pending = '', lastDay = '', lastDlg = '', retFocus = '', lastView = '';
+var T = {}, seq = 0, shownSeq = 0, base = '', baseSeq = 0, pending = '', lastDay = '', lastDlg = '', retFocus = '', lastView = '';
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 // Ukrainian plural: pl(n, 'день', 'дні', 'днів') → '1 день', '3 дні', '5 днів'.
@@ -824,6 +834,7 @@ function call(fn, args, ok, fail, bg) {
   var my = ++seq, rg = need(S.day || today());
   var r = google.script.run.withSuccessHandler(function (snap) {
     if (write) S.busy = false;
+    if (my > baseSeq) { baseSeq = my; base = JSON.stringify(snap); } // what the server has; restored if a queued edit fails
     // while edits are queued, only the last one's reply is newer than what the screen already shows
     var fresh = bg ? Q.length === 1 : fn !== 'apiLoad' || !Q.length;
     if (fresh && my >= shownSeq) { shownSeq = my; S.data = snap; S.loaded = rg; S.loadErr = ''; if (!S.day) S.day = snap.today; }
@@ -848,22 +859,24 @@ function load() {
   call('apiLoad', [], function () { pending = ''; ensure(); }, function () { pending = ''; });
 }
 // Schedule edits show at once and reach the server one at a time, in order: each sends a location's full list,
-// so two in flight could land swapped. A failure drops the rest of the queue and reloads what the server has.
+// so two in flight could land swapped. A failure drops the rest of the queue and puts back what the server has.
 var Q = [];
 function assignNow(day, locId, ids) {
-  var rec = locId === REC;
+  var rec = locId === REC, edit = { before: hereOf(locId, day).slice(), ids: ids };
   try {
     if (rec) { var r = applyRecovery(S.data, day, ids, ctx().pb); S.data.absences = r.absences; S.data.posts = r.posts; }
     else S.data.posts = applyAssign(S.data.posts, day, locId, ids, ctx().pb, S.data.absences);
   } catch (e) { flash(e.message); render(); return false; }
   render();
   Q.push(function () {
-    call(rec ? 'apiRecovery' : 'apiAssign', rec ? [day, ids] : [day, locId, ids], function () { Q.shift(); if (Q.length) Q[0](); else ensure(); },
-      function () { Q.length = 0; load(); }, true);
+    call(rec ? 'apiRecovery' : 'apiAssign', rec ? [day, edit] : [day, locId, edit], function () { Q.shift(); if (Q.length) Q[0](); else ensure(); },
+      function () { Q.length = 0; if (base) { S.data = JSON.parse(base); render(); } load(); }, true);
   });
   if (Q.length === 1) Q[0]();
   return true;
 }
+// closing the tab while edits are still on their way would lose them
+window.addEventListener('beforeunload', function (e) { if (Q.length) { e.preventDefault(); e.returnValue = ''; } });
 function ensure() { var r = need(S.day), L = S.loaded; if (!L || r.from !== L.from || r.to !== L.to) load(); }
 
 // undo: optional function behind a «Повернути» button; such toasts stay a little longer.
@@ -1323,7 +1336,7 @@ var ACT = {
     if (!v) return;
     setPw(v); S.loadErr = ''; pending = ''; render(); load();
   },
-  logout: function () { setPw(''); S.data = null; S.loaded = null; S.loadErr = ''; Q.length = 0; render(); focusKey('#pw-in'); },
+  logout: function () { setPw(''); S.data = null; S.loaded = null; S.loadErr = ''; Q.length = 0; base = ''; render(); focusKey('#pw-in'); },
   openAssign: function (locId, el) {
     if (!inRange(S.day)) return;
     openDlg({ assign: { locId: locId, sel: hereOf(locId, S.day).slice(), q: '' } }, '#as-q', el);
