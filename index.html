@@ -178,6 +178,11 @@ button{font:inherit;color:inherit}
 /* site build: sign-in card; «Вийти» only there, hidden on the sign-in screen with the export button */
 .lgn{max-width:420px;padding:4px 16px 16px}.whr{display:flex;gap:8px}.whr .fi{flex:1;width:auto}.lgn .err{margin-top:10px}
 .lo{display:none}.remote .lo{display:inline-flex}.login .hr{display:none}
+.login .hd,.login .sb{display:none}.login .ct{min-height:100vh;min-height:100dvh;justify-content:center;align-items:center}
+.lgn{width:100%;padding:28px 24px 24px}.lgn .logo{display:block;height:34px;width:auto;color:var(--ac);margin:0 0 22px}
+.lgt{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.lgs{margin:6px 0 4px;font-size:14px;line-height:1.45;color:rgba(245,245,244,.64)}
+/* iOS zooms into any field under 16px on focus and the page slides sideways */
+@media (max-width:1100px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
 .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dates.one{grid-template-columns:minmax(0,1fr)}
 .dates .fi,.dlg .fi{width:100%;color-scheme:dark}
@@ -910,7 +915,8 @@ function render() {
   lastDlg = dk; lastDay = S.day;
 }
 function vLogin() {
-  return '<form class="cd lgn" data-act="login"><label class="fl" for="pw-in">Пароль</label><div class="whr"><input id="pw-in" class="fi" type="password" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button></div>' +
+  var logo = document.querySelector('.brand svg'); // the sidebar (and its logo) is hidden on this screen
+  return '<form class="cd lgn" data-act="login">' + (logo ? logo.outerHTML : '') + '<h2 class="lgt">Ваші документи, будь ласка.</h2><p class="lgs">Жартую. Лише пароль.</p><label class="fl" for="pw-in">Пароль</label><div class="whr"><input id="pw-in" class="fi" type="password" autocomplete="current-password" required><button class="btn" type="submit">Увійти</button></div>' +
     (S.loadErr ? '<p class="err" role="alert">' + esc(S.loadErr) + '</p>' : '') + '</form>';
 }
 var I_FLAG = ['M5 21V4', 'M5 4h12l-2.5 4 2.5 4H5'], I_PPL = TABS[2].d;
