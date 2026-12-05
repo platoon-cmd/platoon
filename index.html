@@ -187,6 +187,13 @@ button{font:inherit;color:inherit}
 /* IBM Plex draws the password dot (●) very large; the system font has the usual small one */
 .pww input[type=password]{font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:.06em}
 .eye:hover{color:#F5F5F4}.eye:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+/* copy-the-day icon beside the day title: quiet until hovered, a ✓ for a moment after copying */
+.tbr{display:flex;align-items:center;gap:6px}
+.cpi{position:relative;flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:rgba(245,245,244,.5);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),color 150ms ease,background-color 150ms ease}
+.cpi::before{content:'';position:absolute;inset:-5px}.cpi:active{transform:scale(.94)}.cpi:disabled{opacity:.35;cursor:default}
+.cpi:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){.cpi:not(:disabled):hover{color:#F5F5F4;background:rgba(255,255,255,.07)}}
+@media (prefers-reduced-motion:reduce){.cpi{transition:none}}
 .lgt{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.lgs{margin:6px 0 4px;font-size:14px;line-height:1.45;color:rgba(245,245,244,.64)}
 /* iOS zooms into any field under 16px on focus and the page slides sideways */
 @media (max-width:1100px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
@@ -994,6 +1001,25 @@ function recRow(c, D, ok) {
       '<span class="until">' + (a.to ? 'до ' + shortDate(a.to) : 'без дати') + '</span></button><button class="cxb" aria-label="' + esc('Видалити запис: ' + p.name + ', відновлення') + '" data-act="delAbs" data-arg="' + esc(a.id) + '">×</button></span>';
   }).join('') + (n ? '' : '<span class="none">нікого</span>') + '</span><span class="' + (n ? 'n' : 'n z') + '">' + n + '</span><button class="btn sq" aria-label="Додати людей: відновлення" data-act="openAssign" data-arg="' + REC + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button></div>';
 }
+// Plain text of one day's schedule for the WhatsApp group: locations with names, then recovery, then a count of the absent.
+function dayText(D) {
+  var c = ctx(), dd = postsOn(D), aw = absOn(D, c), name = function (id) { return (c.pb[id] || {}).name; };
+  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(function (l) { return l.name + ' — ' + dd.byLoc[l.id].map(name).join(', '); });
+  var rec = aw.filter(function (a) { return a.t === REC; }), away = aw.filter(function (a) { return a.t !== REC; });
+  return ['Розклад на ' + lg(D) + ' (' + wdOf(D).toLowerCase() + ')', ''].concat(posts.length ? posts : ['Нікого не поставлено'], [''],
+    rec.length ? ['Відновлення — ' + rec.map(function (a) { return name(a.personId); }).join(', ')] : [],
+    ['Відсутні — ' + (away.length ? away.length + ' (' + typeSum(away) + ')' : 'немає')]).join('\n');
+}
+// execCommand: for pages without the async clipboard (plain http, older browsers)
+function copyOld(t) {
+  var a = document.createElement('textarea'), ok = false;
+  a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.appendChild(a); a.select();
+  try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ }
+  document.body.removeChild(a);
+  return ok;
+}
+var I_COPY = svg(['M8.5 8.5h10v11h-10z', 'M5.5 15.5v-11h10'], 18), I_OK = svg(['M5 12.5l4.5 4.5L19 7.5'], 18);
 function vSched(c) {
   var D = S.day, t = today(), dd = postsOn(D), f = S.f, q = S.q.trim().toLowerCase(), ok = inRange(D);
   var act = c.locs.filter(function (l) { return l.active; });
@@ -1027,7 +1053,8 @@ function vSched(c) {
     ['Локацій задіяно', 'kn', used, 'з ' + act.length + ' у довіднику'],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
   ]) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
-    '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + wdOf(D) + ', ' + lg(D) + '</h2>' +
+    '<div class="tb-t"><div class="tbr"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + wdOf(D) + ', ' + lg(D) + '</h2>' +
+    '<button class="cpi" data-act="copyDay" data-arg="" title="Копіювати розклад" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (ok ? '' : ' disabled') + '>' + I_COPY + '</button></div>' +
     '<span class="dsub" style="font-size:13px;color:rgba(245,245,244,.62)">' + (ok ? kind + ' · ' + persons(dd.n) + ' на постах, ' + pl(used, 'локація', 'локації', 'локацій') : 'завантаження…') + '</span></div>' +
     '<div class="tb-c"><button class="btn" data-act="today" data-arg=""' + (D === t ? ' disabled' : '') + '>Сьогодні</button><label class="vh" for="d-pick">Обрати дату</label>' +
     '<span class="dpk"><input id="d-pick" type="date" value="' + D + '" data-act="date"><span class="dv">' + dots(D) + '</span>' + I_CAL + '</span>' +
@@ -1277,6 +1304,13 @@ var ACT = {
     T.date = setTimeout(function () { if (v !== S.day) setDay(v); }, 500);
   },
   reload: load, export: exportXls, close: closeDlg,
+  copyDay: function (a, el) {
+    var t = dayText(S.day), done = function () {
+      flash('Розклад скопійовано — вставляйте у WhatsApp');
+      el.innerHTML = I_OK; clearTimeout(T.cpi); T.cpi = setTimeout(function () { el.innerHTML = I_COPY; }, 1500); // a re-render resets it anyway
+    }, old = function () { if (copyOld(t)) done(); else flash('Не вдалося скопіювати'); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, old); else old();
+  },
   // changes the field in place: a render would wipe what was typed
   pwEye: function (a, el) {
     var i = document.getElementById('pw-in'), show = i.type === 'password';
