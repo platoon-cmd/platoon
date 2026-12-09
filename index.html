@@ -1000,9 +1000,8 @@ function load() {
 // Schedule edits show at once and reach the server one at a time, in order: each sends a location's full list,
 // so two in flight could land swapped. A failure drops the rest of the queue and puts back what the server has.
 var Q = [];
-// «Що робить» is asked only on these posts (by name, as in the directory)
-var NOTE_LOCS = ['Фокстрот', 'Космос', 'Череп', 'Побічні задачі'];
-function noteLoc(locId) { var l = locId !== REC && ctx().lb[locId]; return !!l && NOTE_LOCS.indexOf(l.name.trim()) >= 0; }
+// «Що робить» is asked only on locations the server marks (column «Що робить» in «Локації»)
+function noteLoc(locId) { var l = locId !== REC && ctx().lb[locId]; return !!l && !!l.note; }
 function assignNow(day, locId, ids, notes) {
   var rec = locId === REC, edit = { before: hereOf(locId, day).slice(), ids: ids };
   if (notes && !rec) edit.notes = notes; // { personId: «що робить» }, '' clears
