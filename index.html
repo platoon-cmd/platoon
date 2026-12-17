@@ -1006,6 +1006,7 @@ function call(fn, args, ok, fail, bg) {
     if (fresh && my >= shownSeq) { shownSeq = my; S.data = snap; S.loaded = rg; S.loadErr = ''; if (!S.day) S.day = snap.today; }
     render();
     if (ok) ok(snap);
+    if (write) ensure(); // a load skipped meanwhile
   }).withFailureHandler(function (e) {
     if (write) S.busy = false;
     var msg = (e && e.message) || String(e);
@@ -1013,12 +1014,24 @@ function call(fn, args, ok, fail, bg) {
     flash(msg);
     if (fail) fail(msg);
     render();
+    if (write && S.data) ensure();
   });
   if (write) { S.busy = true; render(); }
   r[fn].apply(r, args.concat([rg.from, rg.to]));
 }
+// Absence writes one after another; the first failure stops them (call() shows it).
+function callAll(list, ok, fail) {
+  call(list[0][0], list[0][1], function () { if (list.length > 1) callAll(list.slice(1), ok, fail); else ok(); }, fail);
+}
+// A later record of the same kind without a return date. × used to cut a record in two, so this is the rest of the same
+// absence: it goes together with it. Later records with dates are separate plans and stay.
+function tailsOf(a) {
+  return S.data.absences.filter(function (x) { return x.id !== a.id && x.personId === a.personId && x.t === a.t && !x.to && x.from > a.from; });
+}
+function delCall(a) { return ['apiDeleteAbsence', [a.id]]; }
+function addCall(a) { return ['apiSaveAbsence', [{ id: null, t: a.t, personId: a.personId, from: a.from, to: a.to }]]; }
 function load() {
-  if (Q.length) return; // runs again once the queue drains
+  if (Q.length || S.busy) return; // runs again after the save: loads take no lock, so one sent now could return the data from before it
   var r = need(S.day || today()), k = r.from + r.to;
   if (pending === k) return;
   pending = k;
@@ -1672,10 +1685,11 @@ var ACT = {
     if (!a) return;
     var sheet = function () { return S.sheet && S.sheet.id === a.id; }; // pressed in the record's dialog, not on ×
     flash('Видалення…');
-    call('apiDeleteAbsence', [a.id], function () {
+    var all = [a].concat(tailsOf(a));
+    callAll(all.map(delCall), function () {
       if (sheet()) closeDlg();
       flash('Запис видалено: ' + c.pb[a.personId].name + ', ' + a.t.toLowerCase(), function () {
-        call('apiSaveAbsence', [{ id: null, t: a.t, personId: a.personId, from: a.from, to: a.to }], function () { flash('Запис повернуто: ' + c.pb[a.personId].name + ', ' + a.t.toLowerCase()); });
+        callAll(all.map(addCall), function () { flash('Запис повернуто: ' + c.pb[a.personId].name + ', ' + a.t.toLowerCase()); });
       });
     }, function (m) { if (sheet()) S.sheet.err = { dates: m }; });
   },
@@ -1687,10 +1701,11 @@ var ACT = {
     if (d <= a.from) return ACT.delAbs(id);
     var rec = function (to) { return { id: a.id, t: a.t, personId: a.personId, from: a.from, to: to }; };
     var who = c.pb[a.personId].name + ', ' + a.t.toLowerCase();
+    var tails = tailsOf(a);
     flash('Видалення…');
-    call('apiSaveAbsence', [rec(addDays(d, -1))], function () {
+    callAll([['apiSaveAbsence', [rec(addDays(d, -1))]]].concat(tails.map(delCall)), function () {
       flash('Прибрано з ' + lg(d) + ': ' + who, function () {
-        call('apiSaveAbsence', [rec(a.to)], function () { flash('Повернуто: ' + who); });
+        callAll([['apiSaveAbsence', [rec(a.to)]]].concat(tails.map(addCall)), function () { flash('Повернуто: ' + who); });
       });
     });
   },
