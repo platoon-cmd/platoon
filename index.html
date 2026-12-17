@@ -1264,7 +1264,7 @@ function vWeek(c) {
       return '<td class="wcell' + (d === t ? ' td' : '') + '"><button class="wc" data-act="addOn" data-arg="' + esc(TT + '|' + d) + '" aria-label="' + esc('Додати: ' + tl + ' з ' + lg(d)) + '"></button><div class="wcl">' +
         (rs.length ? rs.map(function (a) {
           var p = c.pb[a.personId];
-          return '<span class="wn k' + esc(p.p) + hit(p) + '" data-pid="' + esc(a.personId) + '"><button class="wnt wne" data-act="editAbs" data-arg="' + esc(a.id) + '" title="' + esc(absRange(a)) + '" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '">' + esc(p.name) + '</button><button class="wx" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '" aria-label="' + esc('Прибрати ' + lg(d) + ': ' + p.name + ', ' + tl) + '">×</button></span>';
+          return '<span class="wn k' + esc(p.p) + hit(p) + '" data-pid="' + esc(a.personId) + '"><button class="wnt wne" data-act="editAbs" data-arg="' + esc(a.id) + '" title="' + esc(absRange(a)) + '" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '">' + esc(p.name) + '</button><button class="wx" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '">×</button></span>';
         }).join('') : '<span class="wz">—</span>') + '</div></td>';
     }).join('') + '</tr>';
   }).join('');
@@ -1315,7 +1315,7 @@ function vSched(c) {
     var off = S.absOff && !q, abs = !(aw.length || !q) ? '' : '<div class="' + (aw.length ? 'tr' : 'tr e') + '"><b><button class="wahb" data-act="absFold" data-arg="' + d + '" aria-expanded="' + !off + '">' + I_NEXT + 'Відсутні</button></b>' + (off ? '<span class="chips"></span>' : '<span class="chips">' + aw.map(function (a) {
       var p = c.pb[a.personId], tl = a.t.toLowerCase();
       return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
-        '<span class="until">' + esc(tl) + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : '') + '</span></button><button class="cxb" aria-label="' + esc('Прибрати ' + lg(d) + ': ' + p.name + ', ' + tl) + '" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '">×</button></span>';
+        '<span class="until">' + esc(tl) + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : '') + '</span></button><button class="cxb" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '">×</button></span>';
     }).join('') + '</span>') + '<span class="' + (aw.length ? 'n' : 'n z') + '">' + aw.length + '</span><button class="btn sq" aria-label="' + esc('Додати відсутність, ' + lg(d)) + '" data-act="addMenu" data-arg="' + d + '">' + I_PLUS + '</button></div>';
     var freeRow = free.length ? '<div class="frl"><span>Вільні:</span>' + free.map(function (l) { return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + d) + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(d)) + '">' + esc(l.name) + '</button>'; }).join('') + '</div>' : '';
     return '<section class="dsec' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" id="ds-' + d + '" aria-label="' + esc(wdOf(d) + ', ' + lg(d)) + '"><div class="dsh"><button class="dshb" data-act="pickDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + '><b>' + wdOf(d) + ', ' + lg(d) + '</b><span>' + (ok ? kind + ' · ' + persons(pf ? dd.spp[pf - 1] : dd.n) + ' на локаціях' + (pf ? ' з ' + pf + ' взводу' : '') : 'завантаження…') + '</span></button>' +
@@ -1679,25 +1679,18 @@ var ACT = {
       });
     }, function (m) { if (sheet()) S.sheet.err = { dates: m }; });
   },
-  // × in a day: only that day leaves the record (its start or end moves, or it splits in two); a one-day record is deleted
+  // × in a day: the absence ends the day before, so that day and all later ones go; × on its first day deletes the record
   delAbsDay: function (k) {
     var i = k.indexOf('|'), id = k.slice(0, i), d = k.slice(i + 1), c = ctx();
     var a = S.data.absences.filter(function (x) { return String(x.id) === id; })[0];
     if (!a) return;
-    if (a.from === d && a.to === d) return ACT.delAbs(id);
-    var rec = function (nid, from, to) { return { id: nid, t: a.t, personId: a.personId, from: from, to: to }; };
-    var who = c.pb[a.personId].name + ', ' + a.t.toLowerCase(), msg = 'Прибрано ' + lg(d) + ': ' + who;
-    var undo = function (nid) { // put the record back as it was, after deleting the split-off part
-      var back = function () { call('apiSaveAbsence', [rec(a.id, a.from, a.to)], function () { flash('Повернуто: ' + who); }); };
-      return function () { if (nid != null) call('apiDeleteAbsence', [nid], back); else back(); };
-    };
+    if (d <= a.from) return ACT.delAbs(id);
+    var rec = function (to) { return { id: a.id, t: a.t, personId: a.personId, from: a.from, to: to }; };
+    var who = c.pb[a.personId].name + ', ' + a.t.toLowerCase();
     flash('Видалення…');
-    if (d === a.from) call('apiSaveAbsence', [rec(a.id, addDays(d, 1), a.to)], function () { flash(msg, undo(null)); });
-    else if (d === a.to) call('apiSaveAbsence', [rec(a.id, a.from, addDays(d, -1))], function () { flash(msg, undo(null)); });
-    else call('apiSaveAbsence', [rec(a.id, a.from, addDays(d, -1))], function () {
-      call('apiSaveAbsence', [rec(null, addDays(d, 1), a.to)], function (snap) {
-        var n = snap.absences.filter(function (x) { return x.personId === a.personId && x.t === a.t && x.from === addDays(d, 1); })[0];
-        flash(msg, undo(n ? n.id : null));
+    call('apiSaveAbsence', [rec(addDays(d, -1))], function () {
+      flash('Прибрано з ' + lg(d) + ': ' + who, function () {
+        call('apiSaveAbsence', [rec(a.to)], function () { flash('Повернуто: ' + who); });
       });
     });
   },
