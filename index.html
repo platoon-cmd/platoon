@@ -951,9 +951,11 @@ function span(a, b, sep) { if (a === b) return lg(a); return a.slice(0, 7) === b
 function daysFrom(a, b) { var out = []; for (var d = a; d <= b; d = addDays(d, 1)) out.push(d); return out; }
 function byId(list) { var m = Object.create(null); list.forEach(function (x) { m[x.id] = x; }); return m; }
 function today() { return S.data ? S.data.today : normDate(new Date(), 'Europe/Kyiv'); }
-// Loaded range: month and week of the selected day ∪ current week ∪ current month.
+// The month of d as whole weeks: Monday of its first week to Sunday of its last.
+function monthWeeks(d) { var m = monthRange(d); return { from: weekRange(m.from).from, to: weekRange(m.to).to }; }
+// Loaded range: whole weeks of the selected day's month ∪ current week ∪ current month.
 function need(d) {
-  var t = today(), r = [monthRange(d), weekRange(d), weekRange(t), monthRange(t)];
+  var t = today(), r = [monthWeeks(d), weekRange(t), monthRange(t)];
   return { from: r.map(function (x) { return x.from; }).sort()[0], to: r.map(function (x) { return x.to; }).sort()[r.length - 1] };
 }
 // Phones get the day view with a strip of the week's days; the week table needs a wider screen.
@@ -1541,35 +1543,54 @@ function vRemove(c, still) {
 
 // ---- export ----
 function saved(name) { return function (ok) { if (ok) flash('Файл збережено: ' + name); }; }
+// Same grouping as the on-screen list: a bold «N взвод» row with the platoon total, then its people. st: from statsCalc.
+function peopleSheet(title, daysHead, st, f) {
+  var rows = [['Позивний', 'Взвод', daysHead, 'Днів у періоді', 'Де (локація і дні)']], heads = [];
+  [1, 2, 3].filter(function (p) { return !f || p === f; }).forEach(function (p) {
+    var ps = st.list.filter(function (r) { return r.p === p; });
+    if (!ps.length) return;
+    heads.push(rows.length);
+    rows.push([p + ' взвод', '', ps.reduce(function (a, r) { return a + r.days; }, 0), '', '']);
+    ps.forEach(function (r) { rows.push([r.name, r.p, r.days, st.nd, r.where]); });
+  });
+  return { name: title, rows: rows, widths: [20, 8, Math.max(16, daysHead.length + 2), 16, 44], boldRows: heads };
+}
+// The month of the selected day: its weeks one under another, always whole (the first and last run into the
+// neighbouring months), then totals per day and per person for the month itself, planned days included. null while the month is loading.
+function monthBook(c) {
+  var m = monthRange(S.day), ds = daysFrom(m.from, m.to), full = monthWeeks(S.day), P = {};
+  if (!inRange(full.from) || !inRange(full.to)) return null;
+  daysFrom(full.from, full.to).forEach(function (d) { P[d] = postsOn(d); });
+  var mt = monthTitle(S.day), rows = [[mt.charAt(0).toUpperCase() + mt.slice(1), 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота', 'Неділя']], heads = [];
+  for (var w = full.from; w <= m.to; w = addDays(w, 7)) {
+    var wk = daysFrom(w, addDays(w, 6));
+    if (rows.length > 1) rows.push([]);
+    heads.push(rows.length);
+    rows.push([span(wk[0], wk[6], '–')].concat(wk.map(function (d) { return d.slice(8, 10) + '.' + d.slice(5, 7); })));
+    c.locs.forEach(function (l) {
+      rows.push([l.name].concat(wk.map(function (d) {
+        return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name + (P[d].note[id] ? ' (' + P[d].note[id] + ')' : ''); }).join(', ');
+      })));
+    });
+  }
+  return [
+    { name: 'Зайнятість', rows: rows, widths: [24, 24, 24, 24, 24, 24, 24, 24], freezeCol: true, boldFirstCol: true, boldRows: heads },
+    { name: 'Кількість по днях', rows: [['Дата', 'День', '1 взвод', '2 взвод', '3 взвод', 'Разом']].concat(ds.map(function (d) { var v = P[d].spp; return [dots(d), wdOf(d), v[0], v[1], v[2], P[d].n]; })), widths: [14, 14, 10, 10, 10, 10] },
+    peopleSheet('Люди за місяць', 'Днів на локаціях, разом із планом', statsCalc(S.data.posts, S.data.people, S.data.locs, m.from, m.to), 0)
+  ];
+}
 function exportXls() {
   if (!S.data) return;
   var c = ctx(), name;
   if (S.tab === 'sched') {
-    var wr = weekRange(S.day), ds = daysFrom(wr.from, wr.to), P = {}; // the week on screen
-    if (!inRange(ds[0]) || !inRange(ds[ds.length - 1])) { flash('Дані ще завантажуються.'); return; }
-    ds.forEach(function (d) { P[d] = postsOn(d); });
-    var rows1 = [['Локація'].concat(ds.map(function (d) { return WDS[new Date(d + 'T00:00:00Z').getUTCDay()] + ' ' + d.slice(8, 10) + '.' + d.slice(5, 7); }))].concat(c.locs.map(function (l) {
-      return [l.name].concat(ds.map(function (d) { return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name + (P[d].note[id] ? ' (' + P[d].note[id] + ')' : ''); }).join(', '); }));
-    }));
-    var rows2 = [['Дата', 'День', '1 взвод', '2 взвод', '3 взвод', 'Разом']].concat(ds.map(function (d) { var v = P[d].spp; return [dots(d), wdOf(d), v[0], v[1], v[2], P[d].n]; }));
-    name = 'zainyatist_' + wr.from + '_' + wr.to + '.xlsx';
-    xlSave(name, xlBook([
-      { name: 'Зайнятість', rows: rows1, widths: [24].concat(ds.map(function () { return 24; })), freezeCol: true, boldFirstCol: true },
-      { name: 'Кількість по днях', rows: rows2, widths: [14, 14, 10, 10, 10, 10] }
-    ])).then(saved(name));
+    var b = monthBook(c);
+    if (!b) { flash('Дані ще завантажуються.'); return; }
+    name = 'zainyatist_' + S.day.slice(0, 7) + '.xlsx';
+    xlSave(name, xlBook(b)).then(saved(name));
   } else if (S.tab === 'stats') {
-    var st = statsOf(c), f = S.sf;
-    var rows = [['Позивний', 'Взвод', 'Днів на локаціях', 'Днів у періоді', 'Де (локація і дні)']], heads = [];
-    // Same grouping as the on-screen list: a bold «N взвод» row with the platoon total, then its people.
-    [1, 2, 3].filter(function (p) { return !f || p === f; }).forEach(function (p) {
-      var ps = st.s.list.filter(function (r) { return r.p === p; });
-      if (!ps.length) return;
-      heads.push(rows.length);
-      rows.push([p + ' взвод', '', ps.reduce(function (a, r) { return a + r.days; }, 0), '', '']);
-      ps.forEach(function (r) { rows.push([r.name, r.p, r.days, st.s.nd, r.where]); });
-    });
+    var st = statsOf(c);
     name = 'statystyka_' + ({ day: 'den', week: 'tyzhden', month: 'misyac' })[S.range] + '_' + st.from + '_' + st.last + '.xlsx';
-    xlSave(name, xlBook([{ name: 'Люди', rows: rows, widths: [20, 8, 16, 16, 44], boldRows: heads }])).then(saved(name));
+    xlSave(name, xlBook([peopleSheet('Люди', 'Днів на локаціях', st.s, S.sf)])).then(saved(name));
   } else {
     var so = statusToday(c);
     name = 'sklad_' + today() + '.xlsx';
