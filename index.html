@@ -54,18 +54,6 @@ button{font:inherit;color:inherit}
 .seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
 .seg button{min-height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;font-size:13px;color:rgba(245,245,244,.72);cursor:pointer;transition:background-color .4s cubic-bezier(.32,.72,0,1)}
 .seg button.on{background:#F5F5F4;color:#050505;font-weight:600}
-.bars{display:flex;align-items:flex-end;gap:8px;height:216px}
-.bc{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;border:0;padding:0;border-radius:6px;background:transparent;cursor:pointer}
-.bc:hover{background:rgba(255,255,255,.05)}
-.bc.sel{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.bc i{display:block;width:100%;max-width:44px;margin:0 auto}
-.bc .bv{display:block;margin:0 auto 4px;font:500 12px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.85)}
-.bc.nx::before{content:'';position:absolute;left:-4px;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.3)}
-.bc i:first-child{border-radius:3px 3px 0 0}
-.bc.fut{opacity:.5}
-.bx{display:flex;gap:8px;margin-top:8px}
-.bx span{flex:1 1 0;min-width:0;text-align:center;font:500 12px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.78)}
-.bx span.td{color:var(--ac);font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:rgba(245,245,244,.72)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .q1{background:#F2F2F2}.q2{background:#B5B5B5}.q3{background:#7A7A7A}
@@ -182,7 +170,7 @@ button{font:inherit;color:inherit}
 .lead{margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(245,245,244,.62)}
 .fl{display:block;margin:16px 4px 8px;font-size:13px;font-weight:500;color:rgba(245,245,244,.72)}
 .fln{font-weight:400;color:rgba(245,245,244,.45)}
-.nts{display:grid;gap:6px}
+.nts{display:grid;gap:6px;max-height:164px;overflow-y:auto;padding:2px}.ntb{justify-self:start;text-align:left;min-height:36px} /* own notes scroll, so the list of people keeps its height */
 .nt{display:grid;grid-template-columns:minmax(72px,auto) 1fr;align-items:center;gap:10px;font-size:14px}
 .nt .fi{width:auto;min-width:0}
 .nt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -274,7 +262,7 @@ body.panel .kp{grid-template-columns:repeat(2,minmax(0,1fr))}body.panel .wk .ln{
 /* polish: browser surfaces */
 html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 ::selection{background:rgba(242,175,0,.3);color:#F5F5F4}
-.kn,.tr .n,.pd,.dv,.bv,.bx span,.until{font-variant-numeric:tabular-nums}
+.kn,.tr .n,.pd,.dv,.until{font-variant-numeric:tabular-nums}
 
 /* polish: KPI row is 4-up or 2×2, never 3 + an orphan */
 .kp{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
@@ -336,7 +324,6 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .pk.on{border-color:var(--ac);background:rgba(242,175,0,.08)}
 .pk.bz{border-color:rgba(111,168,232,.4);background:rgba(111,168,232,.1)}.pk.bz .pn2{color:#9CC4F0} /* already on another post that day */
 .dy.sel{box-shadow:inset 0 0 0 1.5px var(--ac)}
-.bc.sel{box-shadow:inset 0 0 0 1px rgba(242,175,0,.6)}
 .mb i{background:var(--ac)}
 .toast{background:var(--ac);color:var(--ac-ink)}
 .brand svg.logo{display:block;height:42px;width:auto;color:var(--ac)}
@@ -349,10 +336,9 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 @keyframes fillX{from{transform:scaleX(0)}to{transform:none}}
 .ct.in>*{animation:vIn .32s cubic-bezier(.2,.8,.2,1) both}
 .ct.in>:nth-child(2){animation-delay:.04s}.ct.in>:nth-child(3){animation-delay:.08s}.ct.in>:nth-child(n+4){animation-delay:.12s}
-.ct.in .bc{animation:rise .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.15s + min(var(--i,0),15) * 45ms)}
 .ct.in .mb i{transform-origin:left;animation:fillX .6s .18s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fadeIn{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ct.in>*,.ct.in .mb i{animation:none}.ct.in .bc{animation:fadeIn .4s ease-out both}}
+@media (prefers-reduced-motion:reduce){.ct.in>*,.ct.in .mb i{animation:none}}
 /* phone and tablet: section tabs live in a bottom bar within thumb reach */
 @media (max-width:1100px){
   .nv{position:fixed;left:0;right:0;bottom:0;z-index:10;flex-wrap:nowrap;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);border-top:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -360,12 +346,6 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
   .nvb svg{width:20px;height:20px}
   .ct{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-}
-/* phone: a month of bars scrolls sideways instead of squeezing the day numbers together */
-@media (max-width:760px){
-  .bsc.many{overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:thin}
-  .bsc.many .bars,.bsc.many .bx{width:max-content;min-width:100%}
-  .bsc.many .bc,.bsc.many .bx span{flex:0 0 26px}
 }
 /* stats day view: per-location stacked bars */
 .hl{display:grid;grid-template-columns:200px minmax(0,1fr) 40px;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
@@ -591,6 +571,60 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .dnone{padding:12px 16px;margin:0}
 .wl .tr .n{text-align:right}
 .fbm{display:grid;gap:8px;margin-top:12px}.fbm .btn{justify-content:flex-start;min-height:52px;font-size:15px}
+/* week table: empty cells recede, callsigns and location names the same size */
+.wz{color:rgba(245,245,244,.13)}
+.wn,.wk tr.wab .ln{font-size:14px}body.panel .wn,body.panel .wk .ln{font-size:13.5px}
+/* week table: the picked day's locations with nobody on them */
+.gap{border-top:0;padding:4px 20px 14px;font-size:13px}
+.gap .frb{font-size:13px;border-color:rgba(242,175,0,.45)}
+@media (hover:hover) and (pointer:fine){.gap .frb:hover{background:rgba(242,175,0,.12)}}
+/* roster: «В наявності» is the normal state, so it is plain text and colour marks the exceptions; × stays quiet until needed */
+.tag{background:rgba(255,255,255,.1);color:#F5F5F4}
+.tag.ok{padding:0;background:none;color:rgba(245,245,244,.62);font-size:13px}
+.rr .btn.sq.rmx{border-color:transparent;background:none;color:rgba(245,245,244,.5)}
+.rr .btn.sq.rmx:focus-visible{color:#F5F5F4}
+@media (hover:hover) and (pointer:fine){.rr .btn.sq.rmx:hover{background:rgba(255,255,255,.08);color:#F5F5F4}}
+/* statistics: card notes wrap to a second line instead of being cut */
+.kp.sm:not(.mini) .ks{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+/* depth: page < menu < card < dialog, each a step lighter, lit from above; fields and switches are pressed in, the chosen one is raised */
+:root{--bg:#09090A;--sb:#0F0F10;--card:#151516;--dlg:#1B1B1D;--up:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.5),0 16px 32px -16px rgba(0,0,0,.8);--in:inset 0 1px 3px rgba(0,0,0,.5)}
+.cd{background:linear-gradient(180deg,#202022 0,var(--card) 180px) var(--card);box-shadow:var(--up)}
+.bdr{box-shadow:var(--up)}
+.dlg{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 80px rgba(0,0,0,.7)}
+.ic,.ki{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.tb-c .btn,.hr .btn{background:linear-gradient(180deg,#2A2A2D,#1E1E20);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.35)}
+@media (hover:hover) and (pointer:fine){.tb-c .btn:not(:disabled):hover,.hr .btn:hover{background:linear-gradient(180deg,#343438,#27272A)}}
+.seg,.fi{background:rgba(0,0,0,.28);box-shadow:var(--in)}
+.seg button.on,.wd.on{background:linear-gradient(180deg,#FFC530,var(--ac));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.4)}
+.mb{box-shadow:var(--in)}
+.wk thead th{background:#1B1B1D}
+.wsk,.dsh{background:#1A1A1C}.dsec.on .dsh{background:#221F15}
+@media (max-width:1100px){.sb{background:#0F0F10}}
+/* statistics: this week or month against the one before, a big number per platoon */
+.dfc{padding:20px}.dfc h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}.dfc p{margin:4px 0 0;font-size:13px;color:rgba(245,245,244,.62)}
+.df{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.df>div{display:grid;gap:4px;justify-items:start}
+.dfl{font-size:14px;color:rgba(245,245,244,.72)}
+.dfa{font-size:55px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dfw{font-size:14px;color:rgba(245,245,244,.62);font-variant-numeric:tabular-nums}.dfw .kn{margin-left:8px;font-size:14px;font-weight:600}
+.kp.sm:not(.mini) .kl{white-space:normal}
+.kn.up{color:#4ADE9E}.kn.down{color:#FF8F85}
+/* wide: a tile per platoon, the words beside the number, so the width is filled instead of left empty */
+@media (min-width:761px){.df{gap:12px;margin-top:16px}.df>div{grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:16px;row-gap:2px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.dfa{grid-area:1/1/3/2;font-size:44px}.dfl{align-self:end;color:#F5F5F4;font-weight:500}}
+@media (max-width:760px){.dfc{padding:16px}.df{gap:8px}.dfa{font-size:34px}}
+/* phone: a shorter top, so the day's people show on the first screen */
+@media (max-width:760px){
+  .sb{padding:6px 12px}.brand svg.logo{height:34px}
+  .hd{padding:6px 16px;flex-wrap:nowrap}.hd h1{font-size:19px}.hd h1 .ic{display:none}
+  .hr [data-act="export"]{width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0;border-color:transparent;background:none}
+  .ct{gap:10px;padding-top:10px}
+  .bdr{padding:8px 12px;gap:10px}.bdr p{line-height:1.4}
+  .kp.mini .kc{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'n l';column-gap:8px;padding:8px 12px}
+  .kp.mini .ki,.kp.mini .ks{display:none}.kp.mini .kl{align-self:center;margin:0}
+  .wl .tb-h{padding-top:10px;padding-bottom:10px}
+  .wl .tb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* the date field and the strip already show the week */
+  .wl .wstrip{padding-top:6px}.wl .tbar{padding-top:8px;padding-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -939,9 +973,9 @@ function pl(n, one, few, many) {
   var a = n % 10, b = n % 100;
   return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
 }
+function dayDiff(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
 function persons(n) { return pl(n, 'особа', 'особи', 'осіб'); }
 function dn(n) { return pl(n, 'день', 'дні', 'днів'); }
-function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1).replace('.', ','); }
 function lg(s) { return +s.slice(8, 10) + ' ' + MG[+s.slice(5, 7) - 1]; }
 function monthTitle(s) { return MN[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4); }
 function wdOf(s) { return WDL[new Date(s + 'T00:00:00Z').getUTCDay()]; }
@@ -953,9 +987,10 @@ function byId(list) { var m = Object.create(null); list.forEach(function (x) { m
 function today() { return S.data ? S.data.today : normDate(new Date(), 'Europe/Kyiv'); }
 // The month of d as whole weeks: Monday of its first week to Sunday of its last.
 function monthWeeks(d) { var m = monthRange(d); return { from: weekRange(m.from).from, to: weekRange(m.to).to }; }
-// Loaded range: whole weeks of the selected day's month ∪ current week ∪ current month.
+// Loaded range: whole weeks of the selected day's month ∪ current week ∪ current month; last month only for its statistics.
 function need(d) {
-  var t = today(), r = [monthWeeks(d), weekRange(t), monthRange(t)];
+  var t = today(), w = weekRange(t), r = [monthWeeks(d), { from: addDays(w.from, -7), to: w.to }, monthRange(t)]; // the week before too: statistics compare with it
+  if (S.tab === 'stats' && S.range === 'month') r.push(monthRange(addDays(monthRange(t).from, -1)));
   return { from: r.map(function (x) { return x.from; }).sort()[0], to: r.map(function (x) { return x.to; }).sort()[r.length - 1] };
 }
 // Phones get the day view with a strip of the week's days; the week table needs a wider screen.
@@ -1083,7 +1118,7 @@ function moveTo(from, to) {
 }
 // closing the tab while edits are still on their way would lose them
 window.addEventListener('beforeunload', function (e) { if (Q.length) { e.preventDefault(); e.returnValue = ''; } });
-function ensure() { var r = need(S.day), L = S.loaded; if (!L || r.from !== L.from || r.to !== L.to) load(); }
+function ensure() { var r = need(S.day), L = S.loaded; if (!L || r.from < L.from || r.to > L.to) load(); }
 
 // undo: optional function behind a «Повернути» button; such toasts stay a little longer.
 function flash(t, undo) {
@@ -1118,7 +1153,7 @@ function closeDlg() { S.assign = null; S.sheet = null; S.rm = null; S.pe = null;
 // ---- render ----
 function render() {
   var ae = document.activeElement, fk = fkey(ae), sel = ae && typeof ae.selectionStart === 'number' ? [ae.selectionStart, ae.selectionEnd] : null;
-  var keep = [].map.call(document.querySelectorAll('.plist,.tw,.bsc'), function (e) { return [e.scrollTop, e.scrollLeft]; });
+  var keep = [].map.call(document.querySelectorAll('.plist,.tw'), function (e) { return [e.scrollTop, e.scrollLeft]; });
   // viewers (not editors of the spreadsheet) get Statistics only, without the section menu
   var view = !!window.VIEW || (!!S.data && S.data.canEdit === false), login = !!window.NEEDPW;
   if (view) S.tab = 'stats';
@@ -1142,10 +1177,8 @@ function render() {
   lastView = vk;
   var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : S.fab ? 'f' : '') : '';
   document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson, f: vAdd })[dk](ctx(), dk === lastDlg) : '';
-  [].forEach.call(document.querySelectorAll('.plist,.tw,.bsc'), function (e, i) { if (keep[i]) { e.scrollTop = keep[i][0]; e.scrollLeft = keep[i][1]; } });
+  [].forEach.call(document.querySelectorAll('.plist,.tw'), function (e, i) { if (keep[i]) { e.scrollTop = keep[i][0]; e.scrollLeft = keep[i][1]; } });
   // a scrolled month chart opens on today rather than on the 1st
-  var bsc = document.querySelector('.bsc.many'), tdx = bsc && bsc.querySelector('.bx .td');
-  if (tdx && ct.className.indexOf(' in') > 0) bsc.scrollLeft = tdx.offsetLeft - bsc.clientWidth / 2;
   focusKey(fk, sel);
   lastDlg = dk; lastDay = S.day;
   topBar();
@@ -1172,18 +1205,14 @@ function vLogin() {
 }
 var I_FLAG = ['M5 21V4', 'M5 4h12l-2.5 4 2.5 4H5'], I_PPL = TABS[2].d;
 var KI = {
-  'Людей на локаціях': I_FLAG, 'На локаціях': I_FLAG, 'Чергувань': I_FLAG,
+  'Людей на локаціях': I_FLAG, 'На локаціях': I_FLAG, 'Проведено занять': I_FLAG,
   'Відсутні': ['M9 5.3a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z', 'M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8', 'M16 10.5h5'],
-  'Локацій задіяно': ['M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z', 'M12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'],
-  'В наявності': I_PPL, 'За списком': I_PPL, 'Середнє за день': TABS[1].d,
-  'Пік': ['M4 19h16', 'M6 15l6-9 6 9'],
-  'Найбільше чергувань': ['M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z']
+  'В наявності': I_PPL, 'За списком': I_PPL, 'Вільні люди': I_PPL
 };
-KI['Найбільше на локації'] = KI['Найбільше чергувань']; KI['Вільних локацій'] = KI['Локацій задіяно'];
 // One-line cards (icon, number, label and note side by side) on every tab.
-function kpis(list) {
-  return '<div class="kp sm" style="--n:' + list.length + '">' + list.map(function (k) {
-    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || I_FLAG, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
+function kpis(list, cls) {
+  return '<div class="kp sm' + (cls ? ' ' + cls : '') + '" style="--n:' + list.length + '">' + list.map(function (k) {
+    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || TABS[1].d, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
   }).join('') + '</div>';
 }
 function seg(label, items, act, cur) {
@@ -1284,13 +1313,18 @@ function vWeek(c) {
     }).join('') + '</tr>';
   }).join('');
   var sum = function (label, f) { return '<tr class="sm"><th scope="row" class="ln">' + label + '</th>' + days.map(function (d, i) { return '<td' + (d === t ? ' class="td"' : '') + '>' + (inRange(d) ? f(d, i) : '') + '</td>'; }).join('') + '</tr>'; };
+  // locations nobody is on, for the picked day; the same list as «Вільні» on a phone
+  var none = inRange(D) ? act.filter(function (l) { return !(on[days.indexOf(D)].byLoc[l.id] || []).length; }) : null, dl = D === t ? 'сьогодні' : lg(D);
+  var gaps = !none || !act.length ? '' : '<div class="frl gap"><span>' + (none.length ? 'Вільні локації ' + dl + ':' : 'На всіх локаціях є люди, ' + dl) + '</span>' + none.map(function (l) {
+    return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + D) + '" aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(D)) + '">' + esc(l.name) + '</button>';
+  }).join('') + '</div>';
   var html = dayKpis(c, D) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
     '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + span(w.from, w.to, '–') + '</h2>' +
     '<span class="dsub" style="font-size:13px;color:rgba(245,245,244,.62)">клітинка відкриває вибір людей; імʼя можна перетягнути в іншу клітинку</span></div>' +
     '<div class="tb-c"><button class="btn" data-act="copyDay" data-arg="" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (inRange(D) ? '' : ' disabled') + '><span class="ci">' + I_COPY + '</span>Копіювати ' + lg(D) + '</button><button class="btn" data-act="today" data-arg=""' + (t >= w.from && t <= w.to ? ' disabled' : '') + '>Цей тиждень</button>' +
     '<button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button></div></div>' +
     '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) + search('w-q', 'q', S.q) + '<span class="wqn" aria-live="polite">' + (q ? (hits ? 'знайдено: ' + hits : 'нікого не знайдено') : '') + '</span></div>' +
-    '<div class="tw ww"><table class="wk' + (q ? ' qon' : '') + '"><thead><tr><th class="ln"><span class="vh">Локація</span></th>' + days.map(function (d) {
+    gaps + '<div class="tw ww"><table class="wk' + (q ? ' qon' : '') + '"><thead><tr><th class="ln"><span class="vh">Локація</span></th>' + days.map(function (d) {
       var wd = new Date(d + 'T00:00:00Z').getUTCDay();
             // same day button as the phone strip
       return '<th scope="col"' + (d === t ? ' class="td"' : '') + '><button class="wd' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" data-act="setDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + ' aria-label="' + esc('Вибрати ' + wdOf(d).toLowerCase() + ', ' + lg(d) + (d === t ? ' (сьогодні)' : '')) + '">' + WDS[wd] + '<b>' + +d.slice(8, 10) + '</b></button></th>';
@@ -1305,7 +1339,7 @@ function dayKpis(c, D) {
   return bdStrip(c) + kpis([
     ['В наявності', 'kn', c.act.length - aw.length, 'за списком ' + c.act.length],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
-  ]);
+  ], 'mini');
 }
 function vSched(c) {
   if (!narrow()) return vWeek(c);
@@ -1349,36 +1383,47 @@ function vSched(c) {
 // Day = today, week = Mon–Sun of the current week, month = current month; days after today are plan, not counted.
 function statsOf(c) {
   var t = today(), week = S.range === 'week', r = S.range === 'day' ? { from: t, to: t } : week ? weekRange(t) : monthRange(t), last = r.to < t ? r.to : t;
-  return { week: week, from: r.from, to: r.to, last: last, s: statsCalc(S.data.posts, S.data.people, S.data.locs, r.from, last), bars: statsCalc(S.data.posts, S.data.people, S.data.locs, r.from, r.to).daily };
+  return { week: week, from: r.from, to: r.to, last: last, s: statsCalc(S.data.posts, S.data.people, S.data.locs, r.from, last) };
+}
+// This week or month so far against the same days of the one before; platoons as fixed on each post, like the chart.
+// A finished period is compared with the whole one before; a shorter month before ends on its last day.
+function prevDiff() {
+  var t = today(), week = S.range === 'week', w = week ? weekRange(t) : monthRange(t), whole = t === w.to;
+  var b = week ? weekRange(addDays(w.from, -1)) : monthRange(addDays(w.from, -1)), same = addDays(b.from, dayDiff(w.from, t)), to = whole || same > b.to ? b.to : same;
+  var sum = function (from, to) {
+    var r = [0, 0, 0, 0];
+    S.data.posts.forEach(function (x) { if (x.date >= from && x.date <= to) { r[0]++; r[x.p]++; } });
+    return r;
+  };
+  return { from: b.from, to: to, whole: whole, now: sum(w.from, t), was: sum(b.from, to), w: week ? ['тиждень', 'тижня', 'тижнем'] : ['місяць', 'місяця', 'місяцем'] };
+}
+// The card next to «Проведено занять»: how many more or fewer than the week or month before (f: a platoon, 0 for all).
+function diffCard(f) {
+  var x = prevDiff(), b = x.was[f], d = x.now[f] - b;
+  if (!inRange(x.from)) return ['Різниця з минулим ' + x.w[2], 'kn', '…', 'завантаження…'];
+  return [(d > 0 ? 'Більше, ніж' : d < 0 ? 'Менше, ніж' : 'Стільки ж, як') + ' минулого ' + x.w[1], 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
+    (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'було ' + b + (d && b ? ', ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d) / b * 100) + '\u00a0%' : '')];
+}
+// The platoons side by side. With one platoon picked the two cards above already say all of it.
+function vDiff(f) {
+  if (f) return '';
+  var x = prevDiff(), tiles = [1, 2, 3].map(function (p) {
+    var a = x.now[p], b = x.was[p], d = a - b;
+    return '<div><span class="dfl">' + p + ' взвод</span><b class="dfa">' + a + '</b><span class="dfw">було ' + b +
+      (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span></div>';
+  }).join('');
+  return '<section class="cd dfc" aria-labelledby="df-t"><h2 id="df-t">Порівняно з минулим ' + x.w[2] + '</h2><p>' +
+    (x.whole ? 'Минулий ' + x.w[0] + ': ' : 'Ті самі дні минулого ' + x.w[1] + ': ') + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + '</p>' +
+    (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<p class="none">завантаження…</p>') + '</section>';
 }
 function vStats(c) {
   if (S.range === 'day') return vStatsDay(c);
-  var st = statsOf(c), s = st.s, f = S.sf, t = today();
-  var all = s.list.reduce(function (a, r) { return a + r.days; }, 0);
+  var st = statsOf(c), s = st.s, f = S.sf;
   var byP = [1, 2, 3].map(function (p) { return s.list.filter(function (r) { return r.p === p; }).reduce(function (a, r) { return a + r.days; }, 0); });
-  var peak = Math.max.apply(null, s.daily.map(function (x) { return x.t; }));
-  var pd = s.daily.filter(function (x) { return x.t === peak; }).map(function (x) { return x.date; });
-  var bestP = byP.indexOf(Math.max.apply(null, byP)) + 1;
-  var tot = function (x) { return f ? x.byP[f - 1] : x.t; };
-  var max = Math.max.apply(null, [1].concat(st.bars.map(tot))), few = st.bars.length <= 12;
-  var seg3 = function (x, p) { return 'height:' + ((f && f !== p ? 0 : x.byP[p - 1]) / max * 150) + 'px;background:' + COL[p]; };
-  var bars = st.bars.map(function (x, bi) {
-    var d = x.date, aria = lg(d) + (d === t ? ', сьогодні' : d > t ? ', план' : '') + ': ' + tot(x) + ' на локаціях';
-    return '<div class="bc' + (d > t ? ' fut' : '') + (d === addDays(t, 1) ? ' nx' : '') + '" role="img" aria-label="' + aria + '" title="' + aria + '" style="cursor:default;--i:' + bi + '"><span class="bv">' + (few ? tot(x) : '') + '</span><i style="' + seg3(x, 3) + '"></i><i style="' + seg3(x, 2) + '"></i><i style="' + seg3(x, 1) + '"></i></div>';
-  }).join('');
-  var xs = st.bars.map(function (x) { var n = +x.date.slice(8, 10); return '<span class="' + (x.date === t ? 'td' : '') + '">' + (x.date === t && few ? n + ' · сьогодні' : n) + '</span>'; }).join('');
   var list = s.list.filter(function (r) { return !f || r.p === f; }).sort(function (a, b) { return a.p - b.p; });
   var SHOW = 10, shown = S.all ? list : list.slice(0, SHOW), rest = list.length - SHOW;
-  var label = st.week ? span(st.from, st.to, '–') : monthTitle(t);
-  var html = kpis([
-    ['Чергувань', 'kn ok', all, 'за ' + dn(s.nd) + ', ' + span(st.from, st.last, '–')],
-    ['Середнє за день', 'kn', fmt1(all / s.nd), 'людей на локаціях'],
-    ['Пік', 'kn', peak, peak ? (pd.length === 1 ? lg(pd[0]) : dn(pd.length) + ', останній ' + lg(pd[pd.length - 1])) : 'чергувань немає'],
-    ['Найбільше чергувань', 'kn', bestP, 'взвод · ' + pl(byP[bestP - 1], 'чергування', 'чергування', 'чергувань') + ' за період']
-  ]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' +
-    '<section class="cd ch" style="flex:none" aria-labelledby="sc-t"><div class="ch-h"><h2 id="sc-t">Люди на локаціях по днях</h2><span class="mut" style="font-size:13px">' + label + '</span></div>' +
-    '<div class="bsc' + (few ? '' : ' many') + '"><div class="bars">' + bars + '</div><div class="bx" aria-hidden="true">' + xs + '</div></div>' +
-    '<div class="lg"><span><i class="q1"></i>1 взвод</span><span><i class="q2"></i>2 взвод</span><span><i class="q3"></i>3 взвод</span><span class="mut">Блідіші праворуч від пунктиру — заплановані дні, у підсумок не входять.</span></div></section>' +
+  var held = s.daily.reduce(function (a, x) { return a + (f ? x.byP[f - 1] : x.t); }, 0);
+  var html = kpis([['Проведено занять', 'kn', held, (f ? f + ' взвод, ' : '') + 'за ' + dn(s.nd) + ', ' + span(st.from, st.last, '–')], diffCard(f)]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + vDiff(f) +
     '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано.</span></div></div>' +
     '<div class="tw"><div class="pr h"><span>Позивний</span><span style="text-align:right">Днів</span><span>Частка періоду</span><span>Де</span></div>' + shown.map(function (r, i) {
       var g = i && shown[i - 1].p === r.p ? '' : '<div class="pr h g"><span>' + r.p + ' взвод</span><span style="text-align:right">' + byP[r.p - 1] + '</span><span></span><span></span></div>';
@@ -1392,15 +1437,15 @@ var RANGES = [['day', 'День'], ['week', 'Тиждень'], ['month', 'Міс
 // Day view: today's posts spread across locations, stacked by the platoon fixed on each post.
 function vStatsDay(c) {
   var t = today(), f = S.sf, ps = S.data.posts.filter(function (x) { return x.date === t && (!f || x.p === f); });
-  var spp = [1, 2, 3].map(function (p) { return ps.filter(function (x) { return x.p === p; }).length; });
   var act = c.locs.filter(function (l) { return l.active || ps.some(function (x) { return x.locId === l.id; }); });
   var rows = act.map(function (l) {
     var here = ps.filter(function (x) { return x.locId === l.id; });
     return { l: l, here: here, byP: [1, 2, 3].map(function (p) { return here.filter(function (x) { return x.p === p; }).length; }) };
   });
   var max = Math.max.apply(null, [1].concat(rows.map(function (r) { return r.here.length; })));
-  var used = rows.filter(function (r) { return r.here.length; }), top = used.slice().sort(function (a, b) { return b.here.length - a.here.length; })[0];
-  var free = c.locs.filter(function (l) { return l.active; }).length - used.length;
+  var st = statusToday(c), team = S.data.people.filter(function (x) { return x.active && (!f || x.p === f); });
+  var away = team.filter(function (x) { return st.away[x.id]; }).length;
+  var free = team.filter(function (x) { return !st.away[x.id] && !st.where[x.id]; }).length;
   var list = rows.map(function (r, i) {
     var n = r.here.length, aria = r.l.name + ': ' + (n ? persons(n) + ' — ' + r.byP.map(function (k, j) { return k ? (j + 1) + ' взвод ' + k : ''; }).filter(Boolean).join(', ') : 'нікого');
     return '<div class="hl' + (n ? '' : ' e') + '" style="--i:' + i + '"><span class="hn">' + esc(r.l.name) + '</span>' +
@@ -1409,10 +1454,8 @@ function vStatsDay(c) {
       (n ? '<div class="hp">' + r.here.map(function (x) { var pp = c.pb[x.personId]; return '<span>' + bd({ p: x.p }) + esc(pp ? pp.name : '') + cake(pp, t) + '</span>'; }).join('') + '</div>' : '') + '</div>';
   }).join('');
   var html = kpis([
-    ['Людей на локаціях', 'kn', ps.length, 'взводи ' + spp.join(' · ')],
-    ['Локацій задіяно', 'kn', used.length, 'з ' + c.locs.filter(function (l) { return l.active; }).length + ' у довіднику'],
-    ['Найбільше на локації', 'kn', top ? top.here.length : 0, top ? top.l.name : 'локації порожні'],
-    ['Вільних локацій', 'kn', Math.max(free, 0), free > 0 ? 'нікого не поставлено' : 'усі задіяні']
+    ['Людей на локаціях', 'kn', ps.length, 'з ' + team.length + (f ? ' у ' + f + ' взводі' : ' за списком')],
+    ['Вільні люди', 'kn', free, away ? 'ще ' + away + (away % 10 === 1 && away % 100 !== 11 ? ' відсутній' : ' відсутні') : 'відсутніх немає']
   ]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' +
     '<section class="cd ch" style="flex:none" aria-labelledby="sd-t"><div class="ch-h"><h2 id="sd-t">Розподіл по локаціях</h2><span class="mut" style="font-size:13px">' + lg(t) + ', сьогодні</span></div>' +
     '<div class="lg lg-t"><span><i class="q1"></i>1 взвод</span><span><i class="q2"></i>2 взвод</span><span><i class="q3"></i>3 взвод</span></div>' +
@@ -1455,6 +1498,19 @@ function dlgHead(id, title, still) {
     '<div class="dlg" role="dialog" aria-modal="' + !sd + '" aria-labelledby="' + id + '"><div class="dh"><h2 id="' + id + '" class="mt0">' + esc(title) + '</h2><button class="btn sq" aria-label="Закрити без збереження" data-act="close" data-arg="">' + I_X + '</button></div>';
 }
 function dlgActs(act, label) { return '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn(act, label) + '</div></div></div>'; }
+// «Що робить»: one text for everyone picked; a person's own text, behind the button, wins over it. One person: just their field.
+function noteFor(A, id) { return (A.notes[id] || '').trim() || (A.all || '').trim(); }
+function vNotes(A, c) {
+  var one = A.sel.length === 1, own = A.sel.filter(function (id) { return (A.notes[id] || '').trim(); }).length;
+  var field = function (key, name, val, ph) {
+    return '<label class="nt"><span>' + esc(name) + '</span><input id="asn-' + esc(key) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" data-in="' + (key === 'all' ? 'asnAll' : 'asn') + '" data-arg="' + esc(key) + '" autocomplete="off"></label>';
+  };
+  return '<p class="fl">Що робить <span class="fln">— необовʼязково, видно при наведенні, у копії та в Excel</span></p>' +
+    (one ? field(A.sel[0], c.pb[A.sel[0]].name, noteFor(A, A.sel[0]), 'чим займається') :
+      field('all', 'Для всіх', A.all, own ? 'для решти, хто без свого тексту' : 'чим займаються') +
+      '<button class="lnk ntb" data-act="asnEach" data-arg="" aria-expanded="' + !!A.each + '">' + (A.each ? 'Згорнути' : 'Окремо для кожного') + (own ? ' · заповнено ' + own + ' з ' + A.sel.length : '') + '</button>' +
+      (A.each ? '<div class="nts">' + A.sel.map(function (id) { return field(id, c.pb[id].name, A.notes[id] || '', A.all || 'чим займається'); }).join('') + '</div>' : ''));
+}
 function vAssign(c, still) {
   var A = S.assign, D = S.day, t = today(), dd = postsOn(D), where = dd.where, here = hereOf(A.locId, D), awayNow = {}, aq = A.q.trim().toLowerCase();
   var locName = function (id) { return id === REC ? REC : (c.lb[id] || {}).name || ''; }, rec = A.locId === REC;
@@ -1469,9 +1525,7 @@ function vAssign(c, still) {
     });
     return items.length ? '<p class="pg">' + p + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
   }).join('');
-  var notes = !noteLoc(A.locId) || !A.sel.length ? '' : '<p class="fl">Що робить <span class="fln">— необовʼязково, видно при наведенні, у копії та в Excel</span></p><div class="nts">' + A.sel.map(function (id) {
-    return '<label class="nt"><span>' + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off"></label>';
-  }).join('') + '</div>';
+  var notes = !noteLoc(A.locId) || !A.sel.length ? '' : vNotes(A, c);
   var moved = A.sel.filter(function (id) { return where[id] && where[id] !== A.locId; });
   var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (moved.length ? ' · ' + moved.map(function (id) { return c.pb[id].name + (rec ? ' знімається з «' : ' перейде з «') + locName(where[id]) + '»'; }).join(', ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
   return dlgHead('as-t', locName(A.locId), still) +
@@ -1537,7 +1591,7 @@ function vRemove(c, still) {
   var x = c.pb[S.rm];
   return dlgHead('rm-t', 'Видалити зі складу?', still) +
     '<div class="who">' + bd(x) + esc(x.name) + '<span class="pn2">' + x.p + ' взвод</span></div>' +
-    '<p class="lead" style="margin-top:14px">' + esc(x.name) + ' зникне зі списку складу, а з локацій з сьогоднішнього дня його буде знято. Минулі чергування й статистика залишаться. Якщо пізніше додати цей позивний знову, історія повернеться.</p>' +
+    '<p class="lead" style="margin-top:14px">' + esc(x.name) + ' зникне зі списку складу, а з локацій з сьогоднішнього дня його буде знято. Минулі заняття й статистика залишаться. Якщо пізніше додати цей позивний знову, історія повернеться.</p>' +
     '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button><button class="btn dng" data-act="rmPerson" data-arg=""' + (S.busy ? ' disabled>Видалення…' : '>Видалити') + '</button></div></div></div>';
 }
 
@@ -1607,11 +1661,16 @@ function setDay(v) {
 }
 function upd(k) { return function (v) { S[k] = v; render(); }; }
 var ACT = {
-  tab: function (v) { if (v === S.tab) return; S.tab = v; render(); window.scrollTo(0, 0); }, rf: function (v) { S.rf = +v; render(); },
-  sf: function (v) { S.sf = +v; S.all = false; render(); }, range: function (v) { S.range = v; S.all = false; render(); },
+  tab: function (v) { if (v === S.tab) return; S.tab = v; render(); window.scrollTo(0, 0); if (S.data) ensure(); }, rf: function (v) { S.rf = +v; render(); },
+  sf: function (v) { S.sf = +v; S.all = false; render(); }, range: function (v) { S.range = v; S.all = false; render(); ensure(); },
   more: function () { S.all = !S.all; render(); },
   q: upd('q'), rq: upd('rq'), asq: function (v) { S.assign.q = v; render(); },
-  asn: function (v, el) { S.assign.notes[el.getAttribute('data-arg')] = v; }, // no render, so typing is not interrupted
+  asn: function (v, el) { // no render, so typing is not interrupted
+    var A = S.assign;
+    if (A.sel.length === 1) A.all = ''; // the only field on screen: emptying it clears the note
+    A.notes[el.getAttribute('data-arg')] = v;
+  },
+  asnAll: function (v) { S.assign.all = v; if (S.assign.each) render(); }, // the open list shows it as each empty field's hint
   peN: function (v) { S.pe.name = v; S.pe.err = ''; document.getElementById('pe-err').textContent = ''; }, peP: function (a, el) { S.pe.p = el.value; },
   today: function () { setDay(today()); }, setDay: setDay,
   pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
@@ -1654,7 +1713,8 @@ var ACT = {
     if (!inRange(S.day)) return;
     var here = hereOf(locId, S.day), nt = postsOn(S.day).note, notes = {};
     here.forEach(function (id) { if (nt[id]) notes[id] = nt[id]; }); // a note from another post does not follow the person here
-    openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: notes } }, '#as-q', el);
+    var all = here.length > 1 && here.every(function (id) { return notes[id] && notes[id] === notes[here[0]]; }) ? notes[here[0]] : '';
+    openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: all ? {} : notes, all: all, each: false } }, '#as-q', el);
   },
   pick: function (id) {
     var A = S.assign, i = A.sel.indexOf(id);
@@ -1663,6 +1723,7 @@ var ACT = {
     if (i >= 0) A.sel.splice(i, 1); else if (here || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
     render();
   },
+  asnEach: function () { S.assign.each = !S.assign.each; render(); },
   clearAssign: function () { S.assign.sel = []; S.assign.sure = false; render(); },
   saveAssign: function () {
     var A = S.assign, where = postsOn(S.day).where;
@@ -1673,7 +1734,7 @@ var ACT = {
     if (add) parts.push('додано ' + persons(add));
     if (gone) parts.push('прибрано ' + persons(gone));
     var notes = noteLoc(A.locId) ? {} : null;
-    if (notes) A.sel.forEach(function (id) { notes[id] = A.notes[id] || ''; });
+    if (notes) A.sel.forEach(function (id) { notes[id] = noteFor(A, id); });
     if (assignNow(S.day, A.locId, A.sel.slice(), notes)) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
   },
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
