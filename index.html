@@ -1636,7 +1636,7 @@ function vNotes(A, c) {
   return '<div class="nth"><span class="fln">Необовʼязково. Видно при наведенні, у копії та в Excel.</span>' +
     (A.sel.length > 1 ? '<button class="lnk" data-act="asnFill" data-arg="">Решті так само</button>' : '') + '</div>' +
     '<div class="plist nts">' + A.sel.map(function (id) {
-      return '<label class="nt"><span>' + bd(c.pb[id]) + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off"></label>';
+      return '<label class="nt"><span>' + bd(c.pb[id]) + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off" enterkeyhint="done"></label>';
     }).join('') + '</div>';
 }
 function vAssign(c, still) {
@@ -2033,6 +2033,13 @@ document.addEventListener('touchend', function () {
   s.d.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1)'; s.d.style.transform = '';
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (S.assign || S.sheet || S.rm || S.pe || S.fab)) closeDlg(); });
+// Enter in a text field of a dialog («Що робить», callsign, birthday) presses its main button; in the search it does nothing,
+// and a held key does not answer «Перенести?» by itself
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || e.repeat || e.isComposing || !e.target.matches || !e.target.matches('.dlg input[data-in="asn"],.dlg input[data-in="peN"],.dlg input[data-in="peBd"]')) return;
+  e.preventDefault();
+  e.target.closest('.dlg').querySelector('.acts .pri').click();
+});
 setInterval(function () { if (S.data && !S.assign && !S.sheet && !S.busy) load(); }, 60000); // load() skips while edits are queued
 if (window.BOOT) { S.data = window.BOOT; S.day = S.data.today; S.loaded = need(S.day); } // first snapshot came with the page
 render();
