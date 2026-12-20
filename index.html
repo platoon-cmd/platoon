@@ -631,14 +631,6 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
   .wl .tb-h{padding-top:10px;padding-bottom:10px}
   .wl .wstrip{padding-top:6px}.wl .tbar{padding-top:8px;padding-bottom:8px}
 }
-/* cards carry the two cuts of the logo: lower left as on the P, upper right as on the N, same slope.
-   Corners painted over the card, not a clip-path: that would cut off shadows, menus and focus rings */
-.cd{--cx:20px;--cy:25px;border-bottom-left-radius:0;border-top-right-radius:0}
-.cd.kc{--cx:15px;--cy:19px}
-@media (max-width:760px){.cd{--cx:16px;--cy:20px}.cd.kc{--cx:11px;--cy:14px}}
-.cd::before,.cd::after{content:'';position:absolute;z-index:6;width:var(--cx);height:var(--cy);pointer-events:none;background:linear-gradient(var(--to),var(--bg) calc(50% - 1px),#303033 calc(50% - .5px),#303033 calc(50% + .5px),transparent calc(50% + 1px))}
-.cd::before{--to:to bottom left;right:-1px;top:-1px}
-.cd::after{--to:to top right;left:-1px;bottom:-1px}
 /* «Вийти» is a plain line like the sections, not a button, on every screen; still 44px to tap */
 .sb .lo,.sb .lo:hover,.sb .lo:active{justify-content:flex-start;gap:12px;min-height:44px;padding:0 12px;border:0;background:none;box-shadow:none;transform:none;font-size:14px;font-weight:400;color:rgba(245,245,244,.72)}
 .sb .lo:hover{color:#F5F5F4}
@@ -662,20 +654,19 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .ct{gap:0;padding:0 0 40px}
 .hd{padding:16px 20px}
 .wk thead th,.wsk{background:#0E0E0F}
-.ct>.cd,.kp .cd,.ct>.bdr{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.ct>.cd::before,.ct>.cd::after,.kp .cd::before,.kp .cd::after{content:none}
+.ct>.cd,.skc>.cd,.kp .cd,.ct>.bdr{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .ct>.bdr{background:rgba(244,114,182,.05);padding-left:20px;padding-right:20px}
 .kp,.kp.sm{gap:0}.kp .cd+.cd{border-left:1px solid var(--line)}body.panel .kp .cd:nth-child(odd){border-left:0}
 @media (max-width:1360px){.kp .cd:nth-child(odd){border-left:0}} /* two in a row */
 .kp.sm .kc{padding:20px}
-.ct>.cr{padding:14px 20px;border-bottom:1px solid var(--line)}
+.skc{gap:0}.ct>.cr,.skc>.cr{padding:14px 20px;border-bottom:1px solid var(--line)}
 .kp .kn,.dfa,.hd h1{font-family:"Unbounded","Onest",system-ui,sans-serif;font-weight:500;letter-spacing:-.04em} /* the logo's own face */
 .hd h1{font-size:22px;letter-spacing:-.01em}
 .kp.sm .kn,.dfa{font-size:34px}
 .mb{height:10px}.mb i{background:repeating-linear-gradient(135deg,var(--ac) 0 5px,#3F9653 5px 9px)} /* stripes */
 .hb i{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.26) 5px 9px)!important} /* the same stripes over the platoon's colour, which is set inline */
 @media (min-width:761px){.dfc{padding:20px 0 0}.dfc h2,.dfc p{padding:0 20px}.df{gap:0;border-top:1px solid var(--line)}.df>div{padding:20px;border-radius:0;background:none}.df>div+div{border-left:1px solid var(--line)}}
-@media (max-width:760px){.hd{padding:6px 16px}.hd h1{font-size:16px}.ct>.cr{padding:12px 16px}.ct>.bdr{padding-left:16px;padding-right:16px}.kp.sm .kc{padding:14px 16px}.kp.sm .kn,.dfa{font-size:26px}.kp.mini .kn{font-size:22px}}
+@media (max-width:760px){.hd{padding:6px 16px}.hd h1{font-size:16px}.ct>.cr,.skc>.cr{padding:12px 16px}.ct>.bdr{padding-left:16px;padding-right:16px}.kp.sm .kc{padding:14px 16px}.kp.sm .kn,.dfa{font-size:26px}.kp.mini .kn{font-size:22px}}
 @media (max-width:1100px){.ct{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 /* white logo, green accent with a soft glow on what is active */
 .lgn .logo,.brand svg.logo{color:#F5F5F4}
@@ -1259,7 +1250,7 @@ function render() {
 // Until the data arrives: grey shapes where the opened tab's cards and rows will be.
 function skb(w, h) { return '<i class="sk" style="width:' + w + ';height:' + h + 'px"></i>'; }
 function vSkel() {
-  var card = '<div class="cd kc"><span class="ki"></span><span class="kl">' + skb('96px', 12) + '</span><span class="kn">' + skb('36px', 24) + '</span><span class="ks">' + skb('72px', 10) + '</span></div>';
+  var card = '<div class="cd kc"><span class="ki">' + skb('22px', 22) + '</span><span class="kl">' + skb('96px', 12) + '</span><span class="kn">' + skb('36px', 24) + '</span><span class="ks">' + skb('72px', 10) + '</span></div>';
   var week = S.tab === 'sched' && !narrow(), rows = '', i, d;
   for (i = 0; i < 8; i++) {
     rows += '<div class="skr">' + skb([72, 104, 56, 64, 80, 72, 96, 88][i] + 'px', 14);
@@ -1269,7 +1260,7 @@ function vSkel() {
   }
   return '<div class="skl" role="status"><span class="vh">Завантаження…</span><div class="skc" aria-hidden="true">' +
     (S.tab === 'roster' ? '' : '<div class="kp sm' + (S.tab === 'sched' ? ' mini' : '') + '" style="--n:2">' + card + card + '</div>') +
-    (S.tab === 'stats' ? skb('min(320px,100%)', 44) : '') +
+    (S.tab === 'stats' ? '<div class="cr">' + skb('min(320px,100%)', 44) + '</div>' : '') +
     '<section class="cd"><div class="tb-h"><div class="skt">' + skb('144px', 16) + skb('208px', 12) + '</div></div><div class="' + (week ? 'skw' : '') + '">' + rows + '</div></section></div></div>';
 }
 // where the sidebar turns into a bar stuck to the top, the stuck day headings sit just below it
