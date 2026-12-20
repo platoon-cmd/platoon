@@ -177,10 +177,10 @@ button{font:inherit;color:inherit}
 .lead{margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(245,245,244,.62)}
 .fl{display:block;margin:16px 4px 8px;font-size:13px;font-weight:500;color:rgba(245,245,244,.72)}
 .fln{font-weight:400;color:rgba(245,245,244,.45)}
-.nts{display:grid;gap:6px;max-height:164px;overflow-y:auto;padding:2px}.ntb{justify-self:start;text-align:left;min-height:36px} /* own notes scroll, so the list of people keeps its height */
-.nt{display:grid;grid-template-columns:minmax(72px,auto) 1fr;align-items:center;gap:10px;font-size:14px}
-.nt .fi{width:auto;min-width:0}
-.nt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ast{margin:0 0 12px}.ast .seg{display:flex}.ast .seg button{flex:1}
+.nth{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding-left:4px;font-size:13px;line-height:1.35}
+.nts{display:grid;gap:16px;align-content:start}
+.nt{display:grid;gap:6px;font-size:14px;font-weight:500}.nt>span{display:flex;align-items:center;gap:8px}
 .wnn .wnt,.chip.wnn{text-decoration:underline dotted rgba(245,245,244,.45);text-underline-offset:3px}
 /* site build: sign-in card; «Вийти» is hidden on the sign-in screen with the export button */
 .lgn{max-width:420px;padding:4px 16px 16px}.whr{display:flex;gap:8px}.whr .fi{flex:1;width:auto}.lgn .err{margin-top:10px}
@@ -1610,17 +1610,13 @@ function dlgHead(id, title, still) {
 }
 function dlgActs(act, label) { return '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn(act, label) + '</div></div></div>'; }
 // «Що робить»: one text for everyone picked; a person's own text, behind the button, wins over it. One person: just their field.
-function noteFor(A, id) { return (A.notes[id] || '').trim() || (A.all || '').trim(); }
+// The dialog's second tab: a full-width field for each person picked on the first one.
 function vNotes(A, c) {
-  var one = A.sel.length === 1, own = A.sel.filter(function (id) { return (A.notes[id] || '').trim(); }).length;
-  var field = function (key, name, val, ph) {
-    return '<label class="nt"><span>' + esc(name) + '</span><input id="asn-' + esc(key) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="' + esc(ph) + '" value="' + esc(val) + '" data-in="' + (key === 'all' ? 'asnAll' : 'asn') + '" data-arg="' + esc(key) + '" autocomplete="off"></label>';
-  };
-  return '<p class="fl">Що робить <span class="fln">— необовʼязково, видно при наведенні, у копії та в Excel</span></p>' +
-    (one ? field(A.sel[0], c.pb[A.sel[0]].name, noteFor(A, A.sel[0]), 'чим займається') :
-      field('all', 'Для всіх', A.all, own ? 'для решти, хто без свого тексту' : 'чим займаються') +
-      '<button class="lnk ntb" data-act="asnEach" data-arg="" aria-expanded="' + !!A.each + '">' + (A.each ? 'Згорнути' : 'Окремо для кожного') + (own ? ' · заповнено ' + own + ' з ' + A.sel.length : '') + '</button>' +
-      (A.each ? '<div class="nts">' + A.sel.map(function (id) { return field(id, c.pb[id].name, A.notes[id] || '', A.all || 'чим займається'); }).join('') + '</div>' : ''));
+  return '<div class="nth"><span class="fln">Необовʼязково. Видно при наведенні, у копії та в Excel.</span>' +
+    (A.sel.length > 1 ? '<button class="lnk" data-act="asnFill" data-arg="">Решті так само</button>' : '') + '</div>' +
+    '<div class="plist nts">' + A.sel.map(function (id) {
+      return '<label class="nt"><span>' + bd(c.pb[id]) + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off"></label>';
+    }).join('') + '</div>';
 }
 function vAssign(c, still) {
   var A = S.assign, D = S.day, t = today(), dd = postsOn(D), where = dd.where, here = hereOf(A.locId, D), awayNow = {}, aq = A.q.trim().toLowerCase();
@@ -1636,13 +1632,14 @@ function vAssign(c, still) {
     });
     return items.length ? '<p class="pg">' + p + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
   }).join('');
-  var notes = !noteLoc(A.locId) || !A.sel.length ? '' : vNotes(A, c);
+  var asks = noteLoc(A.locId), nt = asks && A.sel.length && A.tab === 'n', own = A.sel.filter(function (id) { return (A.notes[id] || '').trim(); }).length;
+  var tabs = !asks ? '' : '<div class="ast">' + seg('Що заповнити', [['p', 'Люди' + (A.sel.length ? ' · ' + A.sel.length : '')], ['n', 'Що робить' + (own && !nt ? ' · ' + own + ' з ' + A.sel.length : '')]], 'asnTab', nt ? 'n' : 'p') + '</div>';
   var moved = A.sel.filter(function (id) { return where[id] && where[id] !== A.locId; });
   var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (moved.length ? ' · ' + moved.map(function (id) { return c.pb[id].name + (rec ? ' знімається з «' : ' перейде з «') + locName(where[id]) + '»'; }).join(', ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
   return dlgHead('as-t', locName(A.locId), still) +
     '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину буде знято з локації.</p>' : '. Позначте, хто стоїть на цій локації. Людина з іншої локації цього дня перейде сюди.</p>') +
-    '<div class="sr">' + search('as-q', 'asq', A.q) + '<button class="lnk" data-act="clearAssign" data-arg="">Зняти всіх</button></div>' +
-    '<div class="plist" role="group" aria-label="Люди">' + groups + '</div>' + notes + '<p class="sum' + (A.sure ? ' sure' : '') + '" aria-live="polite">' + (A.sure ? '<b>Перенести? </b>' : '') + esc(sum) + '</p>' + dlgActs('saveAssign', A.sure ? 'Так, перенести' : 'Зберегти');
+    tabs + (nt ? vNotes(A, c) : '<div class="sr">' + search('as-q', 'asq', A.q) + '<button class="lnk" data-act="clearAssign" data-arg="">Зняти всіх</button></div>' +
+    '<div class="plist" role="group" aria-label="Люди">' + groups + '</div>') + '<p class="sum' + (A.sure ? ' sure' : '') + '" aria-live="polite">' + (A.sure ? '<b>Перенести? </b>' : '') + esc(sum) + '</p>' + dlgActs('saveAssign', A.sure ? 'Так, перенести' : 'Зберегти');
 }
 // «+» in a day's «Відсутні» row on a phone: what to add on that day. Posts are filled from their own rows.
 function vAdd(c, still) {
@@ -1778,10 +1775,8 @@ var ACT = {
   q: upd('q'), rq: upd('rq'), asq: function (v) { S.assign.q = v; render(); },
   asn: function (v, el) { // no render, so typing is not interrupted
     var A = S.assign;
-    if (A.sel.length === 1) A.all = ''; // the only field on screen: emptying it clears the note
     A.notes[el.getAttribute('data-arg')] = v;
   },
-  asnAll: function (v) { S.assign.all = v; if (S.assign.each) render(); }, // the open list shows it as each empty field's hint
   peN: function (v) { S.pe.name = v; S.pe.err = ''; document.getElementById('pe-err').textContent = ''; }, peP: function (a, el) { S.pe.p = el.value; },
   today: function () { setDay(today()); }, setDay: setDay,
   pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
@@ -1824,8 +1819,7 @@ var ACT = {
     if (!inRange(S.day)) return;
     var here = hereOf(locId, S.day), nt = postsOn(S.day).note, notes = {};
     here.forEach(function (id) { if (nt[id]) notes[id] = nt[id]; }); // a note from another post does not follow the person here
-    var all = here.length > 1 && here.every(function (id) { return notes[id] && notes[id] === notes[here[0]]; }) ? notes[here[0]] : '';
-    openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: all ? {} : notes, all: all, each: false } }, '#as-q', el);
+    openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: notes, tab: 'p' } }, '#as-q', el);
   },
   pick: function (id) {
     var A = S.assign, i = A.sel.indexOf(id);
@@ -1834,7 +1828,19 @@ var ACT = {
     if (i >= 0) A.sel.splice(i, 1); else if (here || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
     render();
   },
-  asnEach: function () { S.assign.each = !S.assign.each; render(); },
+  asnTab: function (v) {
+    var A = S.assign;
+    if (v === 'n' && !A.sel.length) return flash('Спершу оберіть людей.');
+    A.tab = v; render();
+    if (v === 'n' && !narrow()) focusKey('#asn-' + A.sel[0]); // on a phone the keyboard would cover the list
+  },
+  // the first text typed goes to everyone whose field is still empty
+  asnFill: function () {
+    var A = S.assign, t = A.sel.map(function (id) { return (A.notes[id] || '').trim(); }).filter(Boolean)[0];
+    if (!t) return flash('Спершу впишіть текст комусь одному.');
+    A.sel.forEach(function (id) { if (!(A.notes[id] || '').trim()) A.notes[id] = t; });
+    render();
+  },
   clearAssign: function () { S.assign.sel = []; S.assign.sure = false; render(); },
   saveAssign: function () {
     var A = S.assign, where = postsOn(S.day).where;
@@ -1845,7 +1851,7 @@ var ACT = {
     if (add) parts.push('додано ' + persons(add));
     if (gone) parts.push('прибрано ' + persons(gone));
     var notes = noteLoc(A.locId) ? {} : null;
-    if (notes) A.sel.forEach(function (id) { notes[id] = noteFor(A, id); });
+    if (notes) A.sel.forEach(function (id) { notes[id] = (A.notes[id] || '').trim(); });
     if (assignNow(S.day, A.locId, A.sel.slice(), notes)) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
   },
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
