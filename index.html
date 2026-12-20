@@ -10,10 +10,10 @@
 <!-- not shown inside another site's frame (clickjacking); frame-ancestors cannot be set from a meta tag -->
 <style id="nofr">html{display:none}</style>
 <script>if (self === top) document.getElementById('nofr').remove(); else try { top.location = self.location.href; } catch (e) { /* blocked: the page stays hidden */ }</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600&amp;display=swap">
 <style>
 :root{--bg:#060606;--sb:#0B0B0C;--card:#0E0E0F;--dlg:#121213;--line:rgba(255,255,255,.09);--ac:#F2AF00;--ac-ink:#0A0A0A}
-body{margin:0;background:var(--bg);font-family:'TikTok Sans',system-ui,sans-serif;color:#F5F5F4;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);font-family:'Onest',system-ui,sans-serif;color:#F5F5F4;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -35,8 +35,7 @@ button{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .4s cubic-bezier(.32,.72,0,1),transform .4s cubic-bezier(.32,.72,0,1)}
 .btn:hover{background:rgba(255,255,255,.1)}.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.6;cursor:default;border-color:rgba(242,175,0,.45);color:var(--ac)}
-.fi::placeholder{color:rgba(245,245,244,.6)}
-.dpk input{color:transparent}.dpk input::-webkit-datetime-edit{color:transparent}.dpk .dv{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:400 14px/1 'TikTok Sans',system-ui,sans-serif;color:#F5F5F4;pointer-events:none}
+.fi::placeholder{font-size:14px;color:rgba(245,245,244,.6)}
 .btn.sq{width:44px;padding:0;justify-content:center}
 .ct{display:flex;flex-direction:column;gap:16px;padding:20px 28px 40px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -44,7 +43,7 @@ button{font:inherit;color:inherit}
 .kc{display:flex;flex-direction:column;gap:6px;padding:18px 20px}
 .ki{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#F5F5F4;color:#0A0A0A;margin-bottom:10px}
 .kl{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(245,245,244,.72)}
-.kn{font:500 36px 'TikTok Sans',system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1}
+.kn{font:500 36px 'Onest',system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1}
 .ks{font-size:13px;color:rgba(245,245,244,.62)}
 .rw{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .ch{flex:999 1 520px;min-width:0;padding:20px}
@@ -57,7 +56,7 @@ button{font:inherit;color:inherit}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:rgba(245,245,244,.72)}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .q1{background:#F2F2F2}.q2{background:#B5B5B5}.q3{background:#7A7A7A}
-.bd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px 'TikTok Sans',system-ui,sans-serif;color:#050505;flex:none}
+.bd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px 'Onest',system-ui,sans-serif;color:#050505;flex:none}
 .p1{background:#F2F2F2}.p2{background:#B5B5B5}.p3{background:#7A7A7A}
 .ar{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px}
 .ar:first-of-type{border-top:0}
@@ -68,12 +67,12 @@ button{font:inherit;color:inherit}
 .tb-t{display:flex;flex-direction:column;gap:2px}
 .tb-t span{font-size:13px;color:rgba(245,245,244,.62)}
 .tb-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.fi{height:44px;width:220px;max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F5F5F4;padding:0 14px;font:400 14px 'TikTok Sans',system-ui,sans-serif}
+.fi{height:44px;width:220px;max-width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#F5F5F4;padding:0 14px;font:400 14px 'Onest',system-ui,sans-serif}
 .tw{overflow-x:auto}
 .tr{display:grid;grid-template-columns:200px minmax(280px,1fr) 64px;gap:16px;align-items:center;min-width:560px;padding:12px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .tr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .tr b{font-weight:500;font-size:14px}
-.tr .n{text-align:right;font:500 15px 'TikTok Sans',system-ui,sans-serif}
+.tr .n{text-align:right;font:500 15px 'Onest',system-ui,sans-serif}
 .tr .n.z{color:rgba(245,245,244,.58)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;font-size:13px;font-weight:500}
@@ -115,11 +114,11 @@ button{font:inherit;color:inherit}
 .dy.sel{box-shadow:inset 0 0 0 1.5px #F5F5F4}
 .dy.fut .dv,.dy.fut .dp{opacity:.6}
 .dt{display:flex;justify-content:space-between;align-items:baseline}
-.dn{font:500 12px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.78)}
+.dn{font:500 12px 'Onest',system-ui,sans-serif;color:rgba(245,245,244,.78)}
 .dy.td .dn{color:#F5F5F4;font-weight:600}
-.dw{font:600 10px 'TikTok Sans',system-ui,sans-serif;color:#F5A25D}
-.dv{font:500 20px 'TikTok Sans',system-ui,sans-serif;letter-spacing:-.01em}
-.dp{display:flex;gap:6px;font:600 10px 'TikTok Sans',system-ui,sans-serif}
+.dw{font:600 10px 'Onest',system-ui,sans-serif;color:#F5A25D}
+.dv{font:500 20px 'Onest',system-ui,sans-serif;letter-spacing:-.01em}
+.dp{display:flex;gap:6px;font:600 10px 'Onest',system-ui,sans-serif}
 .dp .m1{color:#F2F2F2}.dp .m2{color:#B5B5B5}.dp .m3{color:#7A7A7A}
 .sh{display:flex;align-items:center;gap:10px}
 .sh .bd{flex:none}
@@ -129,16 +128,16 @@ button{font:inherit;color:inherit}
 .pr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .pr.g,.rr.g{border-top:1px solid rgba(255,255,255,.1);font-weight:600;color:#f5f5f4}
 .pn{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
-.pd{font:500 15px 'TikTok Sans',system-ui,sans-serif;text-align:right}
+.pd{font:500 15px 'Onest',system-ui,sans-serif;text-align:right}
 .mb{height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
 .mb i{display:block;height:100%;border-radius:4px;background:#F5F5F4}
 .wlc{font-size:13px;color:rgba(245,245,244,.72)}
 .rr{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1.4fr) 56px;gap:16px;align-items:center;min-width:520px;padding:10px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .rr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
-.sel2{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#F5F5F4;padding:0 10px;font:400 14px 'TikTok Sans',system-ui,sans-serif;color-scheme:dark}
+.sel2{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:var(--card);color:#F5F5F4;padding:0 10px;font:400 14px 'Onest',system-ui,sans-serif;color-scheme:dark}
 .tag.ok{background:rgba(52,211,153,.18);color:#3EE6A6}
 .tag.po{background:rgba(80,150,255,.2);color:#6FA8FF}
-.xr{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:rgba(245,245,244,.85);cursor:pointer;font:500 12px 'TikTok Sans',system-ui,sans-serif}
+.xr{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:rgba(245,245,244,.85);cursor:pointer;font:500 12px 'Onest',system-ui,sans-serif}
 .xr:hover{background:rgba(255,255,255,.08);color:#F5F5F4}
 .xr.cf{width:auto;padding:0 10px;color:#F28B82}
 .add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -196,7 +195,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.cpi{transition:none}}
 .lgt{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.lgs{margin:6px 0 4px;font-size:14px;line-height:1.45;color:rgba(245,245,244,.64)}
 /* iOS zooms into any field under 16px on focus and the page slides sideways */
-@media (max-width:1100px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
+@media (max-width:1100px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}}
 .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dates.one{grid-template-columns:minmax(0,1fr)}
 .dates .fi,.dlg .fi{width:100%;color-scheme:dark}
@@ -225,17 +224,15 @@ button{font:inherit;color:inherit}
 .plist{max-height:340px;overflow-y:auto;padding:14px 6px;margin:0 -4px;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)} /* names scrolling past fade out instead of being cut at the edge */
 .sr{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .sr .fi{flex:1;width:auto}
-.lnk{border:0;background:transparent;padding:0 6px;min-height:44px;color:rgba(245,245,244,.72);font:500 13px 'TikTok Sans',system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.lnk{border:0;background:transparent;padding:0 6px;min-height:44px;color:rgba(245,245,244,.72);font:500 13px 'Onest',system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .tb-t{gap:4px}
-.tb-t .big{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.035em}
-.tb-t .dsub{font-size:15px;color:rgba(245,245,244,.72)}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
 .fi.dt{width:170px;color-scheme:dark}
 .cb{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .cb:hover{text-decoration:underline;text-underline-offset:3px}
-.until{font:500 12px 'TikTok Sans',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
+.until{font:500 12px 'Onest',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
 .cxb.cf{width:auto;padding:0 9px;border-radius:999px;font-size:12px;color:#F28B82}
-@media (max-width:760px){.hd h1{font-size:22px}.tb-t h2.big{font-size:18px!important}}
+@media (max-width:760px){.hd h1{font-size:22px}}
 .btn{border-radius:999px}
 .btn.sq{width:44px;height:44px;padding:0;border-radius:50%;justify-content:center}
 .seg{border-radius:999px}
@@ -245,7 +242,8 @@ button{font:inherit;color:inherit}
 .nvb{border-radius:999px}
 .xr{border-radius:999px}
 .dpk{position:relative;display:inline-flex;align-items:center;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
-.dpk input{width:176px;height:100%;border:0;border-radius:999px;background:transparent;color:#F5F5F4;padding:0 46px 0 18px;font:400 14px/1 'TikTok Sans',system-ui,sans-serif;color-scheme:dark;cursor:pointer}
+.dpk input{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:999px;background:transparent;color:transparent;padding:0;font:400 16px/1 'Onest',system-ui,sans-serif;color-scheme:dark;cursor:pointer}.dpk input::-webkit-datetime-edit{color:transparent}
+.dpk .dv{padding:0 48px 0 18px;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:#F5F5F4;pointer-events:none}
 .dpk input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 .dpk svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:rgba(245,245,244,.8)}
 .dpk:focus-within{outline:2px solid var(--ac);outline-offset:2px}
@@ -262,7 +260,7 @@ body.panel .kp{grid-template-columns:repeat(2,minmax(0,1fr))}body.panel .wk .ln{
 /* polish: browser surfaces */
 html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 ::selection{background:rgba(242,175,0,.3);color:#F5F5F4}
-.kn,.tr .n,.pd,.dv,.until{font-variant-numeric:tabular-nums}
+.tr .n,.pd,.until{font-variant-numeric:tabular-nums}
 
 /* polish: KPI row is 4-up or 2×2, never 3 + an orphan */
 .kp{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
@@ -351,7 +349,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
 .hn{font-size:14px;font-weight:500}
 .hb{display:flex;height:14px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}
 .hb i{display:block;height:100%}
-.hc{text-align:right;font:500 15px 'TikTok Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hc{text-align:right;font:500 15px 'Onest',system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .hc.z{color:rgba(245,245,244,.45)}
 .hl.e .hn{color:rgba(245,245,244,.6);font-weight:400}
 .hp{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:rgba(245,245,244,.75)}
@@ -364,13 +362,12 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
 /* iOS Safari draws its own date text (and ignores color:transparent): hide it so only our dd.mm.yyyy shows */
 .dpk input{-webkit-appearance:none;appearance:none;-webkit-text-fill-color:transparent}
 .dpk input::-webkit-date-and-time-value{opacity:0}
-/* phone: Сьогодні, date and arrows stay on one row */
+/* phone: arrows, week and Сьогодні stay on one row */
 @media (max-width:760px){
   .tb-c{flex-wrap:nowrap;width:100%;gap:6px}
-  .tb-c>.btn:first-child{padding:0 14px;flex:none}
-  .dpk{flex:1 1 auto;min-width:0}
-  .dpk input{width:100%;padding:0 12px}
-  .dpk .dv{left:14px}
+  .wnv>.btn:last-child{padding:0 12px;flex:none}
+  .dpk{flex:1 1 auto;min-width:0;justify-content:center}
+  .dpk .dv{padding:0 4px;font-size:14px}
   .dpk svg{display:none}
   .tb-c .btn.sq{flex:none}
 }
@@ -389,7 +386,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
 .rr .fc{display:flex;align-items:center;justify-content:center;gap:6px}
 .rr .fc.y{color:var(--ac)}
 .rr .fc.n{color:rgba(245,245,244,.38)}
-.rr .bdc{font:500 13px 'TikTok Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(245,245,244,.8);white-space:nowrap}
+.rr .bdc{font:500 13px 'Onest',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(245,245,244,.8);white-space:nowrap}
 .rr .ml{display:none}
 @media (max-width:760px){
   .rr{grid-template-columns:auto auto auto minmax(0,1fr) 44px;min-width:0;gap:6px 14px}
@@ -400,7 +397,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
   .rr>:nth-child(5){grid-column:3;grid-row:3}
   .rr>:nth-child(6){grid-column:5;grid-row:1/4}
   .rr.h>:nth-child(n+2){display:none}
-  .rr .ml{display:inline;font:500 11px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.6)}
+  .rr .ml{display:inline;font:500 11px 'Onest',system-ui,sans-serif;color:rgba(245,245,244,.6)}
   .rr .fc{justify-content:flex-start;gap:4px}
 }
 /* roster delete: round outline button like the schedule +, set apart from the flags */
@@ -417,7 +414,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
   .rr>:nth-child(5){grid-column:3;grid-row:3}
   .rr>:nth-child(6){grid-column:5;grid-row:1/4}
   .rr.h>:nth-child(n+2){display:none}
-  .rr .ml{display:inline;font:500 11px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.6)}
+  .rr .ml{display:inline;font:500 11px 'Onest',system-ui,sans-serif;color:rgba(245,245,244,.6)}
   .rr .fc{justify-content:flex-start;gap:4px}
 }
 /* every schedule row the height of one with a person in it, empty ones included */
@@ -433,7 +430,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
 .bdi{font-size:18px}
 /* «Повернути» inside the toast */
 .toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);border-radius:22px}.tub{flex:none}
-.tub{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.14);color:inherit;font:600 13px 'TikTok Sans',system-ui,sans-serif;cursor:pointer;position:relative}
+.tub{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.14);color:inherit;font:600 13px 'Onest',system-ui,sans-serif;cursor:pointer;position:relative}
 .tub::before{content:'';position:absolute;inset:-6px}
 .tub:hover{background:rgba(0,0,0,.22)}
 /* phone: compact cards one per row, so label and note have the full width */
@@ -532,13 +529,13 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .tb-c .btn .ci{display:grid;place-items:center}.tb-c .btn .ci svg{width:16px;height:16px}
 @media (hover:hover) and (pointer:fine){.wk thead .wd:not(.on):hover{background:rgba(255,255,255,.05)}}
 .wk tr.rec th,.wk tr.rec td{border-top:1px solid rgba(255,255,255,.12)}
-.wk tfoot th,.wk tfoot td{padding:10px 8px;font:500 14px 'TikTok Sans',system-ui,sans-serif;color:rgba(245,245,244,.72);background:rgba(255,255,255,.02)}
+.wk tfoot th,.wk tfoot td{padding:10px 8px;font:500 14px 'Onest',system-ui,sans-serif;color:rgba(245,245,244,.72);background:rgba(255,255,255,.02)}
 .wk tfoot .ln{font-family:inherit;font-size:13px;color:rgba(245,245,244,.62);padding-left:20px}
 .wk thead .wd{width:100%;margin:0}
 .wd:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 16px 2px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 0;border:0;border-radius:14px;background:transparent;color:rgba(245,245,244,.62);font-size:12px;cursor:pointer;transition:background-color .2s ease}
-.wd b{font:500 16px 'TikTok Sans',system-ui,sans-serif;color:#F5F5F4}
+.wd b{font:500 16px 'Onest',system-ui,sans-serif;color:#F5F5F4}
 .wd.t b{color:var(--ac)}
 .wd.on{background:var(--ac);color:var(--ac-ink)}.wd.on b{color:var(--ac-ink)}
 .wd:active{transform:scale(.96)}
@@ -601,15 +598,19 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .df{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .df>div{display:grid;gap:4px;justify-items:start}
 .dfl{font-size:14px;color:rgba(245,245,244,.72)}
-.dfa{font-size:55px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dfw{font-size:14px;color:rgba(245,245,244,.62);font-variant-numeric:tabular-nums}.dfw .kn{margin-left:8px;font-size:14px;font-weight:600}
+.dfa{font-size:55px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.dfw{font-size:14px;color:rgba(245,245,244,.62)}.dfw .kn{margin-left:8px;font-size:14px;font-weight:600}
 .dfo{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px;color:rgba(245,245,244,.62)}.dfo b{font-weight:600;color:#F5F5F4;white-space:nowrap}
 .kp.sm:not(.mini) .kl{white-space:normal}
 .kn.up{color:#4ADE9E}.kn.down{color:#FF8F85}
 /* wide: a tile per platoon, the words beside the number, so the width is filled instead of left empty */
-@media (min-width:761px){.df{gap:12px;margin-top:16px}.df>div{grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:16px;row-gap:2px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.dfa{grid-area:1/1/3/2;font-size:44px}.dfl{align-self:end;color:#F5F5F4;font-weight:500}.dfo{grid-column:1/-1}}
+@media (min-width:761px){.df{gap:12px;margin-top:16px}.df>div{grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:16px;row-gap:2px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.dfa{grid-area:1/1/3/2;font-size:44px}.dfl{grid-area:1/2;align-self:end;color:#F5F5F4;font-weight:500}.dfw{grid-area:2/2}.dfo{grid-column:1/-1}}
 @media (min-width:1101px){.df>div{grid-template-columns:auto minmax(0,1fr) auto}.dfo{grid-area:1/3/3/4;align-self:center;flex-direction:column;margin:0}}
 @media (max-width:760px){.dfc{padding:16px}.df{gap:8px}.dfa{font-size:34px}}
+/* big numbers: a narrow face, a step larger because it reads smaller than Onest */
+.kp .kn,.dfa{font-family:"Barlow Condensed","Onest",system-ui,sans-serif;font-weight:600;letter-spacing:0}
+.kp.sm .kn{font-size:34px;line-height:1}.dfa{font-size:52px}
+@media (max-width:760px){.kp.sm .kn{font-size:30px;line-height:1}.dfa{font-size:42px}}
 /* phone: a shorter top, so the day's people show on the first screen */
 @media (max-width:760px){
   .sb{padding:6px 12px}.brand svg.logo{height:34px}
@@ -620,7 +621,6 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
   .kp.mini .kc{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'n l';column-gap:8px;padding:8px 12px}
   .kp.mini .ki,.kp.mini .ks{display:none}.kp.mini .kl{align-self:center;margin:0}
   .wl .tb-h{padding-top:10px;padding-bottom:10px}
-  .wl .tb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* the date field and the strip already show the week */
   .wl .wstrip{padding-top:6px}.wl .tbar{padding-top:8px;padding-bottom:8px}
 }
 </style>
@@ -1326,10 +1326,8 @@ function vWeek(c) {
     return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + D) + '" aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(D)) + '">' + esc(l.name) + '</button>';
   }).join('') + '</div>';
   var html = dayKpis(c, D) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
-    '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + span(w.from, w.to, '–') + '</h2>' +
-    '<span class="dsub" style="font-size:13px;color:rgba(245,245,244,.62)">клітинка відкриває вибір людей; імʼя можна перетягнути в іншу клітинку</span></div>' +
-    '<div class="tb-c"><button class="btn" data-act="copyDay" data-arg="" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (inRange(D) ? '' : ' disabled') + '><span class="ci">' + I_COPY + '</span>Копіювати ' + lg(D) + '</button><button class="btn" data-act="today" data-arg=""' + (t >= w.from && t <= w.to ? ' disabled' : '') + '>Цей тиждень</button>' +
-    '<button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button></div></div>' +
+    '<h2 id="tb-t" class="vh">' + span(w.from, w.to, '–') + '</h2>' + weekNav(D) +
+    '<div class="tb-c"><button class="btn" data-act="copyDay" data-arg="" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (inRange(D) ? '' : ' disabled') + '><span class="ci">' + I_COPY + '</span>Копіювати ' + lg(D) + '</button></div></div>' +
     '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) + search('w-q', 'q', S.q) + '<span class="wqn" aria-live="polite">' + (q ? (hits ? 'знайдено: ' + hits : 'нікого не знайдено') : '') + '</span></div>' +
     gaps + '<div class="tw ww"><table class="wk' + (q ? ' qon' : '') + '"><thead><tr><th class="ln"><span class="vh">Локація</span></th>' + days.map(function (d) {
       var wd = new Date(d + 'T00:00:00Z').getUTCDay();
@@ -1347,6 +1345,18 @@ function dayKpis(c, D) {
     ['В наявності', 'kn', c.act.length - aw.length, 'за списком ' + c.act.length],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
   ], 'mini');
+}
+// The same on every screen: the week between its arrows; pressing it opens the calendar, any date shows its week.
+// Phones get short month names («30 лис–6 гру»), the full ones do not fit between the arrows.
+function weekText(D) {
+  var w = weekRange(D), sh = function (s) { return +s.slice(8, 10) + ' ' + MG[+s.slice(5, 7) - 1].slice(0, 3); };
+  return !narrow() ? span(w.from, w.to, '–') : w.from.slice(0, 7) === w.to.slice(0, 7) ? +w.from.slice(8, 10) + '–' + sh(w.to) : sh(w.from) + '–' + sh(w.to);
+}
+function weekNav(D) {
+  return '<div class="tb-c wnv"><button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button>' +
+    '<label class="vh" for="d-pick">Обрати тиждень за датою</label><span class="dpk"><input id="d-pick" type="date" value="' + D + '" data-act="date"><span class="dv">' + weekText(D) + '</span>' + I_CAL + '</span>' +
+    '<button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button>' +
+    '<button class="btn" data-act="today" data-arg=""' + (D === today() ? ' disabled' : '') + '>Сьогодні</button></div>';
 }
 function vSched(c) {
   if (!narrow()) return vWeek(c);
@@ -1379,10 +1389,7 @@ function vSched(c) {
       (rows + freeRow + abs || (q ? '<p class="none dnone">нікого не знайдено</p>' : '')) + '</section>';
   }).join('');
   var html = dayKpis(c, D) + '<section class="cd wl" aria-labelledby="tb-t"><div class="tb-h">' +
-    '<div class="tb-t"><h2 id="tb-t" class="big" style="font-size:20px;line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0">' + span(w.from, w.to, '–') + '</h2></div>' +
-    '<div class="tb-c"><button class="btn" data-act="today" data-arg=""' + (D === t ? ' disabled' : '') + '>Сьогодні</button><label class="vh" for="d-pick">Обрати дату</label>' +
-    '<span class="dpk"><input id="d-pick" type="date" value="' + D + '" data-act="date"><span class="dv">' + dots(D) + '</span>' + I_CAL + '</span>' +
-    '<button class="btn sq" aria-label="Попередній тиждень" data-act="prevW" data-arg="">' + I_PREV + '</button><button class="btn sq" aria-label="Наступний тиждень" data-act="nextW" data-arg="">' + I_NEXT + '</button></div></div>' +
+    '<h2 id="tb-t" class="vh">' + span(w.from, w.to, '–') + '</h2>' + weekNav(D) + '</div>' +
     '<div class="wsk">' + strip(D, t) + '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) + search('d-q', 'q', S.q) + '</div></div>' + secs + '</section>';
   return ['Розклад', html];
 }
@@ -1422,18 +1429,22 @@ function diffCard(f) {
   return [(d > 0 ? 'Більше, ніж' : d < 0 ? 'Менше, ніж' : 'Стільки ж, як') + ' минулого ' + x.w[1], 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
     (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'було ' + b + (d && b ? ', ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d) / b * 100) + '\u00a0%' : '')];
 }
-// The platoons side by side, or only the picked one.
+// The platoons side by side; a picked one fills the same three tiles: its classes, ЧО and ОЧ.
 function vDiff(f) {
-  var x = prevDiff(), tiles = (f ? [f] : [1, 2, 3]).map(function (p) {
+  var x = prevDiff(), DUTY = [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']];
+  var days = function (k, p) { return Object.keys(x.duty[k][p]).length; };
+  var tiles = (f ? [f] : [1, 2, 3]).map(function (p) {
     var a = x.now[p], b = x.was[p], d = a - b;
     return '<div><span class="dfl">' + p + ' взвод</span><b class="dfa">' + a + '</b><span class="dfw">було ' + b +
-      (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span><span class="dfo">' + [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']].map(function (k) {
-        return '<span title="' + k[1] + '">' + k[0] + ' <b>' + dn(Object.keys(x.duty[k[0]][p]).length) + '</b></span>';
-      }).join('') + '</span></div>';
-  }).join('');
+      (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span>' +
+      (f ? '' : '<span class="dfo">' + DUTY.map(function (k) { return '<span title="' + k[1] + '">' + k[0] + ' <b>' + dn(days(k[0], p)) + '</b></span>'; }).join('') + '</span>') + '</div>';
+  }).concat(f ? DUTY.map(function (k) {
+    var n = days(k[0], f);
+    return '<div title="' + k[1] + '"><span class="dfl">' + k[0] + '</span><b class="dfa">' + n + '</b><span class="dfw">' + dn(n).split(' ')[1] + '</span></div>';
+  }) : []).join('');
   return '<section class="cd dfc" aria-labelledby="df-t"><h2 id="df-t">Порівняно з минулим ' + x.w[2] + '</h2><p>' +
     (x.whole ? 'Минулий ' + x.w[0] + ': ' : 'Ті самі дні минулого ' + x.w[1] + ': ') + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + '</p>' +
-    (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<div class="df" role="status"><span class="vh">Завантаження…</span>' + (f ? [f] : [1, 2, 3]).map(function () { return '<div aria-hidden="true">' + skb('96px', 44) + '</div>'; }).join('') + '</div>') + '</section>';
+    (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<div class="df" role="status"><span class="vh">Завантаження…</span>' + [1, 2, 3].map(function () { return '<div aria-hidden="true">' + skb('96px', 44) + '</div>'; }).join('') + '</div>') + '</section>';
 }
 function vStats(c) {
   if (S.range === 'day') return vStatsDay(c);
@@ -1700,7 +1711,7 @@ var ACT = {
     var v = normDate(el.value);
     clearTimeout(T.date);
     if (!v || v < '2000') return;
-    if (el.nextSibling) el.nextSibling.textContent = dots(v);
+    if (el.nextSibling) el.nextSibling.textContent = weekText(v);
     T.date = setTimeout(function () { if (v !== S.day) setDay(v); }, 500);
   },
   reload: load, export: exportXls, close: closeDlg,
