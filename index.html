@@ -1172,6 +1172,9 @@ function noteWas(day, locId, id) {
   return r;
 }
 function assignNow(day, locId, ids, notes) {
+  // off recovery first: the server refuses a location to someone still booked on it
+  var onRec = locId === REC ? [] : hereOf(REC, day), stay = onRec.filter(function (id) { return ids.indexOf(id) < 0; });
+  if (stay.length < onRec.length && !assignNow(day, REC, stay)) return false;
   var rec = locId === REC, edit = { before: hereOf(locId, day).slice(), ids: ids };
   if (notes && !rec) edit.notes = notes; // { personId: «що робить» }, '' clears
   try {
@@ -1192,17 +1195,17 @@ function assignNow(day, locId, ids, notes) {
   if (Q.length === 1) Q[0]();
   return true;
 }
-// Drag in the week table: from = 'loc|id|day', to = 'loc|day'. The person joins the target cell (which takes them off any
+// Drag in the week table: from = 'loc|id|day', to = 'loc|day'; loc may be REC on either side. The person joins the target cell (which takes them off any
 // other post that day); a move to another day also clears the old cell. «Повернути» re-saves every list it touched.
 function moveTo(from, to) {
   var a = from.split('|'), b = to.split('|'), src = a[0], id = a[1], sd = a[2], tl = b[0], td = b[1], c = ctx();
   if (src === tl && sd === td) return;
-  var other = postsOn(td).where[id], touched = [[td, tl]].concat(other && other !== tl ? [[td, other]] : []).concat(sd !== td ? [[sd, src]] : []);
+  var other = placeOn(td)[id], touched = [[td, tl]].concat(other && other !== tl ? [[td, other]] : []).concat(sd !== td ? [[sd, src]] : []);
   var before = touched.map(function (k) { return [k[0], k[1], hereOf(k[1], k[0]).slice(), noteWas(k[0], k[1], id)]; });
   var tgt = hereOf(tl, td).filter(function (x) { return x !== id; }).concat([id]);
   if (!assignNow(td, tl, tgt)) return;
   if (sd !== td) assignNow(sd, src, hereOf(src, sd).filter(function (x) { return x !== id; }));
-  var name = c.pb[id].name, L = function (k) { return c.lb[k].name; };
+  var name = c.pb[id].name, L = function (k) { return k === REC ? REC : c.lb[k].name; };
   flash(name + ': ' + L(src) + (sd !== td ? ', ' + lg(sd) : '') + ' → ' + L(tl) + (sd !== td ? ', ' + lg(td) : ''), function () {
     before.slice().reverse().forEach(function (k) { assignNow(k[0], k[1], k[2], k[3]); });
     flash('Повернуто: ' + name + ', ' + L(src));
@@ -1393,12 +1396,12 @@ function vWeek(c) {
   var mine = function (id) { return !pf || (c.pb[id] || {}).p === pf; }; // «1/2/3 взвод» above the table: only that platoon's names
   var hit = function (p) { var h = !!q && has(p.name, q); if (h) hits++; return h ? ' hit' : ''; };
   var cell = function (locId, name, ids, d) {
-    var ok = inRange(d), dnd = ok && locId !== REC; // names drag between post cells; «Відновлення» goes through its dialog
+    var ok = inRange(d); // names drag between the cells, «Відновлення» included
     // the cell button lies under the names, so a click anywhere opens the dialog and × on a name takes that person off
-    return '<td class="wcell' + (d === t ? ' td' : '') + '"' + (dnd ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
+    return '<td class="wcell' + (d === t ? ' td' : '') + '"' + (ok ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
       (ids.length ? ids.map(function (id) {
         var p = c.pb[id], nt = locId === REC ? '' : on[days.indexOf(d)].note[id];
-        return '<span class="wn k' + esc(p.p) + hit(p) + (nt ? ' wnn' : '') + '" data-pid="' + esc(id) + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + (dnd ? ' draggable="true" data-drag="' + esc(locId + '|' + id + '|' + d) + '"' : '') + '><span class="wnt">' + esc(p.name) + '</span><button class="wx" data-act="rmChip" data-arg="' + esc(locId + '|' + id + '|' + d) + '" aria-label="' + esc('Прибрати ' + p.name + ' з «' + name + '», ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>×</button></span>';
+        return '<span class="wn k' + esc(p.p) + hit(p) + (nt ? ' wnn' : '') + '" data-pid="' + esc(id) + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + (ok ? ' draggable="true" data-drag="' + esc(locId + '|' + id + '|' + d) + '"' : '') + '><span class="wnt">' + esc(p.name) + '</span><button class="wx" data-act="rmChip" data-arg="' + esc(locId + '|' + id + '|' + d) + '" aria-label="' + esc('Прибрати ' + p.name + ' з «' + name + '», ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>×</button></span>';
       }).join('') : '<span class="wz">—</span>') + '</div></td>';
   };
   var rows = act.map(function (l) {
@@ -1875,9 +1878,6 @@ var ACT = {
     if (gone) parts.push('прибрано ' + persons(gone));
     var notes = noteLoc(A.locId) ? {} : null;
     if (notes) A.sel.forEach(function (id) { notes[id] = (A.notes[id] || '').trim(); });
-    // off recovery first: the server refuses a location to someone still booked on it
-    var rec = hereOf(REC, S.day), stay = rec.filter(function (id) { return A.sel.indexOf(id) < 0; });
-    if (A.locId !== REC && stay.length < rec.length && !assignNow(S.day, REC, stay)) return;
     if (assignNow(S.day, A.locId, A.sel.slice(), notes)) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
   },
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
