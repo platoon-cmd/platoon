@@ -535,7 +535,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .wk tr.wah th{padding:14px 20px 8px;font-size:12px;font-weight:500;color:rgba(245,245,244,.62);border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02)}
 .wk tr.wab .ln{font-size:13px;color:rgba(245,245,244,.72);padding-top:10px;padding-bottom:10px}
 .tb-c .btn .ci{display:grid;place-items:center}.tb-c .btn .ci svg{width:16px;height:16px}
-@media (hover:hover) and (pointer:fine){.wk thead .wd:not(.on):hover{background:rgba(255,255,255,.05)}}
+@media (hover:hover) and (pointer:fine){.wk thead .wd:not(.t):hover{background:rgba(255,255,255,.05)}}
 .wk tr.rec th,.wk tr.rec td{border-top:1px solid rgba(255,255,255,.12)}
 .wk tfoot th,.wk tfoot td{padding:10px 8px;font:500 14px 'Onest',system-ui,sans-serif;color:rgba(245,245,244,.72);background:rgba(255,255,255,.02)}
 .wk tfoot .ln{font-family:inherit;font-size:13px;color:rgba(245,245,244,.62);padding-left:20px}
@@ -544,8 +544,9 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 16px 2px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 0;border:0;border-radius:var(--r);background:transparent;color:rgba(245,245,244,.62);font-size:12px;cursor:pointer;transition:background-color .2s ease}
 .wd b{font:500 16px 'Onest',system-ui,sans-serif;color:#F5F5F4}
-.wd.t b{color:var(--ac)}
-.wd.on{background:var(--ac);color:var(--ac-ink)}.wd.on b{color:var(--ac-ink)}
+/* filled: today, and only today; outlined: the picked day when it is another one */
+.wd.t{background:var(--ac);color:var(--ac-ink)}.wd.t b{color:var(--ac-ink)}
+.wd.on:not(.t){box-shadow:inset 0 0 0 1.5px var(--ac)}
 .wd:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){.wc,.wd{transition:none}.wd:active{transform:none}}
 /* phone: dialogs are sheets from the bottom edge; dragging the header down closes one */
@@ -597,7 +598,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .tb-c .btn,.hr .btn{background:#232325}
 @media (hover:hover) and (pointer:fine){.tb-c .btn:not(:disabled):hover,.hr .btn:hover{background:#2E2E31}}
 .seg,.fi{background:rgba(0,0,0,.28)}
-.seg button.on,.wd.on{background:var(--ac)}
+.seg button.on{background:var(--ac)}
 .wk thead th{background:#1B1B1D}
 .wsk,.dsh{background:#1A1A1C}.dsec.on .dsh{background:#15201A}
 @media (max-width:1100px){.sb{background:#0F0F10}}
@@ -670,7 +671,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 @media (max-width:1100px){.ct{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 /* white logo, green accent with a soft glow on what is active */
 .lgn .logo,.brand svg.logo{color:#F5F5F4}
-.pri,.seg button.on,.wd.on{box-shadow:0 0 18px rgba(95,200,115,.28)}
+.pri,.seg button.on,.wd.t{box-shadow:0 0 18px rgba(95,200,115,.28)}
 .mb{overflow:visible}.mb i{box-shadow:0 0 12px rgba(95,200,115,.3)}
 .kn.up{text-shadow:0 0 18px rgba(95,200,115,.45)}.ki svg,.nvb[aria-current] svg{filter:drop-shadow(0 0 6px rgba(95,200,115,.45))}
 /* statistics: the cards and switches stay put while the numbers under them change */
@@ -1764,6 +1765,11 @@ function exportXls() {
 
 // ---- actions (data-act / data-in) ----
 function addAbs(t, from, el) { openDlg({ sheet: { id: null, t: t, personId: '', from: from, to: '', open: t === 'Лікарняний', err: {} } }, 'input[name="ab-who"]', el); }
+// The arrows open a week on today if it is in it, otherwise on Monday.
+function goWeek(n) {
+  var w = weekRange(addDays(S.day, n)), t = today();
+  setDay(t >= w.from && t <= w.to ? t : w.from);
+}
 function setDay(v) {
   S.day = v; render(); ensure();
   var sec = narrow() && document.getElementById('ds-' + v), wsk = document.querySelector('.wsk'); // phone: scrolled down past the day's top? go back to it
@@ -1783,7 +1789,7 @@ var ACT = {
   today: function () { setDay(today()); }, setDay: setDay,
   pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
   addMenu: function (d, el) { openDlg({ fab: { day: d || S.day } }, '.fbm .btn', el); },
-  prevW: function () { setDay(addDays(S.day, -7)); }, nextW: function () { setDay(addDays(S.day, 7)); },
+  prevW: function () { goWeek(-7); }, nextW: function () { goWeek(7); },
   cell: function (k, el) { var i = k.indexOf('|'); S.day = k.slice(i + 1); ACT.openAssign(k.slice(0, i), el); }, prev: function () { setDay(addDays(S.day, -1)); }, next: function () { setDay(addDays(S.day, 1)); },
   // Keyboard entry passes through partial years (0002-…, 0020-…): ignore those and apply the day after a short pause.
   date: function (a, el) {
