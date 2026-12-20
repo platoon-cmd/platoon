@@ -607,10 +607,12 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .dfl{font-size:14px;color:rgba(245,245,244,.72)}
 .dfa{font-size:55px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .dfw{font-size:14px;color:rgba(245,245,244,.62);font-variant-numeric:tabular-nums}.dfw .kn{margin-left:8px;font-size:14px;font-weight:600}
+.dfo{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px;color:rgba(245,245,244,.62)}.dfo b{font-weight:600;color:#F5F5F4;white-space:nowrap}
 .kp.sm:not(.mini) .kl{white-space:normal}
 .kn.up{color:#4ADE9E}.kn.down{color:#FF8F85}
 /* wide: a tile per platoon, the words beside the number, so the width is filled instead of left empty */
-@media (min-width:761px){.df{gap:12px;margin-top:16px}.df>div{grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:16px;row-gap:2px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.dfa{grid-area:1/1/3/2;font-size:44px}.dfl{align-self:end;color:#F5F5F4;font-weight:500}}
+@media (min-width:761px){.df{gap:12px;margin-top:16px}.df>div{grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:16px;row-gap:2px;padding:16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.dfa{grid-area:1/1/3/2;font-size:44px}.dfl{align-self:end;color:#F5F5F4;font-weight:500}.dfo{grid-column:1/-1}}
+@media (min-width:1101px){.df>div{grid-template-columns:auto minmax(0,1fr) auto}.dfo{grid-area:1/3/3/4;align-self:center;flex-direction:column;margin:0}}
 @media (max-width:760px){.dfc{padding:16px}.df{gap:8px}.dfa{font-size:34px}}
 /* phone: a shorter top, so the day's people show on the first screen */
 @media (max-width:760px){
@@ -1385,17 +1387,28 @@ function statsOf(c) {
   var t = today(), week = S.range === 'week', r = S.range === 'day' ? { from: t, to: t } : week ? weekRange(t) : monthRange(t), last = r.to < t ? r.to : t;
   return { week: week, from: r.from, to: r.to, last: last, s: statsCalc(S.data.posts, S.data.people, S.data.locs, r.from, last) };
 }
+// Work that is not a class: it keeps people busy but does not count as «занять проведено».
+// shortcut: matched by the location's name, so a renamed one counts again; a column in the «Локації» sheet if that happens
+// The two duties are shown by their short names, as days on which the platoon had someone on them.
+var NOT_CLASS = { 'черговий офіцер': 'ЧО', 'оперативні чергові': 'ОЧ', 'побічні задачі': '-', 'відновлення': '-' };
 // This week or month so far against the same days of the one before; platoons as fixed on each post, like the chart.
 // A finished period is compared with the whole one before; a shorter month before ends on its last day.
 function prevDiff() {
   var t = today(), week = S.range === 'week', w = week ? weekRange(t) : monthRange(t), whole = t === w.to;
   var b = week ? weekRange(addDays(w.from, -1)) : monthRange(addDays(w.from, -1)), same = addDays(b.from, dayDiff(w.from, t)), to = whole || same > b.to ? b.to : same;
+  var other = {}, duty = { 'ЧО': [0, {}, {}, {}], 'ОЧ': [0, {}, {}, {}] };
+  S.data.locs.forEach(function (l) { other[l.id] = NOT_CLASS[l.name.trim().toLowerCase()]; });
+  var posts = S.data.posts.filter(function (x) {
+    var k = other[x.locId];
+    if (duty[k] && x.date >= w.from && x.date <= t) duty[k][x.p][x.date] = 1;
+    return !k;
+  });
   var sum = function (from, to) {
     var r = [0, 0, 0, 0];
-    S.data.posts.forEach(function (x) { if (x.date >= from && x.date <= to) { r[0]++; r[x.p]++; } });
+    posts.forEach(function (x) { if (x.date >= from && x.date <= to) { r[0]++; r[x.p]++; } });
     return r;
   };
-  return { from: b.from, to: to, whole: whole, now: sum(w.from, t), was: sum(b.from, to), w: week ? ['тиждень', 'тижня', 'тижнем'] : ['місяць', 'місяця', 'місяцем'] };
+  return { from: b.from, to: to, whole: whole, duty: duty, now: sum(w.from, t), was: sum(b.from, to), w: week ? ['тиждень', 'тижня', 'тижнем'] : ['місяць', 'місяця', 'місяцем'] };
 }
 // The card next to «Проведено занять»: how many more or fewer than the week or month before (f: a platoon, 0 for all).
 function diffCard(f) {
@@ -1404,13 +1417,14 @@ function diffCard(f) {
   return [(d > 0 ? 'Більше, ніж' : d < 0 ? 'Менше, ніж' : 'Стільки ж, як') + ' минулого ' + x.w[1], 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
     (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'було ' + b + (d && b ? ', ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d) / b * 100) + '\u00a0%' : '')];
 }
-// The platoons side by side. With one platoon picked the two cards above already say all of it.
+// The platoons side by side, or only the picked one.
 function vDiff(f) {
-  if (f) return '';
-  var x = prevDiff(), tiles = [1, 2, 3].map(function (p) {
+  var x = prevDiff(), tiles = (f ? [f] : [1, 2, 3]).map(function (p) {
     var a = x.now[p], b = x.was[p], d = a - b;
     return '<div><span class="dfl">' + p + ' взвод</span><b class="dfa">' + a + '</b><span class="dfw">було ' + b +
-      (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span></div>';
+      (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span><span class="dfo">' + [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']].map(function (k) {
+        return '<span title="' + k[1] + '">' + k[0] + ' <b>' + dn(Object.keys(x.duty[k[0]][p]).length) + '</b></span>';
+      }).join('') + '</span></div>';
   }).join('');
   return '<section class="cd dfc" aria-labelledby="df-t"><h2 id="df-t">Порівняно з минулим ' + x.w[2] + '</h2><p>' +
     (x.whole ? 'Минулий ' + x.w[0] + ': ' : 'Ті самі дні минулого ' + x.w[1] + ': ') + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + '</p>' +
@@ -1422,9 +1436,8 @@ function vStats(c) {
   var byP = [1, 2, 3].map(function (p) { return s.list.filter(function (r) { return r.p === p; }).reduce(function (a, r) { return a + r.days; }, 0); });
   var list = s.list.filter(function (r) { return !f || r.p === f; }).sort(function (a, b) { return a.p - b.p; });
   var SHOW = 10, shown = S.all ? list : list.slice(0, SHOW), rest = list.length - SHOW;
-  var held = s.daily.reduce(function (a, x) { return a + (f ? x.byP[f - 1] : x.t); }, 0);
-  var html = kpis([['Проведено занять', 'kn', held, (f ? f + ' взвод, ' : '') + 'за ' + dn(s.nd) + ', ' + span(st.from, st.last, '–')], diffCard(f)]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + vDiff(f) +
-    '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано.</span></div></div>' +
+  var html = kpis([['Проведено занять', 'kn', prevDiff().now[f], (f ? f + ' взвод, ' : '') + 'за ' + dn(s.nd) + ', ' + span(st.from, st.last, '–')], diffCard(f)]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + vDiff(f) +
+    '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано. Тут усі локації, разом із черговими й побічними задачами.</span></div></div>' +
     '<div class="tw"><div class="pr h"><span>Позивний</span><span style="text-align:right">Днів</span><span>Частка періоду</span><span>Де</span></div>' + shown.map(function (r, i) {
       var g = i && shown[i - 1].p === r.p ? '' : '<div class="pr h g"><span>' + r.p + ' взвод</span><span style="text-align:right">' + byP[r.p - 1] + '</span><span></span><span></span></div>';
       return g + '<div class="pr"><span class="pn">' + bd(r) + esc(r.name) + '</span><span class="pd">' + r.days + '</span><div class="mb" role="meter" aria-label="' + esc(r.name + ': ' + r.days + ' з ' + s.nd + ' днів') + '" aria-valuemin="0" aria-valuemax="' + s.nd + '" aria-valuenow="' + r.days + '"><i style="width:' + Math.round(r.days / s.nd * 100) + '%"></i></div><span class="wlc">' + esc(r.where) + '</span></div>';
