@@ -577,7 +577,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .wz{color:rgba(245,245,244,.13)}
 .wn,.wk tr.wab .ln{font-size:14px}body.panel .wn,body.panel .wk .ln{font-size:13.5px}
 /* week table: the picked day's locations with nobody on them */
-.gap{border-top:0;padding:4px 20px 14px;font-size:13px}
+.gap{border-top:0;padding:10px 20px;min-height:52px;font-size:13px} /* as tall without buttons, so the table below stays put from day to day */
 .frb{border-color:rgba(95,200,115,.45)}.gap .frb{font-size:13px}
 @media (hover:hover) and (pointer:fine){.frb:not(:disabled):hover{background:rgba(95,200,115,.12)}}
 /* roster: «В наявності» is the normal state, so it is plain text and colour marks the exceptions; × stays quiet until needed */
@@ -1404,7 +1404,7 @@ function vWeek(c) {
   var sum = function (label, f) { return '<tr class="sm"><th scope="row" class="ln">' + label + '</th>' + days.map(function (d, i) { return '<td' + (d === t ? ' class="td"' : '') + '>' + (inRange(d) ? f(d, i) : '') + '</td>'; }).join('') + '</tr>'; };
   // locations nobody is on, for the picked day; the same list as «Вільні» on a phone
   var none = inRange(D) ? act.filter(function (l) { return !(on[days.indexOf(D)].byLoc[l.id] || []).length; }) : null, dl = D === t ? 'сьогодні' : lg(D);
-  var gaps = !none || !act.length ? '' : '<div class="frl gap"><span>' + (none.length ? 'Вільні локації ' + dl + ':' : 'На всіх локаціях є люди, ' + dl) + '</span>' + none.map(function (l) {
+  var gaps = !act.length ? '' : '<div class="frl gap"><span>' + (!none ? 'Вільні локації ' + dl + ': …' : none.length ? 'Вільні локації ' + dl + ':' : 'На всіх локаціях є люди, ' + dl) + '</span>' + (none || []).map(function (l) {
     return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + D) + '" aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(D)) + '">' + esc(l.name) + '</button>';
   }).join('') + '</div>';
   var html = dayKpis(c, D) + '<section class="cd" aria-labelledby="tb-t"><div class="tb-h">' +
