@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Platoon</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='7.24 53.79 92 92'%3E%3Crect x='7.24' y='53.79' width='92' height='92' rx='20' fill='%23151516'/%3E%3Cpath fill='%23F2AF00' d='M80.82,79.18c-2.04-3.27-5-5.82-8.88-7.64-3.88-1.82-8.52-2.73-13.92-2.73H22.6v15.12l34.19.07c2.42,0,4.31.58,5.66,1.73,1.35,1.16,2.02,2.84,2.02,5.04s-.67,3.74-2.02,4.96c-1.35,1.21-3.23,1.82-5.66,1.82l-34.19-.02v10.99l17.27,22.23h1.98v-18h16.19c5.4,0,10.03-.91,13.92-2.73,3.88-1.82,6.84-4.38,8.88-7.68,2.04-3.3,3.06-7.16,3.06-11.56s-1.02-8.33-3.06-11.6Z'/%3E%3C/svg%3E">
 <!-- GitHub Pages sets no security headers, so the policy lives here: only this page's own code runs, and it talks only to the Apps Script API and Google Fonts -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -180,7 +181,7 @@ button{font:inherit;color:inherit}
 /* «Вийти» sits with the logo: bottom of the sidebar on desktop, right end of the top bar on phones */
 .sb .lo{margin-top:auto;align-self:flex-start}@media (max-width:1100px){.sb .lo{margin:0 0 0 auto;align-self:center}}.login .hr{display:none}
 .login .hd,.login .sb{display:none}.login .ct{min-height:100vh;min-height:100dvh;justify-content:center;align-items:center}
-.lgn{width:100%;padding:28px 24px 24px}.lgn .logo{display:block;height:34px;width:auto;color:var(--ac);margin:0 0 22px}
+.lgn{width:100%;padding:28px 24px 24px}.lgn .logo{display:block;height:30px;width:auto;color:var(--ac);margin:0 0 22px}
 .pww{position:relative;flex:1;display:flex;min-width:0}.pww .fi{flex:1;width:auto;min-width:0;padding-right:48px}.whr .btn{flex:none}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(245,245,244,.64);cursor:pointer}
 /* Webfonts draw the password dot (●) very large; the system font has the usual small one */
@@ -322,7 +323,7 @@ i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,25
 .dy.sel{box-shadow:inset 0 0 0 1.5px var(--ac)}
 .mb i{background:var(--ac)}
 .toast{background:var(--ac);color:var(--ac-ink)}
-.brand svg.logo{display:block;height:42px;width:auto;color:var(--ac)}
+.brand{min-height:50px}.brand svg.logo{display:block;height:30px;width:auto;color:var(--ac)}
 .btn.dng{flex:1;background:#F28B82;border-color:#F28B82;color:#2B0B08;font-weight:600}
 .btn.dng:hover{background:#F6A39C}
 .btn.del{width:100%;justify-content:center;margin-top:16px;border-color:rgba(242,139,130,.4);background:transparent;color:#F28B82}.btn.del:hover{background:rgba(242,139,130,.1)}
@@ -609,11 +610,11 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 @media (max-width:760px){.dfc{padding:16px}.df{gap:8px}.dfa{font-size:34px}}
 /* big numbers: a narrow face, a step larger because it reads smaller than Onest */
 .kp .kn,.dfa{font-family:"Barlow Condensed","Onest",system-ui,sans-serif;font-weight:600;letter-spacing:0}
-.kp.sm .kn{font-size:34px;line-height:1}.dfa{font-size:52px}
-@media (max-width:760px){.kp.sm .kn{font-size:30px;line-height:1}.dfa{font-size:42px}}
+.kp.sm .kn,.dfa{font-size:52px;line-height:1}
+@media (max-width:760px){.kp.sm .kn,.dfa{font-size:42px;line-height:1}.kp.mini .kn{font-size:36px}}
 /* phone: a shorter top, so the day's people show on the first screen */
 @media (max-width:760px){
-  .sb{padding:6px 12px}.brand svg.logo{height:34px}
+  .sb{padding:6px 12px}.brand{min-height:44px}.brand svg.logo{height:26px}
   .hd{padding:6px 16px;flex-wrap:nowrap}.hd h1{font-size:19px}.hd h1 .ic{display:none}
   .hr [data-act="export"]{width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0;border-color:transparent;background:none}
   .ct{gap:10px;padding-top:10px}
@@ -623,18 +624,37 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
   .wl .tb-h{padding-top:10px;padding-bottom:10px}
   .wl .wstrip{padding-top:6px}.wl .tbar{padding-top:8px;padding-bottom:8px}
 }
+/* «Вийти» is a plain line like the sections, not a button, on every screen; still 44px to tap */
+.sb .lo,.sb .lo:hover,.sb .lo:active{justify-content:flex-start;gap:12px;min-height:44px;padding:0 12px;border:0;background:none;box-shadow:none;transform:none;font-size:14px;font-weight:400;color:rgba(245,245,244,.72)}
+.sb .lo:hover{color:#F5F5F4}
+.sb .lo svg{flex:none;width:18px;height:18px}
+@media (min-width:1101px){.sb .lo{align-self:stretch}}
+@media (max-width:1100px){.sb .lo,.sb .lo:hover,.sb .lo:active{gap:8px;padding:0 4px 0 12px}}
+/* computer with a mouse: the menu is a strip of icons; pointing at it or tabbing into it opens it over the page, which does not move.
+   A short wait before opening, so a passing pointer does not trigger it. Touch screens this wide keep the full menu. */
+@media (min-width:1101px) and (hover:hover){
+  body:not(.login) .app{padding-left:72px}
+  .sb{position:fixed;left:0;top:0;bottom:0;width:72px;overflow:hidden;transition:width .2s cubic-bezier(.23,1,.32,1) .06s,box-shadow .2s ease .06s}
+  .sb .brand{padding:4px}
+  .sb .logo{flex:none;clip-path:inset(0 calc(100% - 31px) 0 0);transition:clip-path .2s cubic-bezier(.23,1,.32,1) .06s}
+  .sb .sg,.sb .nvb span,.sb .lo span{white-space:nowrap;opacity:0;transition:opacity .12s ease .06s}
+  .sb:hover,.sb:has(:focus-visible){width:248px;box-shadow:16px 0 40px rgba(0,0,0,.45);transition-delay:.15s}
+  .sb:hover .logo,.sb:has(:focus-visible) .logo{clip-path:inset(0);transition-delay:.15s}
+  .sb:hover :is(.sg,.nvb span,.lo span),.sb:has(:focus-visible) :is(.sg,.nvb span,.lo span){opacity:1;transition-delay:.2s}
+}
+@media (prefers-reduced-motion:reduce){.sb,.sb *{transition-duration:0s!important}}
 </style>
 </head>
 <body>
 
 <div class="app">
 <aside class="sb">
-<button class="brand" data-act="tab" data-arg="sched" title="До розкладу"><svg class="logo" viewBox="11 20 310 76" fill="currentColor" role="img" aria-label="Platoon"><path d="M24.77,38.46l1.03,5.05c4.03-3.95,9.79-6.24,16.42-6.24,13.11,0,22.98,8.92,22.98,20.84s-9.79,21-22.98,21c-6.55,0-12.24-2.21-16.26-6.16v20.77h-11.05v-55.27h9.87ZM39.85,46.99c-8.29,0-13.9,4.58-13.9,11.13s5.61,11.21,13.9,11.21,14.29-4.74,14.29-11.21-6-11.13-14.29-11.13Z"/><path d="M80.04,77.94h-11.05V22.67h11.05v55.27Z"/><path d="M124.17,77.94l-1.11-5.21c-4.03,4.03-9.79,6.39-16.5,6.39-13.11,0-22.98-8.92-22.98-20.84s9.79-21,22.98-21c6.63,0,12.48,2.29,16.5,6.4l1.11-5.21h9.79v39.48h-9.79ZM108.93,69.33c8.37,0,13.98-4.5,13.98-11.05s-5.69-11.29-13.98-11.29-14.29,4.74-14.29,11.29,6,11.05,14.29,11.05Z"/><path d="M156.77,59.47c0,6.32,3.79,9.4,11.37,9.4v10.26c-14.61,0-22.42-7.26-22.42-19.66v-10.82h-8.05v-4.42l14.69-14.61h4.42v8.84h11.37v10.19h-11.37v10.82Z"/><path d="M194.04,37.28c14.05,0,24.24,8.45,24.24,21s-10.19,20.84-24.24,20.84-24.16-8.92-24.16-20.84,10.26-21,24.16-21ZM194.04,68.86c7.9,0,13.19-4.42,13.19-10.58s-5.29-10.82-13.19-10.82-13.11,4.5-13.11,10.82,5.61,10.58,13.11,10.58Z"/><path d="M243.7,37.28c14.05,0,24.24,8.45,24.24,21s-10.19,20.84-24.24,20.84-24.16-8.92-24.16-20.84,10.26-21,24.16-21ZM243.7,68.86c7.9,0,13.19-4.42,13.19-10.58s-5.29-10.82-13.19-10.82-13.11,4.5-13.11,10.82,5.61,10.58,13.11,10.58Z"/><path d="M282.7,77.94h-11.05v-39.48h9.87l1.11,6.47c3.47-4.74,8.69-7.66,14.84-7.66,11.84,0,20.13,9.08,20.13,22.27v18.4h-11.05v-18.4c0-7.11-5.05-12.08-12.08-12.08s-11.76,4.97-11.76,12.08v18.4Z"/></svg></button>
+<button class="brand" data-act="tab" data-arg="sched" title="До розкладу"><svg class="logo" viewBox="22.6 68.82 254.36 61.94" fill="currentColor" role="img" aria-label="Platoon"><polygon points="108.41 68.82 89.17 68.82 89.17 130.76 145.9 130.76 145.9 113.66 108.41 113.66 108.41 68.82"/><polygon points="136.46 85.91 159.42 85.91 159.42 130.76 178.66 130.76 178.66 85.91 201.62 85.91 201.62 68.82 136.46 68.82 136.46 85.91"/><polygon points="260.28 68.82 258.29 68.82 258.29 108.85 231.29 68.82 206.43 68.82 206.43 130.76 225.01 130.76 225.01 89.46 252.84 130.76 276.96 130.76 276.96 90.29 260.28 68.82"/><path d="M80.82,79.18c-2.04-3.27-5-5.82-8.88-7.64-3.88-1.82-8.52-2.73-13.92-2.73H22.6v15.12l34.19.07c2.42,0,4.31.58,5.66,1.73,1.35,1.16,2.02,2.84,2.02,5.04s-.67,3.74-2.02,4.96c-1.35,1.21-3.23,1.82-5.66,1.82l-34.19-.02v10.99l17.27,22.23h1.98v-18h16.19c5.4,0,10.03-.91,13.92-2.73,3.88-1.82,6.84-4.38,8.88-7.68,2.04-3.3,3.06-7.16,3.06-11.56s-1.02-8.33-3.06-11.6Z"/></svg></button>
 <div>
 <p class="sg">Розділи</p>
 <nav class="nv" id="nav" aria-label="Розділи"></nav>
 </div>
-<button class="btn lo" data-act="logout" data-arg=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path><path d="M9.5 16.5 5 12l4.5-4.5"></path><path d="M5 12h10.5"></path></svg>Вийти</button>
+<button class="btn lo" data-act="logout" data-arg=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path><path d="M9.5 16.5 5 12l4.5-4.5"></path><path d="M5 12h10.5"></path></svg><span>Вийти</span></button>
 </aside>
 <div class="mn">
 <header class="hd">
@@ -1165,7 +1185,7 @@ function render() {
   else if (!S.data) v = [tab.label, S.loadErr ? '<p class="err" role="alert">Не вдалося завантажити дані: ' + esc(S.loadErr) + '</p><p><button class="btn" data-act="reload" data-arg="">Спробувати ще</button></p>' : vSkel()];
   else v = (S.tab === 'sched' ? vSched : S.tab === 'stats' ? vStats : vRoster)(ctx());
   document.getElementById('nav').innerHTML = (view || login ? [] : TABS).map(function (x) {
-    return '<button class="nvb" data-act="tab" data-arg="' + x.k + '"' + (x.k === S.tab ? ' aria-current="page"' : '') + '>' + svg(x.d, 18) + x.label + '</button>';
+    return '<button class="nvb" data-act="tab" data-arg="' + x.k + '"' + (x.k === S.tab ? ' aria-current="page"' : '') + '>' + svg(x.d, 18) + '<span>' + x.label + '</span></button>';
   }).join('');
   document.getElementById('h1').innerHTML = '<span class="ic">' + svg(tab.d, 16) + '</span>' + esc(v[0]);
   // entrance motion only when the view itself changes (tab, data arrival, stats range/filter), never on edits
@@ -1210,10 +1230,11 @@ function vLogin() {
   return '<form class="cd lgn" data-act="login">' + (logo ? logo.outerHTML : '') + '<h2 class="lgt">Ваші документи, будь ласка.</h2><p class="lgs">Жартую. Лише пароль.</p><label class="fl" for="pw-in">Пароль</label><div class="whr"><span class="pww"><input id="pw-in" class="fi" type="password" autocomplete="current-password" required><button class="eye" type="button" data-act="pwEye" data-arg="" aria-label="Показати пароль" aria-pressed="false">' + svg(I_EYE, 18) + '</button></span><button class="btn" type="submit">Увійти</button></div>' +
     (S.loadErr ? '<p class="err" role="alert">' + esc(S.loadErr) + '</p>' : '') + '</form>';
 }
-var I_FLAG = ['M5 21V4', 'M5 4h12l-2.5 4 2.5 4H5'], I_PPL = TABS[2].d;
+var I_FLAG = ['M5 21V4', 'M5 4h12l-2.5 4 2.5 4H5'], I_PPL = TABS[2].d, I_CLK = ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5V12l3 2'];
 var KI = {
   'Людей на локаціях': I_FLAG, 'На локаціях': I_FLAG, 'Проведено занять': I_FLAG,
   'Відсутні': ['M9 5.3a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z', 'M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8', 'M16 10.5h5'],
+  'Черговий офіцер': I_CLK, 'Оперативні чергові': I_CLK,
   'В наявності': I_PPL, 'За списком': I_PPL, 'Вільні люди': I_PPL
 };
 // One-line cards (icon, number, label and note side by side) on every tab.
@@ -1426,22 +1447,24 @@ function prevDiff() {
 function diffCard(f) {
   var x = prevDiff(), b = x.was[f], d = x.now[f] - b;
   if (!inRange(x.from)) return ['Різниця з минулим ' + x.w[2], 'kn', '…', 'завантаження…'];
-  return [(d > 0 ? 'Більше, ніж' : d < 0 ? 'Менше, ніж' : 'Стільки ж, як') + ' минулого ' + x.w[1], 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
-    (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'було ' + b + (d && b ? ', ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d) / b * 100) + '\u00a0%' : '')];
+  return [d > 0 ? 'Більше занять' : d < 0 ? 'Менше занять' : 'Занять стільки ж', 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
+    (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'за ' + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + ' було\u00a0' + b];
 }
-// The platoons side by side; a picked one fills the same three tiles: its classes, ЧО and ОЧ.
-function vDiff(f) {
-  var x = prevDiff(), DUTY = [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']];
-  var days = function (k, p) { return Object.keys(x.duty[k][p]).length; };
-  var tiles = (f ? [f] : [1, 2, 3]).map(function (p) {
+var DUTY = [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']];
+function dutyDays(x, k, p) { return Object.keys(x.duty[k][p]).length; }
+// One platoon has no comparison section, the cards above say it all: its two duties join them there.
+function dutyCards(f) {
+  var x = prevDiff();
+  return DUTY.map(function (k) { var n = dutyDays(x, k[0], f); return [k[1], 'kn', n, dn(n).split(' ')[1] + ' за ' + x.w[0]]; });
+}
+// The platoons side by side.
+function vDiff() {
+  var x = prevDiff(), tiles = [1, 2, 3].map(function (p) {
     var a = x.now[p], b = x.was[p], d = a - b;
     return '<div><span class="dfl">' + p + ' взвод</span><b class="dfa">' + a + '</b><span class="dfw">було ' + b +
       (d ? '<b class="kn ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</b>' : '') + '</span>' +
-      (f ? '' : '<span class="dfo">' + DUTY.map(function (k) { return '<span title="' + k[1] + '">' + k[0] + ' <b>' + dn(days(k[0], p)) + '</b></span>'; }).join('') + '</span>') + '</div>';
-  }).concat(f ? DUTY.map(function (k) {
-    var n = days(k[0], f);
-    return '<div title="' + k[1] + '"><span class="dfl">' + k[0] + '</span><b class="dfa">' + n + '</b><span class="dfw">' + dn(n).split(' ')[1] + '</span></div>';
-  }) : []).join('');
+      '<span class="dfo">' + DUTY.map(function (k) { return '<span title="' + k[1] + '">' + k[0] + ' <b>' + dn(dutyDays(x, k[0], p)) + '</b></span>'; }).join('') + '</span></div>';
+  }).join('');
   return '<section class="cd dfc" aria-labelledby="df-t"><h2 id="df-t">Порівняно з минулим ' + x.w[2] + '</h2><p>' +
     (x.whole ? 'Минулий ' + x.w[0] + ': ' : 'Ті самі дні минулого ' + x.w[1] + ': ') + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + '</p>' +
     (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<div class="df" role="status"><span class="vh">Завантаження…</span>' + [1, 2, 3].map(function () { return '<div aria-hidden="true">' + skb('96px', 44) + '</div>'; }).join('') + '</div>') + '</section>';
@@ -1452,7 +1475,7 @@ function vStats(c) {
   var byP = [1, 2, 3].map(function (p) { return s.list.filter(function (r) { return r.p === p; }).reduce(function (a, r) { return a + r.days; }, 0); });
   var list = s.list.filter(function (r) { return !f || r.p === f; }).sort(function (a, b) { return a.p - b.p; });
   var SHOW = 10, shown = S.all ? list : list.slice(0, SHOW), rest = list.length - SHOW;
-  var html = kpis([['Проведено занять', 'kn', prevDiff().now[f], (f ? f + ' взвод, ' : '') + 'за ' + dn(s.nd) + ', ' + span(st.from, st.last, '–')], diffCard(f)]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + vDiff(f) +
+  var html = kpis([['Проведено занять', 'kn', prevDiff().now[f], 'за ' + span(st.from, st.last, '–')], diffCard(f)].concat(f ? dutyCards(f) : [])) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + (f ? '' : vDiff()) +
     '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано. Тут усі локації, разом із черговими й побічними задачами.</span></div></div>' +
     '<div class="tw"><div class="pr h"><span>Позивний</span><span style="text-align:right">Днів</span><span>Частка періоду</span><span>Де</span></div>' + shown.map(function (r, i) {
       var g = i && shown[i - 1].p === r.p ? '' : '<div class="pr h g"><span>' + r.p + ' взвод</span><span style="text-align:right">' + byP[r.p - 1] + '</span><span></span><span></span></div>';
