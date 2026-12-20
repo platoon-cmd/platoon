@@ -1079,6 +1079,12 @@ function side() { return !!WIDE && WIDE.matches && !narrow() && S.tab === 'sched
 if (NARROW && NARROW.addEventListener) NARROW.addEventListener('change', function () { render(); });
 // Who is on a location that day; REC (from Rules.js) is the recovery row, picked the same way.
 function hereOf(locId, D) { return locId === REC ? recOn(S.data.absences, D) : postsOn(D).byLoc[locId] || []; }
+// personId -> their location that day, REC included: the assign dialog moves people from either
+function placeOn(D) {
+  var w = postsOn(D).where;
+  recOn(S.data.absences, D).forEach(function (id) { w[id] = REC; });
+  return w;
+}
 function inRange(d) { return !!S.loaded && d >= S.loaded.from && d <= S.loaded.to; }
 
 function ctx() {
@@ -1631,14 +1637,14 @@ function vNotes(A, c) {
     }).join('') + '</div>';
 }
 function vAssign(c, still) {
-  var A = S.assign, D = S.day, t = today(), dd = postsOn(D), where = dd.where, here = hereOf(A.locId, D), awayNow = {}, aq = A.q.trim().toLowerCase();
+  var A = S.assign, D = S.day, t = today(), where = placeOn(D), here = hereOf(A.locId, D), awayNow = {}, aq = A.q.trim().toLowerCase();
   var locName = function (id) { return id === REC ? REC : (c.lb[id] || {}).name || ''; }, rec = A.locId === REC;
   absOn(D, c).forEach(function (a) { awayNow[a.personId] = a.t.toLowerCase() + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''); });
   // people already on this post stay listed and pickable even if they left the roster or are absent since
   var gone = here.map(function (id) { return c.pb[id]; }).filter(function (x) { return !x.active; });
   var groups = [1, 2, 3].map(function (p) {
     var items = c.R[p].concat(gone.filter(function (x) { return x.p === p; })).filter(function (x) { return has(x.name, aq); }).map(function (x) {
-      var on = A.sel.indexOf(x.id) >= 0, off = !!awayNow[x.id] && here.indexOf(x.id) < 0, other = where[x.id] && where[x.id] !== A.locId ? locName(where[x.id]) : '';
+      var on = A.sel.indexOf(x.id) >= 0, off = !!awayNow[x.id] && where[x.id] !== REC && here.indexOf(x.id) < 0, other = where[x.id] && where[x.id] !== A.locId ? locName(where[x.id]) : '';
       return '<label class="pk' + (on ? ' on' : '') + (off ? ' off' : '') + (other && !on ? ' bz' : '') + '"><input type="checkbox" class="vh" data-act="pick" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '>' + bd(x) + esc(x.name) +
         '<span class="pn2">' + esc(off ? awayNow[x.id] : other ? (on ? 'з: ' + other : other) : '') + '</span></label>';
     });
@@ -1649,7 +1655,7 @@ function vAssign(c, still) {
   var moved = A.sel.filter(function (id) { return where[id] && where[id] !== A.locId; });
   var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (moved.length ? ' · ' + moved.map(function (id) { return c.pb[id].name + (rec ? ' знімається з «' : ' перейде з «') + locName(where[id]) + '»'; }).join(', ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
   return dlgHead('as-t', locName(A.locId), still) +
-    '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину буде знято з локації.</p>' : '. Позначте, хто стоїть на цій локації. Людина з іншої локації цього дня перейде сюди.</p>') +
+    '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину буде знято з локації.</p>' : '. Позначте, хто стоїть на цій локації. Людина з іншої локації або з відновлення цього дня перейде сюди.</p>') +
     tabs + (nt ? vNotes(A, c) : '<div class="sr">' + search('as-q', 'asq', A.q) + '<button class="lnk" data-act="clearAssign" data-arg="">Зняти всіх</button></div>' +
     '<div class="plist" role="group" aria-label="Люди">' + groups + '</div>') + '<p class="sum' + (A.sure ? ' sure' : '') + '" aria-live="polite">' + (A.sure ? '<b>Перенести? </b>' : '') + esc(sum) + '</p>' + dlgActs('saveAssign', A.sure ? 'Так, перенести' : 'Зберегти');
 }
@@ -1842,7 +1848,7 @@ var ACT = {
     var A = S.assign, i = A.sel.indexOf(id);
     A.sure = false;
     var here = hereOf(A.locId, S.day).indexOf(id) >= 0;
-    if (i >= 0) A.sel.splice(i, 1); else if (here || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
+    if (i >= 0) A.sel.splice(i, 1); else if (here || placeOn(S.day)[id] === REC || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
     render();
   },
   asnTab: function (v) {
@@ -1860,7 +1866,7 @@ var ACT = {
   },
   clearAssign: function () { S.assign.sel = []; S.assign.sure = false; render(); },
   saveAssign: function () {
-    var A = S.assign, where = postsOn(S.day).where;
+    var A = S.assign, where = placeOn(S.day);
     // moving someone off another location takes one more press: the dialog lists who moves from where
     if (!A.sure && A.sel.some(function (id) { return where[id] && where[id] !== A.locId; })) { A.sure = true; render(); return; }
     var c = ctx(), before = hereOf(A.locId, S.day), parts = [], L = A.locId === REC ? REC : c.lb[A.locId].name;
@@ -1869,6 +1875,9 @@ var ACT = {
     if (gone) parts.push('прибрано ' + persons(gone));
     var notes = noteLoc(A.locId) ? {} : null;
     if (notes) A.sel.forEach(function (id) { notes[id] = (A.notes[id] || '').trim(); });
+    // off recovery first: the server refuses a location to someone still booked on it
+    var rec = hereOf(REC, S.day), stay = rec.filter(function (id) { return A.sel.indexOf(id) < 0; });
+    if (A.locId !== REC && stay.length < rec.length && !assignNow(S.day, REC, stay)) return;
     if (assignNow(S.day, A.locId, A.sel.slice(), notes)) { closeDlg(); flash(L + ': ' + (parts.length ? parts.join(', ') : 'збережено')); }
   },
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
