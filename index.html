@@ -268,10 +268,6 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 .kp{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 @media (max-width:1360px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* polish: loading skeleton in the shape of the page */
-.sk{min-height:150px;background:var(--card);animation:skP 1.4s ease-in-out infinite alternate}
-.skp{min-height:420px}
-@keyframes skP{from{opacity:.45}to{opacity:1}}
 
 /* polish: phone — compact top bar, rows reflow so every action stays on screen */
 /* below sidebar + 560px of content the sidebar wraps anyway: make it a top bar */
@@ -303,15 +299,17 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
   .tb-h,.tbar,.ft,.add{padding-left:16px;padding-right:16px}
   .fi{width:100%}
 }
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
-/* loading: an accent ring with a fading tail, in the middle of the screen; shown after a short delay so a quick load does not flash */
-.ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;animation:ldIn .3s .25s ease-out forwards}
-@keyframes ldIn{to{opacity:1}}
-.ldr{width:56px;height:56px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 10%,var(--ac) 90%,transparent 0);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
-  filter:drop-shadow(0 0 10px rgba(242,175,0,.35));animation:ldR .9s linear infinite}
-@keyframes ldR{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.ldr{animation-duration:2.4s}}
+/* loading: grey shapes in place of the cards and rows, shown after a short delay so a quick load does not flash */
+.skl{animation:skIn .3s .15s ease-out both}.ct.in>.skl{animation:skIn .3s .15s ease-out both}
+@keyframes skIn{from{opacity:0}}
+.skc{display:flex;flex-direction:column;gap:16px;animation:skP 1.6s ease-in-out infinite alternate}
+@keyframes skP{to{opacity:.5}}
+i.sk{display:block;max-width:100%;border-radius:999px;background:rgba(255,255,255,.14)}
+.skt{display:grid;gap:8px}
+.skr{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:16px;min-height:52px;padding:0 20px;border-top:1px solid rgba(255,255,255,.05)}.skr:first-child{border-top:0}
+.skw .skr{grid-template-columns:136px repeat(7,minmax(0,1fr))}
+@media (max-width:760px){.skr{grid-template-columns:104px minmax(0,1fr);padding:0 16px}.skc{gap:10px}}
+@media (prefers-reduced-motion:reduce){.skl,.ct.in>.skl,.skc{animation:none}}
 /* theme: moss dark + lime accent (flat, no glow) */
 .cd{border-color:var(--line);background:linear-gradient(180deg,#161617 0,var(--card) 220px) var(--card)}
 .dlg{border-color:var(--line)}
@@ -446,8 +444,6 @@ html{color-scheme:dark;scrollbar-color:rgba(255,255,255,.18) transparent}
 /* stats day: platoon legend under the title, a thin gap between platoon segments so the greys read apart */
 .lg-t{margin:2px 0 8px}
 .hb i+i{box-shadow:inset 2px 0 0 #0E0E0F}
-/* loading skeleton matches the compact cards */
-.kp .sk{min-height:66px}
 /* card icons: dark tile, lime glyph */
 .ki{color:var(--ac)}
 /* birthday strip: festive rose tint, distinct from the status colours */
@@ -1166,7 +1162,7 @@ function render() {
   document.body.classList.toggle('panel', !!S.data && side());
   var tab = TABS.filter(function (x) { return x.k === S.tab; })[0], v;
   if (login) v = ['Вхід', vLogin()];
-  else if (!S.data) v = [tab.label, S.loadErr ? '<p class="err" role="alert">Не вдалося завантажити дані: ' + esc(S.loadErr) + '</p><p><button class="btn" data-act="reload" data-arg="">Спробувати ще</button></p>' : '<div class="ld" role="status"><span class="ldr" aria-hidden="true"></span><span class="vh">Завантаження…</span></div>'];
+  else if (!S.data) v = [tab.label, S.loadErr ? '<p class="err" role="alert">Не вдалося завантажити дані: ' + esc(S.loadErr) + '</p><p><button class="btn" data-act="reload" data-arg="">Спробувати ще</button></p>' : vSkel()];
   else v = (S.tab === 'sched' ? vSched : S.tab === 'stats' ? vStats : vRoster)(ctx());
   document.getElementById('nav').innerHTML = (view || login ? [] : TABS).map(function (x) {
     return '<button class="nvb" data-act="tab" data-arg="' + x.k + '"' + (x.k === S.tab ? ' aria-current="page"' : '') + '>' + svg(x.d, 18) + x.label + '</button>';
@@ -1180,10 +1176,25 @@ function render() {
   var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : S.fab ? 'f' : '') : '';
   document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson, f: vAdd })[dk](ctx(), dk === lastDlg) : '';
   [].forEach.call(document.querySelectorAll('.plist,.tw'), function (e, i) { if (keep[i]) { e.scrollTop = keep[i][0]; e.scrollLeft = keep[i][1]; } });
-  // a scrolled month chart opens on today rather than on the 1st
   focusKey(fk, sel);
   lastDlg = dk; lastDay = S.day;
   topBar();
+}
+// Until the data arrives: grey shapes where the opened tab's cards and rows will be.
+function skb(w, h) { return '<i class="sk" style="width:' + w + ';height:' + h + 'px"></i>'; }
+function vSkel() {
+  var card = '<div class="cd kc"><span class="ki"></span><span class="kl">' + skb('96px', 12) + '</span><span class="kn">' + skb('36px', 24) + '</span><span class="ks">' + skb('72px', 10) + '</span></div>';
+  var week = S.tab === 'sched' && !narrow(), rows = '', i, d;
+  for (i = 0; i < 8; i++) {
+    rows += '<div class="skr">' + skb([72, 104, 56, 64, 80, 72, 96, 88][i] + 'px', 14);
+    if (week) for (d = 0; d < 7; d++) rows += skb([60, 44, 72, 52][(i + d) % 4] + '%', 14);
+    else rows += skb([40, 64, 48, 72][i % 4] + '%', 14);
+    rows += '</div>';
+  }
+  return '<div class="skl" role="status"><span class="vh">Завантаження…</span><div class="skc" aria-hidden="true">' +
+    (S.tab === 'roster' ? '' : '<div class="kp sm' + (S.tab === 'sched' ? ' mini' : '') + '" style="--n:2">' + card + card + '</div>') +
+    (S.tab === 'stats' ? skb('min(320px,100%)', 44) : '') +
+    '<section class="cd"><div class="tb-h"><div class="skt">' + skb('144px', 16) + skb('208px', 12) + '</div></div><div class="' + (week ? 'skw' : '') + '">' + rows + '</div></section></div></div>';
 }
 // where the sidebar turns into a bar stuck to the top, the stuck day headings sit just below it
 function topBar() {
@@ -1191,12 +1202,6 @@ function topBar() {
   if (sb) document.documentElement.style.setProperty('--sbh', h + 'px');
   var wsk = document.querySelector('.wsk'); // phone: the day strip and search stick too; day headings go under them
   if (wsk) document.documentElement.style.setProperty('--wsk', wsk.offsetHeight + 'px');
-  // loading spinner: centred in the free content area (right of the sidebar, under the header, above the phone tab bar)
-  var ld = document.querySelector('.ld'), ct = document.getElementById('ct');
-  if (ld && ct && ct.getBoundingClientRect) {
-    var r = ct.getBoundingClientRect(), nv = document.querySelector('.sb nav'), nt = nv ? nv.getBoundingClientRect().top : 0, b = nt > window.innerHeight / 2 ? nt : window.innerHeight;
-    ld.style.cssText = 'left:' + r.left + 'px;width:' + r.width + 'px;top:' + r.top + 'px;height:' + Math.max(b - r.top, 80) + 'px';
-  }
 }
 window.addEventListener('resize', topBar);
 var I_EYE = ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'], I_EYE_OFF = I_EYE.concat(['M4 4l16 16']);
@@ -1428,7 +1433,7 @@ function vDiff(f) {
   }).join('');
   return '<section class="cd dfc" aria-labelledby="df-t"><h2 id="df-t">Порівняно з минулим ' + x.w[2] + '</h2><p>' +
     (x.whole ? 'Минулий ' + x.w[0] + ': ' : 'Ті самі дні минулого ' + x.w[1] + ': ') + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + '</p>' +
-    (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<p class="none">завантаження…</p>') + '</section>';
+    (inRange(x.from) ? '<div class="df">' + tiles + '</div>' : '<div class="df" role="status"><span class="vh">Завантаження…</span>' + (f ? [f] : [1, 2, 3]).map(function () { return '<div aria-hidden="true">' + skb('96px', 44) + '</div>'; }).join('') + '</div>') + '</section>';
 }
 function vStats(c) {
   if (S.range === 'day') return vStatsDay(c);
