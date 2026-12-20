@@ -661,7 +661,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 @media (max-width:1360px){.kp .cd:nth-child(odd){border-left:0}} /* two in a row */
 .kp.sm .kc{padding:20px}
 .skc{gap:0}.ct>.cr,.skc>.cr{padding:14px 20px;border-bottom:1px solid var(--line)}
-.kp .kn,.dfa,.hd h1{font-family:"Unbounded","Onest",system-ui,sans-serif;font-weight:500;letter-spacing:-.04em} /* the logo's own face */
+.kp .kn,.dfa,.hd h1,.dh h2{font-family:"Unbounded","Onest",system-ui,sans-serif;font-weight:500;letter-spacing:-.04em} /* the logo's own face */
+.dh h2{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.dh .pn2{margin-left:6px;font:400 13px 'Onest',system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
 .hd h1{font-size:22px;letter-spacing:-.01em}
 .kp.sm .kn,.dfa{font-size:34px}
 .mb{height:10px}.mb i{background:repeating-linear-gradient(135deg,var(--ac) 0 5px,#3F9653 5px 9px)} /* stripes */
@@ -1613,13 +1614,12 @@ function vRoster(c) {
   return ['Склад', html];
 }
 
-function dlgHead(id, title, still) {
+function dlgHead(id, title, still, sub) {
   var sd = side();
   return '<div class="ov' + (sd ? ' side' : '') + (still ? ' st' : '') + '">' + (sd ? '' : '<button class="bk" aria-label="Закрити без збереження" tabindex="-1" data-act="close" data-arg=""></button>') +
-    '<div class="dlg" role="dialog" aria-modal="' + !sd + '" aria-labelledby="' + id + '"><div class="dh"><h2 id="' + id + '" class="mt0">' + esc(title) + '</h2><button class="btn sq" aria-label="Закрити без збереження" data-act="close" data-arg="">' + I_X + '</button></div>';
+    '<div class="dlg" role="dialog" aria-modal="' + !sd + '" aria-labelledby="' + id + '"><div class="dh"><h2 id="' + id + '" class="mt0">' + esc(title) + (sub ? ' <span class="pn2">' + esc(sub) + '</span>' : '') + '</h2><button class="btn sq" aria-label="Закрити без збереження" data-act="close" data-arg="">' + I_X + '</button></div>';
 }
 function dlgActs(act, label) { return '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn(act, label) + '</div></div></div>'; }
-// «Що робить»: one text for everyone picked; a person's own text, behind the button, wins over it. One person: just their field.
 // The dialog's second tab: a full-width field for each person picked on the first one.
 function vNotes(A, c) {
   return '<div class="nth"><span class="fln">Необовʼязково. Видно при наведенні, у копії та в Excel.</span>' +
@@ -1694,10 +1694,10 @@ function vSheet(c, still) {
 }
 function vPerson(c, still) {
   var P = S.pe, x = c.pb[P.id], isNew = P.id === null;
-  return dlgHead('pe-t', isNew ? 'Додати людину' : x.name, still) +
+  return dlgHead('pe-t', isNew ? 'Додати людину' : x.name, still, isNew ? '' : x.p + ' взвод') +
     (isNew ? '<label class="fl" for="pe-n" style="margin-top:8px">Позивний</label><input id="pe-n" class="fi" maxlength="' + NAME_MAX + '" autocomplete="off" value="' + esc(P.name) + '" data-in="peN">' +
       '<label class="fl" for="pe-p">Взвод</label><select id="pe-p" class="sel2" data-act="peP">' + [1, 2, 3].map(function (k) { return '<option value="' + k + '"' + (P.p === String(k) ? ' selected' : '') + '>' + k + ' взвод</option>'; }).join('') + '</select>'
-      : '<div class="who">' + bd(x) + esc(x.name) + '<span class="pn2">' + x.p + ' взвод</span></div>') +
+      : '') +
     '<label class="fl" for="pe-bd">День народження</label><input id="pe-bd" class="fi" placeholder="дд.мм.рррр" inputmode="decimal" autocomplete="off" value="' + esc(P.bd) + '" data-in="peBd">' +
     '<p class="lead" style="margin:8px 4px 0">Наприклад 05.03.1998. У цей день біля позивного з’явиться 🎂, а напередодні нагадування в «Розкладі».' + (isNew ? ' Можна не заповнювати.' : ' Залиште порожнім, щоб прибрати.') + '</p>' +
     '<p id="pe-err" class="err" role="alert">' + esc(P.err) + '</p>' +
