@@ -673,6 +673,10 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .pri,.seg button.on,.wd.on{box-shadow:0 0 18px rgba(95,200,115,.28)}
 .mb{overflow:visible}.mb i{box-shadow:0 0 12px rgba(95,200,115,.3)}
 .kn.up{text-shadow:0 0 18px rgba(95,200,115,.45)}.ki svg,.nvb[aria-current] svg{filter:drop-shadow(0 0 6px rgba(95,200,115,.45))}
+/* statistics: the cards and switches stay put while the numbers under them change */
+html{scrollbar-gutter:stable}
+.ct.in>.kp,.ct.in>.cr{animation:none}
+@media (min-width:761px){.kp.sm:not(.mini) .kn{min-width:2.5ch}}
 .login .ct{padding:20px 16px}.login .ct>.cd{border:0}
 /* icons beside headings and numbers stand without a tile */
 .ic,.ki{width:auto;background:none;border:0}.ic svg{width:20px;height:20px}.kp.sm .ki{width:auto}.ki svg,.kp.sm .ki svg{width:22px;height:22px}
@@ -1144,6 +1148,13 @@ function load() {
 var Q = [];
 // «Що робить» is asked only on locations the server marks (column «Що робить» in «Локації»)
 function noteLoc(locId) { var l = locId !== REC && ctx().lb[locId]; return !!l && !!l.note; }
+// one person's note on a post, in the shape assignNow takes: an undo hands it back with the person
+function noteWas(day, locId, id) {
+  var o = postsOn(day), r = {};
+  if (o.where[id] !== locId || !o.note[id]) return null;
+  r[id] = o.note[id];
+  return r;
+}
 function assignNow(day, locId, ids, notes) {
   var rec = locId === REC, edit = { before: hereOf(locId, day).slice(), ids: ids };
   if (notes && !rec) edit.notes = notes; // { personId: «що робить» }, '' clears
@@ -1171,13 +1182,13 @@ function moveTo(from, to) {
   var a = from.split('|'), b = to.split('|'), src = a[0], id = a[1], sd = a[2], tl = b[0], td = b[1], c = ctx();
   if (src === tl && sd === td) return;
   var other = postsOn(td).where[id], touched = [[td, tl]].concat(other && other !== tl ? [[td, other]] : []).concat(sd !== td ? [[sd, src]] : []);
-  var before = touched.map(function (k) { return [k[0], k[1], hereOf(k[1], k[0]).slice()]; });
+  var before = touched.map(function (k) { return [k[0], k[1], hereOf(k[1], k[0]).slice(), noteWas(k[0], k[1], id)]; });
   var tgt = hereOf(tl, td).filter(function (x) { return x !== id; }).concat([id]);
   if (!assignNow(td, tl, tgt)) return;
   if (sd !== td) assignNow(sd, src, hereOf(src, sd).filter(function (x) { return x !== id; }));
   var name = c.pb[id].name, L = function (k) { return c.lb[k].name; };
   flash(name + ': ' + L(src) + (sd !== td ? ', ' + lg(sd) : '') + ' → ' + L(tl) + (sd !== td ? ', ' + lg(td) : ''), function () {
-    before.slice().reverse().forEach(function (k) { assignNow(k[0], k[1], k[2]); });
+    before.slice().reverse().forEach(function (k) { assignNow(k[0], k[1], k[2], k[3]); });
     flash('Повернуто: ' + name + ', ' + L(src));
   });
 }
@@ -1235,8 +1246,8 @@ function render() {
     return '<button class="nvb" data-act="tab" data-arg="' + x.k + '"' + (x.k === S.tab ? ' aria-current="page"' : '') + '>' + svg(x.d, 18) + '<span>' + x.label + '</span></button>';
   }).join('');
   document.getElementById('h1').innerHTML = '<span class="ic">' + svg(tab.d, 16) + '</span>' + esc(v[0]);
-  // entrance motion only when the view itself changes (tab, data arrival, stats range/filter), never on edits
-  var vk = S.tab + (S.data ? '' : '0') + (S.tab === 'stats' ? S.range + S.sf : ''), ct = document.getElementById('ct');
+  // entrance motion only when the view itself changes (tab, data arrival, stats range), never on edits or a platoon filter
+  var vk = S.tab + (S.data ? '' : '0') + (S.tab === 'stats' ? S.range : ''), ct = document.getElementById('ct');
   ct.className = 'ct' + (vk !== lastView ? ' in' : '');
   ct.innerHTML = v[1];
   lastView = vk;
@@ -1498,8 +1509,9 @@ function diffCard(f) {
     (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'за ' + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + ' було\u00a0' + b];
 }
 var DUTY = [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']];
-function dutyDays(x, k, p) { return Object.keys(x.duty[k][p]).length; }
-// One platoon has no comparison section, the cards above say it all: its two duties join them there.
+// days with someone on that duty: of one platoon, or of any for p = 0
+function dutyDays(x, k, p) { var d = x.duty[k]; return Object.keys(p ? d[p] : Object.assign({}, d[1], d[2], d[3])).length; }
+// The same cards for every filter, so switching platoons changes the numbers and moves nothing.
 function dutyCards(f) {
   var x = prevDiff();
   return DUTY.map(function (k) { var n = dutyDays(x, k[0], f); return [k[1], 'kn', n, dn(n).split(' ')[1] + ' за ' + x.w[0]]; });
@@ -1522,7 +1534,7 @@ function vStats(c) {
   var byP = [1, 2, 3].map(function (p) { return s.list.filter(function (r) { return r.p === p; }).reduce(function (a, r) { return a + r.days; }, 0); });
   var list = s.list.filter(function (r) { return !f || r.p === f; }).sort(function (a, b) { return a.p - b.p; });
   var SHOW = 10, shown = S.all ? list : list.slice(0, SHOW), rest = list.length - SHOW;
-  var html = kpis([['Проведено занять', 'kn', prevDiff().now[f], 'за ' + span(st.from, st.last, '–')], diffCard(f)].concat(f ? dutyCards(f) : [])) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + (f ? '' : vDiff()) +
+  var html = kpis([['Проведено занять', 'kn', prevDiff().now[f], 'за ' + span(st.from, st.last, '–')], diffCard(f)].concat(dutyCards(f))) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' + (f ? '' : vDiff()) +
     '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано. Тут усі локації, разом із черговими й побічними задачами.</span></div></div>' +
     '<div class="tw"><div class="pr h"><span>Позивний</span><span style="text-align:right">Днів</span><span>Частка періоду</span><span>Де</span></div>' + shown.map(function (r, i) {
       var g = i && shown[i - 1].p === r.p ? '' : '<div class="pr h g"><span>' + r.p + ' взвод</span><span style="text-align:right">' + byP[r.p - 1] + '</span><span></span><span></span></div>';
@@ -1839,10 +1851,10 @@ var ACT = {
   // Removal happens at once; the toast offers «Повернути», which re-saves what was there.
   rmChip: function (k) {
     var parts = k.split('|'), L = parts[0], id = parts[1], c = ctx(), day = parts[2] || S.day; // the week table names the day
-    var before = hereOf(L, day).slice(), rest = before.filter(function (x) { return x !== id; });
+    var before = hereOf(L, day).slice(), nt = noteWas(day, L, id), rest = before.filter(function (x) { return x !== id; });
     var LN = L === REC ? 'відновлення' : c.lb[L].name;
     if (assignNow(day, L, rest)) flash(c.pb[id].name + ' — прибрано з «' + LN + '»', function () {
-      if (assignNow(day, L, before)) flash('Повернуто: ' + c.pb[id].name + ', ' + LN);
+      if (assignNow(day, L, before, nt)) flash('Повернуто: ' + c.pb[id].name + ', ' + LN);
     });
   },
   openAdd: function (t, el) { addAbs(t, S.day, el); },
