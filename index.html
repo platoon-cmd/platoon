@@ -677,6 +677,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 html{scrollbar-gutter:stable}
 .ct.in>.kp,.ct.in>.cr{animation:none}
 @media (min-width:761px){.kp.sm:not(.mini) .kn{min-width:2.5ch}}
+/* a saved password filled in by the browser: its blue tint cannot be unset, only painted over */
+.fi:-webkit-autofill,.fi:-webkit-autofill:hover,.fi:-webkit-autofill:focus{-webkit-text-fill-color:#F5F5F4;caret-color:#F5F5F4;box-shadow:inset 0 0 0 100px #070708}
 .login .ct{padding:20px 16px}.login .ct>.cd{border:0}
 /* icons beside headings and numbers stand without a tile */
 .ic,.ki{width:auto;background:none;border:0}.ic svg{width:20px;height:20px}.kp.sm .ki{width:auto}.ki svg,.kp.sm .ki svg{width:22px;height:22px}
