@@ -688,7 +688,11 @@ html{scrollbar-gutter:stable}
 @media (hover:hover) and (pointer:fine){.tb-c .btn:not(:disabled):hover,.hr .btn[data-act="export"]:hover{background:rgba(255,255,255,.07);color:#F5F5F4}}
 /* dialogs: the page's black, parts divided by the same lines */
 .dlg{--card:transparent;background:#0C0C0D;border-color:rgba(255,255,255,.14)}
-.dlg .acts .btn:not(.pri){background:none}
+.dlg .acts .btn:not(.pri):not(.dng){background:none}
+.btn.sv{opacity:1;cursor:progress}.btn.pri.sv{color:var(--ac-ink);border-color:var(--ac)}
+.spn{display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-3px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spn .7s linear infinite}
+@keyframes spn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spn{animation:skP 1s ease-in-out infinite alternate}}
 @media (max-width:760px){.hr .btn[data-act="export"]{padding:0;gap:0;margin-right:-12px}.ki svg,.kp.sm .ki svg{width:18px;height:18px}.wnv .btn.sq{width:44px}}
 </style>
 </head>
@@ -1338,7 +1342,10 @@ function bdStrip(c) {
 function bd(p) { return '<span class="bd p' + esc(p.p) + '">' + esc(p.p) + '</span>'; }
 function search(id, act, val) { return '<label class="vh" for="' + id + '">Пошук за позивним</label><input id="' + id + '" class="fi" placeholder="Пошук за позивним" value="' + esc(val) + '" data-in="' + act + '" autocomplete="off">'; }
 function has(name, q) { return !q || name.toLowerCase().indexOf(q) >= 0; }
-function busyBtn(act, label, attrs) { return '<button class="btn pri" data-act="' + act + '" data-arg=""' + (attrs || '') + (S.busy ? ' disabled>Збереження…' : '>' + label) + '</button>'; }
+// while the server works: a turning ring, so a wait of a few seconds does not look stuck
+function busyBtn(act, label, attrs, cls, wait) {
+  return '<button class="btn ' + (cls || 'pri') + (S.busy ? ' sv' : '') + '" data-act="' + act + '" data-arg=""' + (attrs || '') + (S.busy ? ' disabled><i class="spn" aria-hidden="true"></i>' + (wait || 'Зберігаю…') : '>' + label) + '</button>';
+}
 
 // One-day recoveries read like a location row; longer «Відновлення» records keep the usual edit chip.
 // Plain text of one day's schedule for the WhatsApp group: locations with names, then recovery, then a count of the absent.
@@ -1703,7 +1710,7 @@ function vRemove(c, still) {
   return dlgHead('rm-t', 'Видалити зі складу?', still) +
     '<div class="who">' + bd(x) + esc(x.name) + '<span class="pn2">' + x.p + ' взвод</span></div>' +
     '<p class="lead" style="margin-top:14px">' + esc(x.name) + ' зникне зі списку складу, а з локацій з сьогоднішнього дня його буде знято. Минулі заняття й статистика залишаться. Якщо пізніше додати цей позивний знову, історія повернеться.</p>' +
-    '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button><button class="btn dng" data-act="rmPerson" data-arg=""' + (S.busy ? ' disabled>Видалення…' : '>Видалити') + '</button></div></div></div>';
+    '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn('rmPerson', 'Видалити', '', 'dng', 'Видаляю…') + '</div></div></div>';
 }
 
 // ---- export ----
