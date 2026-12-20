@@ -577,8 +577,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .wn,.wk tr.wab .ln{font-size:14px}body.panel .wn,body.panel .wk .ln{font-size:13.5px}
 /* week table: the picked day's locations with nobody on them */
 .gap{border-top:0;padding:4px 20px 14px;font-size:13px}
-.gap .frb{font-size:13px;border-color:rgba(95,200,115,.45)}
-@media (hover:hover) and (pointer:fine){.gap .frb:hover{background:rgba(95,200,115,.12)}}
+.frb{border-color:rgba(95,200,115,.45)}.gap .frb{font-size:13px}
+@media (hover:hover) and (pointer:fine){.frb:not(:disabled):hover{background:rgba(95,200,115,.12)}}
 /* roster: «В наявності» is the normal state, so it is plain text and colour marks the exceptions; × stays quiet until needed */
 .tag{background:rgba(255,255,255,.1);color:#F5F5F4}
 .tag.ok{padding:0;background:none;color:rgba(245,245,244,.62);font-size:13px}
