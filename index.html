@@ -1099,6 +1099,8 @@ function postsOn(D) {
   return o;
 }
 function absOn(D, c) { return S.data.absences.filter(function (a) { return onAbs(a, D) && (c.pb[a.personId] || {}).active; }); }
+// «Відновлення»: the person is here, just not put on a location, so every count of the absent leaves them out
+function awayOn(D, c) { return absOn(D, c).filter(function (a) { return a.t !== REC; }); }
 function typeSum(aw) {
   var types = {};
   aw.forEach(function (a) { var k = a.t.toLowerCase(); types[k] = (types[k] || 0) + 1; });
@@ -1424,13 +1426,13 @@ function vWeek(c) {
             // same day button as the phone strip
       return '<th scope="col"' + (d === t ? ' class="td"' : '') + '><button class="wd' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" data-act="setDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + ' aria-label="' + esc('Вибрати ' + wdOf(d).toLowerCase() + ', ' + lg(d) + (d === t ? ' (сьогодні)' : '')) + '">' + WDS[wd] + '<b>' + +d.slice(8, 10) + '</b></button></th>';
     }).join('') + '</tr></thead><tbody>' + rows + '</tbody><tfoot>' +
-    sum('Відсутні', function (d) { return absOn(d, c).filter(function (a) { return a.t !== REC && mine(a.personId); }).length; }) +
+    sum('Відсутні', function (d) { return awayOn(d, c).filter(function (a) { return mine(a.personId); }).length; }) +
     '</tfoot></table></div></section>';
   return ['Розклад', html];
 }
 // Birthday strip and the two cards for day D, over both the day and the week view.
 function dayKpis(c, D) {
-  var aw = absOn(D, c);
+  var aw = awayOn(D, c);
   return bdStrip(c) + kpis([
     ['В наявності', 'kn', c.act.length - aw.length, 'за списком ' + c.act.length],
     ['Відсутні', 'kn wr', aw.length, typeSum(aw)]
@@ -1566,7 +1568,7 @@ function vStatsDay(c) {
   });
   var max = Math.max.apply(null, [1].concat(rows.map(function (r) { return r.here.length; })));
   var st = statusToday(c), team = S.data.people.filter(function (x) { return x.active && (!f || x.p === f); });
-  var away = team.filter(function (x) { return st.away[x.id]; }).length;
+  var out = team.filter(function (x) { return st.away[x.id]; }), away = out.filter(function (x) { return st.away[x.id].t !== REC; }).length, rest = out.length - away;
   var free = team.filter(function (x) { return !st.away[x.id] && !st.where[x.id]; }).length;
   var list = rows.map(function (r, i) {
     var n = r.here.length, aria = r.l.name + ': ' + (n ? persons(n) + ' — ' + r.byP.map(function (k, j) { return k ? (j + 1) + ' взвод ' + k : ''; }).filter(Boolean).join(', ') : 'нікого');
@@ -1577,7 +1579,7 @@ function vStatsDay(c) {
   }).join('');
   var html = kpis([
     ['Людей на локаціях', 'kn', ps.length, 'з ' + team.length + (f ? ' у ' + f + ' взводі' : ' за списком')],
-    ['Вільні люди', 'kn', free, away ? 'ще ' + away + (away % 10 === 1 && away % 100 !== 11 ? ' відсутній' : ' відсутні') : 'відсутніх немає']
+    ['Вільні люди', 'kn', free, (away ? 'ще ' + away + (away % 10 === 1 && away % 100 !== 11 ? ' відсутній' : ' відсутні') : 'відсутніх немає') + (rest ? ', відновлення ' + rest : '')]
   ]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' +
     '<section class="cd ch" style="flex:none" aria-labelledby="sd-t"><div class="ch-h"><h2 id="sd-t">Розподіл по локаціях</h2><span class="mut" style="font-size:13px">' + lg(t) + ', сьогодні</span></div>' +
     '<div class="lg lg-t"><span><i class="q1"></i>1 взвод</span><span><i class="q2"></i>2 взвод</span><span><i class="q3"></i>3 взвод</span></div>' +
