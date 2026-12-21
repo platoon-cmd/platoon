@@ -1303,7 +1303,7 @@ function vSkel() {
     rows += '</div>';
   }
   return '<div class="skl" role="status"><span class="vh">Завантаження…</span><div class="skc" aria-hidden="true">' +
-    (S.tab === 'roster' ? '' : '<div class="kp sm' + (S.tab === 'sched' ? ' mini' : '') + '" style="--n:2">' + card + card + '</div>') +
+    '<div class="kp sm' + (S.tab === 'stats' ? '' : ' mini') + '" style="--n:2">' + card + card + '</div>' +
     (S.tab === 'stats' ? '<div class="cr">' + skb('min(320px,100%)', 44) + '</div>' : '') +
     '<section class="cd"><div class="tb-h"><div class="skt">' + skb('144px', 16) + skb('208px', 12) + '</div></div><div class="' + (week ? 'skw' : '') + '">' + rows + '</div></section></div></div>';
 }
@@ -1326,7 +1326,7 @@ var KI = {
   'Людей на локаціях': I_FLAG, 'На локаціях': I_FLAG, 'Проведено занять': I_FLAG,
   'Відсутні': ['M9 5.3a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z', 'M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8', 'M16 10.5h5'],
   'Черговий офіцер': I_CLK, 'Оперативні чергові': I_EYE,
-  'В наявності': I_PPL, 'За списком': I_PPL, 'Вільні люди': I_PPL
+  'В наявності': I_PPL, 'За списком': ['M8.5 6.5H20', 'M8.5 12H20', 'M8.5 17.5H20', 'M4 6.5h.5', 'M4 12h.5', 'M4 17.5h.5'], 'Вільні люди': I_PPL
 };
 // One-line cards (icon, number, label and note side by side) on every tab.
 function kpis(list, cls) {
@@ -1634,8 +1634,12 @@ function statusToday(c) {
 function vRoster(c) {
   var f = S.rf, q = S.rq.trim().toLowerCase(), st = statusToday(c), listed = c.act.length;
   var rows = c.act.filter(function (x) { return (!f || x.p === f) && has(x.name, q); }).sort(function (a, b) { return a.p - b.p || a.name.localeCompare(b.name, 'uk'); });
-  // Склад is where people are added and edited; today's counts live on Розклад.
-  var html = '<section class="cd" aria-labelledby="ro-t"><div class="tb-h"><div class="tb-t"><h2 id="ro-t">Особовий склад</h2><span>Показано ' + rows.length + ' з ' + listed + '</span></div>' +
+  // today's cards, for the picked platoon; the search does not change them
+  var team = c.act.filter(function (x) { return !f || x.p === f; }), aw = awayOn(today(), c).filter(function (a) { return !f || c.pb[a.personId].p === f; });
+  var html = kpis([
+    ['За списком', 'kn', team.length, f ? 'у ' + f + ' взводі' : [1, 2, 3].map(function (p) { return p + ' взвод ' + c.act.filter(function (x) { return x.p === p; }).length; }).join(', ')],
+    ['В наявності', 'kn', team.length - aw.length, aw.length ? 'відсутні ' + aw.length + ': ' + typeSum(aw) : 'відсутніх немає']
+  ], 'mini') + '<section class="cd" aria-labelledby="ro-t"><div class="tb-h"><div class="tb-t"><h2 id="ro-t">Особовий склад</h2><span>Показано ' + rows.length + ' з ' + listed + '</span></div>' +
     '<button class="btn" data-act="openNew" data-arg="">Додати людину</button></div>' +
     '<div class="tbar">' + seg('Взвод', FILTERS, 'rf', f) + search('r-q', 'rq', S.rq) + '</div>' +
     '<div class="tw"><div class="rr h"><span>Позивний</span><span>Статус сьогодні</span><span>День народження</span><span class="fc">КВІД</span><span class="fc">КІБР</span><span></span></div>' + rows.map(function (x, i) {
@@ -1802,7 +1806,7 @@ function exportXls() {
   } else {
     var so = statusToday(c);
     name = 'sklad_' + today() + '.xlsx';
-    xlSave(name, xlBook([{ name: 'Склад', rows: [['Позивний', 'Взвод', 'Статус сьогодні', 'День народження', 'КВІД', 'КІБР']].concat(c.act.map(function (x) { return [x.name, x.p, so.of(x).s, bdNorm(x.bd) || x.bd || '', x.kvid ? 'так' : 'ні', x.kibr ? 'так' : 'ні']; })), widths: [20, 8, 36, 16, 8, 8] }])).then(saved(name));
+    xlSave(name, xlBook([{ name: 'Склад', rows: [['Позивний', 'ПІБ', 'Взвод', 'Статус сьогодні', 'День народження', 'КВІД', 'КІБР']].concat(c.act.map(function (x) { return [x.name, x.fio || '', x.p, so.of(x).s, bdNorm(x.bd) || x.bd || '', x.kvid ? 'так' : 'ні', x.kibr ? 'так' : 'ні']; })), widths: [20, 36, 8, 36, 16, 8, 8] }])).then(saved(name));
   }
 }
 
