@@ -143,7 +143,6 @@ button{font:inherit;color:inherit}
 .rr{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1.4fr) 56px;gap:16px;align-items:center;min-width:520px;padding:10px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .rr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .sel2{height:40px;border-radius:var(--r);border:1px solid rgba(255,255,255,.12);background:var(--card);color:#F5F5F4;padding:0 10px;font:400 14px 'Onest',system-ui,sans-serif;color-scheme:dark}
-.tag.ok{background:rgba(52,211,153,.18);color:#3EE6A6}
 .tag.po{background:rgba(80,150,255,.2);color:#6FA8FF}
 .xr{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r);background:transparent;color:rgba(245,245,244,.85);cursor:pointer;font:500 12px 'Onest',system-ui,sans-serif}
 .xr:hover{background:rgba(255,255,255,.08);color:#F5F5F4}
@@ -583,7 +582,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 @media (hover:hover) and (pointer:fine){.frb:not(:disabled):hover{background:rgba(95,200,115,.12)}}
 /* roster: «В наявності» is the normal state, so it is plain text and colour marks the exceptions; × stays quiet until needed */
 .tag{background:rgba(255,255,255,.1);color:#F5F5F4}
-.tag.ok{padding:0;background:none;color:rgba(245,245,244,.62);font-size:13px}
+.tag.aw{background:rgba(242,139,130,.16);color:#FF9C93}
+.tag.ok{background:rgba(95,200,115,.14);color:#8FE3A0}
 .rr .btn.sq.rmx,.dh .btn.sq{border-color:transparent;background:none;color:rgba(245,245,244,.5)}
 .rr .btn.sq.rmx:focus-visible,.dh .btn.sq:focus-visible{color:#F5F5F4}
 /* a dialog's ×: no box, its icon in line with the content's right edge, still 44px to press */
@@ -1626,7 +1626,7 @@ function statusToday(c) {
     away: away, where: where,
     of: function (x) {
       var a = away[x.id];
-      if (a) return { s: a.t + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''), c: 'tag' };
+      if (a) return { s: a.t + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''), c: a.t === REC ? 'tag ok' : 'tag aw' }; // green: available, recovery included; red: not
       return where[x.id] ? { s: 'На локації: ' + ((c.lb[where[x.id]] || {}).name || ''), c: 'tag po' } : { s: 'В наявності', c: 'tag ok' };
     }
   };
