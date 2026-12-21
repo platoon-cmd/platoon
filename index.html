@@ -1806,7 +1806,15 @@ function exportXls() {
   } else {
     var so = statusToday(c);
     name = 'sklad_' + today() + '.xlsx';
-    xlSave(name, xlBook([{ name: 'Склад', rows: [['Позивний', 'ПІБ', 'Взвод', 'Статус сьогодні', 'День народження', 'КВІД', 'КІБР']].concat(c.act.map(function (x) { return [x.name, x.fio || '', x.p, so.of(x).s, bdNorm(x.bd) || x.bd || '', x.kvid ? 'так' : 'ні', x.kibr ? 'так' : 'ні']; })), widths: [20, 36, 8, 36, 16, 8, 8] }])).then(saved(name));
+    var rows = [['Позивний', 'ПІБ', 'Взвод', 'Статус сьогодні', 'День народження', 'КВІД', 'КІБР']], heads = [];
+    [1, 2, 3].forEach(function (p) { // a bold row per platoon and the same order as on the page
+      var ps = c.act.filter(function (x) { return x.p === p; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'uk'); });
+      if (!ps.length) return;
+      heads.push(rows.length);
+      rows.push([p + ' взвод · ' + persons(ps.length), '', '', '', '', '', '']);
+      ps.forEach(function (x) { rows.push([x.name, x.fio || '', x.p, so.of(x).s, bdNorm(x.bd) || x.bd || '', x.kvid ? 'так' : 'ні', x.kibr ? 'так' : 'ні']); });
+    });
+    xlSave(name, xlBook([{ name: 'Склад', rows: rows, widths: [20, 36, 8, 36, 16, 8, 8], boldRows: heads }])).then(saved(name));
   }
 }
 
