@@ -388,6 +388,7 @@ i.sk{display:block;max-width:100%;border-radius:var(--ri);background:rgba(255,25
 .bdi{font-size:22px;line-height:1.1}
 .pn .arb{flex:1 1 auto}
 .pn .arb b{flex:none}
+.pn .arb:has(+.cpi){flex:0 1 auto}.pn .arb+.cpi{margin-left:4px} /* the copy button stands right after the callsign */
 .pn .arb .pn2{margin-left:2px}
 /* roster: birthday, КІБР and КВІД columns */
 .rr{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) 104px 52px 52px 84px;min-width:0;gap:12px}
@@ -723,6 +724,9 @@ html{scrollbar-gutter:stable}
 var ABS_PLACE = { 'Відрядження': 'у відрядженні', 'Відпустка': 'у відпустці', 'Лікарняний': 'на лікарняному', 'Навчання': 'на навчанні', 'Відновлення': 'на відновленні' };
 
 function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+// ПІБ: optional full name, one line.
+var FIO_MAX = 100;
+function fioNorm(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, FIO_MAX); }
 var NAME_MAX = 40, NAME_LONG = 'Позивний задовгий: до 40 символів.';
 var ABS_MAX_DAYS = 366;
 
@@ -1388,6 +1392,15 @@ function copyOld(t) {
   document.body.removeChild(a);
   return ok;
 }
+// Copies t, says msg and turns the pressed button's icon into a tick for a moment.
+function copyText(t, msg, el) {
+  var done = function () {
+    flash(msg);
+    var ic = el.querySelector && el.querySelector('.ci') || el; // the week's labelled button swaps only its icon
+    ic.innerHTML = I_OK; setTimeout(function () { ic.innerHTML = I_COPY; }, 1500); // a re-render resets it anyway
+  }, old = function () { if (copyOld(t)) done(); else flash('Не вдалося скопіювати'); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, old); else old();
+}
 var I_COPY = svg(['M8.5 8.5h10v11h-10z', 'M5.5 15.5v-11h10'], 18), I_OK = svg(['M5 12.5l4.5 4.5L19 7.5'], 18);
 // Mon–Sun of the selected day's week, one tap to switch the day.
 function strip(D, t) {
@@ -1628,7 +1641,8 @@ function vRoster(c) {
     '<div class="tw"><div class="rr h"><span>Позивний</span><span>Статус сьогодні</span><span>День народження</span><span class="fc">КВІД</span><span class="fc">КІБР</span><span></span></div>' + rows.map(function (x, i) {
       var sx = st.of(x), n = rows.filter(function (y) { return y.p === x.p; }).length;
       var g = i && rows[i - 1].p === x.p ? '' : '<div class="rr h g"><span>' + x.p + ' взвод · ' + persons(n) + '</span><span></span><span></span><span></span><span></span><span></span></div>';
-      return g + '<div class="rr"><span class="pn"><button class="arb" data-act="editPerson" data-arg="' + esc(x.id) + '" aria-label="' + esc('Змінити: ' + x.name) + '">' + bd(x) + '<b>' + esc(x.name) + '</b>' + cake(x, today()) + '</button></span><span><span class="' + sx.c + '">' + esc(sx.s) + '</span></span>' +
+      return g + '<div class="rr"><span class="pn"><button class="arb" data-act="editPerson" data-arg="' + esc(x.id) + '" aria-label="' + esc('Змінити: ' + x.name) + '"' + (x.fio ? ' title="' + esc(x.fio) + '"' : '') + '>' + bd(x) + '<b>' + esc(x.name) + '</b>' + cake(x, today()) + '</button>' +
+        (x.fio ? '<button class="cpi" data-act="copyFio" data-arg="' + esc(x.id) + '" title="Копіювати ПІБ з позивним" aria-label="' + esc('Копіювати ПІБ з позивним: ' + x.name) + '">' + I_COPY + '</button>' : '') + '</span><span><span class="' + sx.c + '">' + esc(sx.s) + '</span></span>' +
         '<span class="bdc"><span class="ml">ДН </span>' + (bdNorm(x.bd) || '—') + '</span>' + flag('КВІД', x.kvid) + flag('КІБР', x.kibr) + '<button class="btn sq rmx" aria-label="' + esc('Видалити зі складу: ' + x.name) + '" data-act="delPerson" data-arg="' + esc(x.id) + '">' + I_X + '</button></div>';
     }).join('') + (rows.length ? '' : '<p class="em" style="padding:16px 20px">Нікого не знайдено.</p>') + '</div>' +
     '<div class="ft">Дані зберігаються в Google Таблиці.</div></section>';
@@ -1715,10 +1729,11 @@ function vSheet(c, still) {
 }
 function vPerson(c, still) {
   var P = S.pe, x = c.pb[P.id], isNew = P.id === null;
+  var fio = '<label class="fl" for="pe-f"' + (isNew ? '' : ' style="margin-top:8px"') + '>ПІБ</label><input id="pe-f" class="fi" maxlength="' + FIO_MAX + '" placeholder="Прізвище Імʼя По батькові" autocomplete="off" value="' + esc(P.fio) + '" data-in="peF">';
   return dlgHead('pe-t', isNew ? 'Додати людину' : x.name, still, isNew ? '' : x.p + ' взвод') +
-    (isNew ? '<label class="fl" for="pe-n" style="margin-top:8px">Позивний</label><input id="pe-n" class="fi" maxlength="' + NAME_MAX + '" autocomplete="off" value="' + esc(P.name) + '" data-in="peN">' +
+    (isNew ? '<label class="fl" for="pe-n" style="margin-top:8px">Позивний</label><input id="pe-n" class="fi" maxlength="' + NAME_MAX + '" autocomplete="off" value="' + esc(P.name) + '" data-in="peN">' + fio +
       '<label class="fl" for="pe-p">Взвод</label><select id="pe-p" class="sel2" data-act="peP">' + [1, 2, 3].map(function (k) { return '<option value="' + k + '"' + (P.p === String(k) ? ' selected' : '') + '>' + k + ' взвод</option>'; }).join('') + '</select>'
-      : '') +
+      : fio) +
     '<label class="fl" for="pe-bd">День народження</label><input id="pe-bd" class="fi" placeholder="дд.мм.рррр" inputmode="decimal" autocomplete="off" value="' + esc(P.bd) + '" data-in="peBd">' +
     '<p class="lead" style="margin:8px 4px 0">Наприклад 05.03.1998. У цей день біля позивного з’явиться 🎂, а напередодні нагадування в «Розкладі».' + (isNew ? ' Можна не заповнювати.' : ' Залиште порожнім, щоб прибрати.') + '</p>' +
     '<p id="pe-err" class="err" role="alert">' + esc(P.err) + '</p>' +
@@ -1828,14 +1843,8 @@ var ACT = {
     T.date = setTimeout(function () { if (v !== S.day) setDay(v); }, 500);
   },
   reload: load, export: exportXls, close: closeDlg,
-  copyDay: function (a, el) {
-    var t = dayText(a || S.day), done = function () {
-      flash('Розклад скопійовано — вставляйте у WhatsApp');
-      var ic = el.querySelector && el.querySelector('.ci') || el; // the week's labelled button swaps only its icon
-      ic.innerHTML = I_OK; clearTimeout(T.cpi); T.cpi = setTimeout(function () { ic.innerHTML = I_COPY; }, 1500); // a re-render resets it anyway
-    }, old = function () { if (copyOld(t)) done(); else flash('Не вдалося скопіювати'); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, old); else old();
-  },
+  copyDay: function (a, el) { copyText(dayText(a || S.day), 'Розклад скопійовано — вставляйте у WhatsApp', el); },
+  copyFio: function (id, el) { var x = ctx().pb[id], t = x.fio + ' «' + x.name + '»'; copyText(t, 'Скопійовано: ' + t, el); },
   // changes the field in place: a render would wipe what was typed
   pwEye: function (a, el) {
     var i = document.getElementById('pw-in'), show = i.type === 'password';
@@ -1947,8 +1956,9 @@ var ACT = {
   undo: function () { var fn = T.undo; flash(''); if (fn) fn(); },
   wf: function (v) { S.wf = +v; render(); },
   absFold: function () { S.absOff = !S.absOff; try { localStorage.setItem('platoonAbsOff', S.absOff ? '1' : ''); } catch (e) { /* private mode */ } render(); },
-  openNew: function (a, el) { openDlg({ pe: { id: null, name: '', p: '1', bd: '', kibr: false, kvid: false, err: '' } }, '#pe-n', el); },
-  editPerson: function (id, el) { var x = ctx().pb[id]; openDlg({ pe: { id: id, bd: bdNorm(x.bd) || x.bd || '', kibr: !!x.kibr, kvid: !!x.kvid, err: '' } }, '#pe-bd', el); },
+  openNew: function (a, el) { openDlg({ pe: { id: null, name: '', p: '1', fio: '', bd: '', kibr: false, kvid: false, err: '' } }, '#pe-n', el); },
+  editPerson: function (id, el) { var x = ctx().pb[id]; openDlg({ pe: { id: id, fio: x.fio || '', bd: bdNorm(x.bd) || x.bd || '', kibr: !!x.kibr, kvid: !!x.kvid, err: '' } }, '#pe-f', el); },
+  peF: function (v) { S.pe.fio = v; },
   peK: function (k, el) { S.pe[k] = el.checked; },
   peBd: function (v, el) {
     // typing forward: shape digits into дд.мм.рррр; deleting is left alone so backspace can remove a dot
@@ -1960,10 +1970,10 @@ var ACT = {
       var name = P.name.trim(), ex = findByName(S.data.people, name);
       P.err = !name ? 'Введіть позивний.' : name.length > NAME_MAX ? NAME_LONG : ex && ex.active ? ex.name + ' уже є у списку.' : bad;
       if (P.err) { render(); return; }
-      return call('apiAddPerson', [name, +P.p, { bd: v, kibr: P.kibr, kvid: P.kvid }], function () { closeDlg(); flash('Додано: ' + name + ', ' + P.p + ' взвод'); }, function (m) { P.err = m; });
+      return call('apiAddPerson', [name, +P.p, { fio: P.fio, bd: v, kibr: P.kibr, kvid: P.kvid }], function () { closeDlg(); flash('Додано: ' + name + ', ' + P.p + ' взвод'); }, function (m) { P.err = m; });
     }
     if (bad) { P.err = bad; render(); return; }
-    call('apiSavePerson', [P.id, { bd: v, kibr: P.kibr, kvid: P.kvid }], function () { closeDlg(); flash('Збережено: ' + x.name); }, function (m) { P.err = m; });
+    call('apiSavePerson', [P.id, { fio: P.fio, bd: v, kibr: P.kibr, kvid: P.kvid }], function () { closeDlg(); flash('Збережено: ' + x.name); }, function (m) { P.err = m; });
   },
   delPerson: function (id, el) { openDlg({ rm: id }, '.acts .btn', el); },
   rmPerson: function () {
@@ -2043,10 +2053,10 @@ document.addEventListener('touchend', function () {
   s.d.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1)'; s.d.style.transform = '';
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (S.assign || S.sheet || S.rm || S.pe || S.fab)) closeDlg(); });
-// Enter in a text field of a dialog («Що робить», callsign, birthday) presses its main button; in the search it does nothing,
+// Enter in a text field of a dialog («Що робить», callsign, ПІБ, birthday) presses its main button; in the search it does nothing,
 // and a held key does not answer «Перенести?» by itself
 document.addEventListener('keydown', function (e) {
-  if (e.key !== 'Enter' || e.repeat || e.isComposing || !e.target.matches || !e.target.matches('.dlg input[data-in="asn"],.dlg input[data-in="peN"],.dlg input[data-in="peBd"]')) return;
+  if (e.key !== 'Enter' || e.repeat || e.isComposing || !e.target.matches || !e.target.matches('.dlg input[data-in="asn"],.dlg input[data-in="peN"],.dlg input[data-in="peF"],.dlg input[data-in="peBd"]')) return;
   e.preventDefault();
   e.target.closest('.dlg').querySelector('.acts .pri').click();
 });
