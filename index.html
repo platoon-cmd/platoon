@@ -796,6 +796,7 @@ function mergeEdit(cur, edit) {
     .concat(ids.filter(function (id) { return before.indexOf(id) < 0 && cur.indexOf(id) < 0; }));
 }
 
+// One location's list for that day. A person may be on several locations a day, so their other posts stay.
 function applyAssign(posts, date, locId, personIds, peopleById, absences) {
   var add = personIds.map(function (id) {
     var p = peopleById[id];
@@ -807,10 +808,7 @@ function applyAssign(posts, date, locId, personIds, peopleById, absences) {
     if (here && here.note) x.note = here.note; // what they do there stays with them on that post
     return x;
   });
-  var keep = posts.filter(function (x) {
-    return !(x.date === date && (x.locId === locId || personIds.indexOf(x.personId) >= 0));
-  });
-  return keep.concat(add);
+  return posts.filter(function (x) { return !(x.date === date && x.locId === locId); }).concat(add);
 }
 
 // Short «що робить» notes for people on one post that day: notes = { personId: text }; '' clears one.
@@ -857,18 +855,21 @@ function findByName(people, name) {
   return null;
 }
 
+// Counts people and days, not posts: someone on two locations that day is one person and one day (each location still gets its day).
 function statsCalc(posts, people, locs, from, last) {
   var locName = {}, per = {}, daily = [], d, i;
   locs.forEach(function (l) { locName[l.id] = l.name; });
   for (d = from; d <= last; d = addDays(d, 1)) daily.push({ date: d, t: 0, byP: [0, 0, 0] });
-  var dayIdx = {};
+  var dayIdx = {}, seen = {};
   daily.forEach(function (x, k) { dayIdx[x.date] = k; });
   posts.forEach(function (x) {
     if (!(x.date in dayIdx)) return;
-    var row = daily[dayIdx[x.date]];
-    row.t++; row.byP[x.p - 1]++;
+    var row = daily[dayIdx[x.date]], k = x.date + '|' + x.personId, first = !seen[k];
+    seen[k] = true;
+    if (first) { row.t++; row.byP[x.p - 1]++; }
     var c = per[x.personId] || (per[x.personId] = { days: 0, loc: {} });
-    c.days++; c.loc[x.locId] = (c.loc[x.locId] || 0) + 1;
+    if (first) c.days++;
+    c.loc[x.locId] = (c.loc[x.locId] || 0) + 1;
   });
   var list = [];
   people.forEach(function (p) {
@@ -1083,12 +1084,14 @@ function side() { return !!WIDE && WIDE.matches && !narrow() && S.tab === 'sched
 if (NARROW && NARROW.addEventListener) NARROW.addEventListener('change', function () { render(); });
 // Who is on a location that day; REC (from Rules.js) is the recovery row, picked the same way.
 function hereOf(locId, D) { return locId === REC ? recOn(S.data.absences, D) : postsOn(D).byLoc[locId] || []; }
-// personId -> their location that day, REC included: the assign dialog moves people from either
+// personId -> their locations that day, or [REC]: recovery and locations exclude each other
 function placeOn(D) {
   var w = postsOn(D).where;
-  recOn(S.data.absences, D).forEach(function (id) { w[id] = REC; });
+  recOn(S.data.absences, D).forEach(function (id) { w[id] = [REC]; });
   return w;
 }
+// «Череп, Космос»: names of these locations in directory order
+function locNames(ids, c) { return ids.indexOf(REC) >= 0 ? REC : c.locs.filter(function (l) { return ids.indexOf(l.id) >= 0; }).map(function (l) { return l.name; }).join(', '); }
 function inRange(d) { return !!S.loaded && d >= S.loaded.from && d <= S.loaded.to; }
 
 function ctx() {
@@ -1096,13 +1099,15 @@ function ctx() {
   act.forEach(function (x) { if (R[x.p]) R[x.p].push(x); });
   return { pb: byId(d.people), lb: byId(d.locs), act: act, R: R, locs: d.locs.slice().sort(function (a, b) { return a.order - b.order; }) };
 }
+// where: personId -> all their locations; note: 'loc|person' -> text; spp and n count people, however many locations each has
 function postsOn(D) {
   var o = { byLoc: {}, where: {}, note: {}, spp: [0, 0, 0], n: 0 };
   S.data.posts.forEach(function (x) {
     if (x.date !== D) return;
-    if (x.note) o.note[x.personId] = x.note;
+    if (x.note) o.note[x.locId + '|' + x.personId] = x.note;
     (o.byLoc[x.locId] = o.byLoc[x.locId] || []).push(x.personId);
-    o.where[x.personId] = x.locId;
+    if (o.where[x.personId]) { o.where[x.personId].push(x.locId); return; }
+    o.where[x.personId] = [x.locId];
     if (o.spp[x.p - 1] != null) o.spp[x.p - 1]++;
     o.n++;
   });
@@ -1180,9 +1185,9 @@ var Q = [];
 function noteLoc(locId) { var l = locId !== REC && ctx().lb[locId]; return !!l && !!l.note; }
 // one person's note on a post, in the shape assignNow takes: an undo hands it back with the person
 function noteWas(day, locId, id) {
-  var o = postsOn(day), r = {};
-  if (o.where[id] !== locId || !o.note[id]) return null;
-  r[id] = o.note[id];
+  var n = postsOn(day).note[locId + '|' + id], r = {};
+  if (!n) return null;
+  r[id] = n;
   return r;
 }
 function assignNow(day, locId, ids, notes) {
@@ -1209,16 +1214,18 @@ function assignNow(day, locId, ids, notes) {
   if (Q.length === 1) Q[0]();
   return true;
 }
-// Drag in the week table: from = 'loc|id|day', to = 'loc|day'; loc may be REC on either side. The person joins the target cell (which takes them off any
-// other post that day); a move to another day also clears the old cell. «Повернути» re-saves every list it touched.
+// Drag in the week table: from = 'loc|id|day', to = 'loc|day'; loc may be REC on either side. The person leaves the old cell and joins the target;
+// their other locations stay, except that recovery takes them off all of that day's. «Повернути» re-saves every list it touched.
 function moveTo(from, to) {
   var a = from.split('|'), b = to.split('|'), src = a[0], id = a[1], sd = a[2], tl = b[0], td = b[1], c = ctx();
   if (src === tl && sd === td) return;
-  var other = placeOn(td)[id], touched = [[td, tl]].concat(other && other !== tl ? [[td, other]] : []).concat(sd !== td ? [[sd, src]] : []);
+  // lists the save on the target day clears by itself: every location when the target is REC, REC when it is a location
+  var auto = (placeOn(td)[id] || []).filter(function (k) { return k !== tl && (tl === REC || k === REC); }), left = sd === td && auto.indexOf(src) >= 0;
+  var touched = [[td, tl]].concat(auto.map(function (k) { return [td, k]; })).concat(left ? [] : [[sd, src]]);
   var before = touched.map(function (k) { return [k[0], k[1], hereOf(k[1], k[0]).slice(), noteWas(k[0], k[1], id)]; });
   var tgt = hereOf(tl, td).filter(function (x) { return x !== id; }).concat([id]);
   if (!assignNow(td, tl, tgt)) return;
-  if (sd !== td) assignNow(sd, src, hereOf(src, sd).filter(function (x) { return x !== id; }));
+  if (!left) assignNow(sd, src, hereOf(src, sd).filter(function (x) { return x !== id; }));
   var name = c.pb[id].name, L = function (k) { return k === REC ? REC : c.lb[k].name; };
   flash(name + ': ' + L(src) + (sd !== td ? ', ' + lg(sd) : '') + ' → ' + L(tl) + (sd !== td ? ', ' + lg(td) : ''), function () {
     before.slice().reverse().forEach(function (k) { assignNow(k[0], k[1], k[2], k[3]); });
@@ -1377,7 +1384,7 @@ function busyBtn(act, label, attrs, cls, wait) {
 // Plain text of one day's schedule for the WhatsApp group: locations with names, then recovery, then a count of the absent.
 function dayText(D) {
   var c = ctx(), dd = postsOn(D), aw = absOn(D, c), name = function (id) { return (c.pb[id] || {}).name; };
-  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(function (l) { return l.name + ' — ' + dd.byLoc[l.id].map(function (id) { return name(id) + (dd.note[id] ? ' (' + dd.note[id] + ')' : ''); }).join(', '); });
+  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(function (l) { return l.name + ' — ' + dd.byLoc[l.id].map(function (id) { return name(id) + (dd.note[l.id + '|' + id] ? ' (' + dd.note[l.id + '|' + id] + ')' : ''); }).join(', '); });
   var rec = aw.filter(function (a) { return a.t === REC; }), away = aw.filter(function (a) { return a.t !== REC; });
   return ['Розклад на ' + lg(D) + ' (' + wdOf(D).toLowerCase() + ')', ''].concat(posts.length ? posts : ['Нікого не поставлено'], [''],
     rec.length ? ['Відновлення — ' + rec.map(function (a) { return name(a.personId); }).join(', ')] : [],
@@ -1423,7 +1430,7 @@ function vWeek(c) {
     // the cell button lies under the names, so a click anywhere opens the dialog and × on a name takes that person off
     return '<td class="wcell' + (d === t ? ' td' : '') + '"' + (ok ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
       (ids.length ? ids.map(function (id) {
-        var p = c.pb[id], nt = locId === REC ? '' : on[days.indexOf(d)].note[id];
+        var p = c.pb[id], nt = on[days.indexOf(d)].note[locId + '|' + id];
         return '<span class="wn k' + esc(p.p) + hit(p) + (nt ? ' wnn' : '') + '" data-pid="' + esc(id) + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + (ok ? ' draggable="true" data-drag="' + esc(locId + '|' + id + '|' + d) + '"' : '') + '><span class="wnt">' + esc(p.name) + '</span><button class="wx" data-act="rmChip" data-arg="' + esc(locId + '|' + id + '|' + d) + '" aria-label="' + esc('Прибрати ' + p.name + ' з «' + name + '», ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>×</button></span>';
       }).join('') : '<span class="wz">—</span>') + '</div></td>';
   };
@@ -1490,7 +1497,7 @@ function vSched(c) {
   var mine = function (id) { return !pf || (c.pb[id] || {}).p === pf; }; // «1/2/3 взвод»: only that platoon's names
   var secs = [D].map(function (d) { // only the day picked in the strip, not the whole week
     var dd = postsOn(d), ok = inRange(d), kind = d === t ? 'сьогодні' : d > t ? 'план' : 'минуле';
-    var chip = function (p, x, label) { var nt = dd.note[p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '>' + bd(p) + esc(p.name) + cake(p, d) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
+    var chip = function (p, x, label) { var nt = dd.note[x + '|' + p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '>' + bd(p) + esc(p.name) + cake(p, d) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
     var add = function (x, label) { return '<button class="btn sq" aria-label="' + esc('Додати людей: ' + label + ', ' + lg(d)) + '" data-act="cell" data-arg="' + esc(x + '|' + d) + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button>'; };
     var free = [], rows = act.map(function (l) {
       var all = dd.byLoc[l.id] || [], ppl = all.filter(function (id) { return has(c.pb[id].name, q) && mine(id); });
@@ -1609,8 +1616,9 @@ function vStatsDay(c) {
       '<span class="hc' + (n ? '' : ' z') + '">' + n + '</span>' +
       (n ? '<div class="hp">' + r.here.map(function (x) { var pp = c.pb[x.personId]; return '<span>' + bd({ p: x.p }) + esc(pp ? pp.name : '') + cake(pp, t) + '</span>'; }).join('') + '</div>' : '') + '</div>';
   }).join('');
+  var onLoc = Object.keys(ps.reduce(function (o, x) { o[x.personId] = 1; return o; }, {})).length; // someone on two locations is one person
   var html = kpis([
-    ['Людей на локаціях', 'kn', ps.length, 'з ' + team.length + (f ? ' у ' + f + ' взводі' : ' за списком')],
+    ['Людей на локаціях', 'kn', onLoc, 'з ' + team.length + (f ? ' у ' + f + ' взводі' : ' за списком')],
     ['Вільні люди', 'kn', free, (away ? 'ще ' + away + (away % 10 === 1 && away % 100 !== 11 ? ' відсутній' : ' відсутні') : 'відсутніх немає') + (rest ? ', відновлення ' + rest : '')]
   ]) + '<div class="cr">' + seg('Період', RANGES, 'range', S.range) + seg('Взвод', FILTERS, 'sf', f) + '</div>' +
     '<section class="cd ch" style="flex:none" aria-labelledby="sd-t"><div class="ch-h"><h2 id="sd-t">Розподіл по локаціях</h2><span class="mut" style="font-size:13px">' + lg(t) + ', сьогодні</span></div>' +
@@ -1627,7 +1635,8 @@ function statusToday(c) {
     of: function (x) {
       var a = away[x.id];
       if (a) return { s: a.t + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''), c: a.t === REC ? 'tag ok' : 'tag aw' }; // green: available, recovery included; red: not
-      return where[x.id] ? { s: 'На локації: ' + ((c.lb[where[x.id]] || {}).name || ''), c: 'tag po' } : { s: 'В наявності', c: 'tag ok' };
+      var w = where[x.id];
+      return w ? { s: (w.length > 1 ? 'На локаціях: ' : 'На локації: ') + locNames(w, c), c: 'tag po' } : { s: 'В наявності', c: 'tag ok' };
     }
   };
 }
@@ -1669,24 +1678,26 @@ function vNotes(A, c) {
 }
 function vAssign(c, still) {
   var A = S.assign, D = S.day, t = today(), where = placeOn(D), here = hereOf(A.locId, D), awayNow = {}, aq = A.q.trim().toLowerCase();
-  var locName = function (id) { return id === REC ? REC : (c.lb[id] || {}).name || ''; }, rec = A.locId === REC;
+  var rec = A.locId === REC, title = rec ? REC : c.lb[A.locId].name;
+  var onRec = function (id) { return (where[id] || []).indexOf(REC) >= 0; }, others = function (id) { return locNames((where[id] || []).filter(function (k) { return k !== A.locId; }), c); };
   absOn(D, c).forEach(function (a) { awayNow[a.personId] = a.t.toLowerCase() + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''); });
   // people already on this post stay listed and pickable even if they left the roster or are absent since
   var gone = here.map(function (id) { return c.pb[id]; }).filter(function (x) { return !x.active; });
   var groups = [1, 2, 3].map(function (p) {
     var items = c.R[p].concat(gone.filter(function (x) { return x.p === p; })).filter(function (x) { return has(x.name, aq); }).map(function (x) {
-      var on = A.sel.indexOf(x.id) >= 0, off = !!awayNow[x.id] && where[x.id] !== REC && here.indexOf(x.id) < 0, other = where[x.id] && where[x.id] !== A.locId ? locName(where[x.id]) : '';
+      var on = A.sel.indexOf(x.id) >= 0, off = !!awayNow[x.id] && !onRec(x.id) && here.indexOf(x.id) < 0, other = others(x.id);
       return '<label class="pk' + (on ? ' on' : '') + (off ? ' off' : '') + (other && !on ? ' bz' : '') + '"><input type="checkbox" class="vh" data-act="pick" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '>' + bd(x) + esc(x.name) +
-        '<span class="pn2">' + esc(off ? awayNow[x.id] : other ? (on ? 'з: ' + other : other) : '') + '</span></label>';
+        '<span class="pn2">' + esc(off ? awayNow[x.id] : other ? (on ? (rec || onRec(x.id) ? 'з: ' : 'ще: ') + other : other) : '') + '</span></label>';
     });
     return items.length ? '<p class="pg">' + p + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
   }).join('');
   var asks = noteLoc(A.locId), nt = asks && A.sel.length && A.tab === 'n', own = A.sel.filter(function (id) { return (A.notes[id] || '').trim(); }).length;
   var tabs = !asks ? '' : '<div class="ast">' + seg('Що заповнити', [['p', 'Люди' + (A.sel.length ? ' · ' + A.sel.length : '')], ['n', 'Що робить' + (own && !nt ? ' · ' + own + ' з ' + A.sel.length : '')]], 'asnTab', nt ? 'n' : 'p') + '</div>';
-  var moved = A.sel.filter(function (id) { return where[id] && where[id] !== A.locId; });
-  var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (moved.length ? ' · ' + moved.map(function (id) { return c.pb[id].name + (rec ? ' знімається з «' : ' перейде з «') + locName(where[id]) + '»'; }).join(', ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
-  return dlgHead('as-t', locName(A.locId), still) +
-    '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину буде знято з локації.</p>' : '. Позначте, хто стоїть на цій локації. Людина з іншої локації або з відновлення цього дня перейде сюди.</p>') +
+  // a second location is added to the first; only recovery and a location replace each other
+  var also = A.sel.filter(others);
+  var sum = A.sel.length ? 'Обрано ' + persons(A.sel.length) + (also.length ? ' · ' + also.map(function (id) { return c.pb[id].name + (rec ? ' знімається з: ' : onRec(id) ? ' перейде з: ' : ' ще й на: ') + others(id); }).join('; ') : '') : rec ? 'Нікого не обрано.' : 'Нікого не обрано — локація залишиться порожньою.';
+  return dlgHead('as-t', title, still) +
+    '<p class="lead">' + wdOf(D) + ', ' + lg(D) + (D === t ? ' (сьогодні)' : '') + (rec ? '. Позначте, хто цього дня на відновленні. Відновлення триває один день; людину буде знято з усіх локацій.</p>' : '. Позначте, хто стоїть на цій локації. Людина може бути на кількох локаціях за день. З відновлення вона перейде сюди.</p>') +
     tabs + (nt ? vNotes(A, c) : '<div class="sr">' + search('as-q', 'asq', A.q) + '<button class="lnk" data-act="clearAssign" data-arg="">Зняти всіх</button></div>' +
     '<div class="plist" role="group" aria-label="Люди">' + groups + '</div>') + '<p class="sum' + (A.sure ? ' sure' : '') + '" aria-live="polite">' + (A.sure ? '<b>Перенести? </b>' : '') + esc(sum) + '</p>' + dlgActs('saveAssign', A.sure ? 'Так, перенести' : 'Зберегти');
 }
@@ -1781,7 +1792,7 @@ function monthBook(c) {
     rows.push([span(wk[0], wk[6], '–')].concat(wk.map(function (d) { return d.slice(8, 10) + '.' + d.slice(5, 7); })));
     c.locs.forEach(function (l) {
       rows.push([l.name].concat(wk.map(function (d) {
-        return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name + (P[d].note[id] ? ' (' + P[d].note[id] + ')' : ''); }).join(', ');
+        return (P[d].byLoc[l.id] || []).map(function (id) { return c.pb[id].name + (P[d].note[l.id + '|' + id] ? ' (' + P[d].note[l.id + '|' + id] + ')' : ''); }).join(', ');
       })));
     });
   }
@@ -1875,14 +1886,14 @@ var ACT = {
   openAssign: function (locId, el) {
     if (!inRange(S.day)) return;
     var here = hereOf(locId, S.day), nt = postsOn(S.day).note, notes = {};
-    here.forEach(function (id) { if (nt[id]) notes[id] = nt[id]; }); // a note from another post does not follow the person here
+    here.forEach(function (id) { var n = nt[locId + '|' + id]; if (n) notes[id] = n; }); // a note from another post does not follow the person here
     openDlg({ assign: { locId: locId, sel: here.slice(), q: '', notes: notes, tab: 'p' } }, '#as-q', el);
   },
   pick: function (id) {
     var A = S.assign, i = A.sel.indexOf(id);
     A.sure = false;
     var here = hereOf(A.locId, S.day).indexOf(id) >= 0;
-    if (i >= 0) A.sel.splice(i, 1); else if (here || placeOn(S.day)[id] === REC || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
+    if (i >= 0) A.sel.splice(i, 1); else if (here || hereOf(REC, S.day).indexOf(id) >= 0 || !absentOn(S.data.absences, id, S.day)) A.sel.push(id);
     render();
   },
   asnTab: function (v) {
@@ -1901,8 +1912,8 @@ var ACT = {
   clearAssign: function () { S.assign.sel = []; S.assign.sure = false; render(); },
   saveAssign: function () {
     var A = S.assign, where = placeOn(S.day);
-    // moving someone off another location takes one more press: the dialog lists who moves from where
-    if (!A.sure && A.sel.some(function (id) { return where[id] && where[id] !== A.locId; })) { A.sure = true; render(); return; }
+    // taking someone off recovery, or off locations for recovery, needs one more press: the dialog lists who
+    if (!A.sure && A.sel.some(function (id) { return where[id] && where[id].indexOf(A.locId) < 0 && (A.locId === REC || where[id][0] === REC); })) { A.sure = true; render(); return; }
     var c = ctx(), before = hereOf(A.locId, S.day), parts = [], L = A.locId === REC ? REC : c.lb[A.locId].name;
     var add = A.sel.filter(function (id) { return before.indexOf(id) < 0; }).length, gone = before.filter(function (id) { return A.sel.indexOf(id) < 0; }).length;
     if (add) parts.push('додано ' + persons(add));
