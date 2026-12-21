@@ -1115,12 +1115,18 @@ function typeSum(aw) {
 function bySort(a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; }
 
 // ---- server calls ----
+// Saves that overlap may finish on the server in either order, so the reply shown last can miss the other save
+// (a recovery booked while an absence was saving vanished until a reload). Once overlapping saves are all done,
+// one more load shows what the server really has.
+var saving = 0, crossed = false;
+function settle() { if (!saving && crossed) { crossed = false; load(); } }
 // bg: a queued schedule edit (see assignNow); it neither waits for nor sets S.busy.
 function call(fn, args, ok, fail, bg) {
   var write = fn !== 'apiLoad' && !bg;
   if (write && S.busy) { flash('Попередня зміна ще зберігається. Спробуйте за кілька секунд.'); return; }
   var my = ++seq, rg = need(S.day || today());
   var r = google.script.run.withSuccessHandler(function (snap) {
+    if (fn !== 'apiLoad') saving--; // before ok(): the queue's next edit, sent from there, follows this one and does not cross it
     if (write) S.busy = false;
     if (my > baseSeq) { baseSeq = my; base = JSON.stringify(snap); } // what the server has; restored if a queued edit fails
     // while edits are queued, only the last one's reply is newer than what the screen already shows
@@ -1129,7 +1135,9 @@ function call(fn, args, ok, fail, bg) {
     render();
     if (ok) ok(snap);
     if (write) ensure(); // a load skipped meanwhile
+    if (fn !== 'apiLoad') settle();
   }).withFailureHandler(function (e) {
+    if (fn !== 'apiLoad') saving--;
     if (write) S.busy = false;
     var msg = (e && e.message) || String(e);
     if (!S.data) S.loadErr = msg;
@@ -1137,7 +1145,9 @@ function call(fn, args, ok, fail, bg) {
     if (fail) fail(msg);
     render();
     if (write && S.data) ensure();
+    if (fn !== 'apiLoad') settle();
   });
+  if (fn !== 'apiLoad') { if (saving++) crossed = true; }
   if (write) { S.busy = true; render(); }
   r[fn].apply(r, args.concat([rg.from, rg.to]));
 }
