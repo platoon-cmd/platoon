@@ -1041,8 +1041,8 @@ function svg(d, size) { return '<svg width="' + size + '" height="' + size + '" 
 var I_PLUS = svg(['M12 5v14M5 12h14'], 18), I_X = svg(['M6 6l12 12M18 6L6 18'], 18), I_PREV = svg(['M15 6l-6 6 6 6'], 18), I_NEXT = svg(['M9 6l6 6-6 6'], 18);
 var I_CAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>';
 
-var S = {
-  tab: window.VIEW ? 'stats' : 'sched', day: '', q: '', range: 'day', sf: 0, all: false, rf: 0, rq: '',
+var S = { // tab: a reload keeps the open one
+  tab: window.VIEW ? 'stats' : (function () { try { var t = localStorage.getItem('platoonTab'); return t === 'stats' || t === 'roster' ? t : 'sched'; } catch (e) { return 'sched'; } })(), day: '', q: '', range: 'day', sf: 0, all: false, rf: 0, rq: '',
   data: null, loaded: null, loadErr: '', busy: false, toast: '',
   assign: null, sheet: null, rm: null, pe: null, fab: null, wf: 0,
   absOff: (function () { try { return localStorage.getItem('platoonAbsOff') === '1'; } catch (e) { return false; } })() // week table: «Відсутні» folded
@@ -1843,7 +1843,7 @@ function setDay(v) {
 }
 function upd(k) { return function (v) { S[k] = v; render(); }; }
 var ACT = {
-  tab: function (v) { if (v === S.tab) return; S.tab = v; render(); window.scrollTo(0, 0); if (S.data) ensure(); }, rf: function (v) { S.rf = +v; render(); },
+  tab: function (v) { if (v === S.tab) return; S.tab = v; try { localStorage.setItem('platoonTab', v); } catch (e) { /* private mode */ } render(); window.scrollTo(0, 0); if (S.data) ensure(); }, rf: function (v) { S.rf = +v; render(); },
   sf: function (v) { S.sf = +v; S.all = false; render(); }, range: function (v) { S.range = v; S.all = false; render(); ensure(); },
   more: function () { S.all = !S.all; render(); },
   q: upd('q'), rq: upd('rq'), asq: function (v) { S.assign.q = v; render(); },
