@@ -132,7 +132,7 @@ button{font:inherit;color:inherit}
 .sh .bd{flex:none}
 .cr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:4px}
 .cr .grow{flex:1 1 auto}
-.pr{display:grid;grid-template-columns:200px 72px minmax(120px,1fr) minmax(200px,1.2fr);gap:16px;align-items:center;min-width:640px;padding:12px 20px;border-top:1px solid rgba(255,255,255,.06)}
+.pr{display:grid;grid-template-columns:200px 72px minmax(100px,.6fr) minmax(240px,1.6fr);gap:16px;align-items:center;min-width:640px;padding:12px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .pr.h{border-top:0;padding-top:10px;padding-bottom:10px;font-size:12px;color:rgba(245,245,244,.62);background:rgba(255,255,255,.02)}
 .pr.g,.rr.g{border-top:1px solid rgba(255,255,255,.1);font-weight:600;color:#f5f5f4}
 .pn{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
@@ -1590,7 +1590,7 @@ function vStats(c) {
     '<section class="cd" aria-labelledby="pp-t"><div class="tb-h"><div class="tb-t"><h2 id="pp-t">Хто скільки днів на локаціях</h2><span>Дні рахуються ' + (st.from === st.last ? 'за ' + lg(st.from) : 'з ' + span(st.from, st.last, ' по ')) + ' (' + dn(s.nd) + '), заплановані не враховано. Тут усі локації, разом із черговими й побічними задачами.</span></div></div>' +
     '<div class="tw"><div class="pr h"><span>Позивний</span><span style="text-align:right">Днів</span><span>Частка періоду</span><span>Де</span></div>' + shown.map(function (r, i) {
       var g = i && shown[i - 1].p === r.p ? '' : '<div class="pr h g"><span>' + r.p + ' взвод</span><span style="text-align:right">' + byP[r.p - 1] + '</span><span></span><span></span></div>';
-      return g + '<div class="pr"><span class="pn">' + bd(r) + esc(r.name) + '</span><span class="pd">' + r.days + '</span><div class="mb" role="meter" aria-label="' + esc(r.name + ': ' + r.days + ' з ' + s.nd + ' днів') + '" aria-valuemin="0" aria-valuemax="' + s.nd + '" aria-valuenow="' + r.days + '"><i style="width:' + Math.round(r.days / s.nd * 100) + '%"></i></div><span class="wlc">' + esc(r.where) + '</span></div>';
+      return g + '<div class="pr"><span class="pn">' + bd(r) + esc(r.name) + '</span><span class="pd">' + r.days + '</span><div class="mb" role="meter" aria-label="' + esc(r.name + ': ' + r.days + ' з ' + s.nd + ' днів') + '" aria-valuemin="0" aria-valuemax="' + s.nd + '" aria-valuenow="' + r.days + '"><i style="width:' + Math.min(100, Math.round(r.days / s.nd * 100)) + '%"></i></div><span class="wlc">' + esc(r.where) + '</span></div>';
     }).join('') + '</div>' +
     (rest > 0 ? '<div class="ft"><button class="btn" data-act="more" data-arg="">' + (S.all ? 'Згорнути' : 'Показати всіх · ще ' + rest) + '</button></div>' : '') + '</section>';
   return ['Статистика', html];
