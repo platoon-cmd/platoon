@@ -238,8 +238,8 @@ button{font:inherit;color:inherit}
 .cb{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0;border:0;border-radius:var(--ri);background:transparent;color:inherit;font:inherit;cursor:pointer}
 @media (hover:hover){.cb:hover{text-decoration:underline;text-underline-offset:3px}}
 .chip .cb{position:relative}.chip .cb::before{content:'';position:absolute;inset:-5px 0 -5px -3px} /* the whole chip is the target */
-.whl{margin:0;display:grid}.whl>div{padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}.whl>div:first-child{border-top:0;padding-top:4px}
-.whl dt{font-size:13px;color:rgba(245,245,244,.72)}.whl dd{margin:4px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.whl dd.no{color:rgba(245,245,244,.62)}
+.whd{margin:0;display:grid}.whd>div{padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}.whd>div:first-child{border-top:0;padding-top:4px}
+.whd dt{font-size:13px;color:rgba(245,245,244,.72)}.whd dd{margin:4px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.whd dd.no{color:rgba(245,245,244,.62)}
 .until{font:500 12px 'Onest',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
 .cxb.cf{width:auto;padding:0 9px;border-radius:var(--ri);font-size:12px;color:#F28B82}
 @media (max-width:760px){.hd h1{font-size:22px}}
@@ -527,6 +527,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 @media (hover:hover) and (pointer:fine){.wc:not(:disabled):hover{background:rgba(255,255,255,.06)}}
 .wn{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:2px 8px;border-radius:var(--ri);font-size:13.5px;font-weight:400;line-height:1.5;white-space:nowrap;color:#F5F5F4}
 .wn{background:transparent;box-shadow:inset 0 0 0 1px transparent;transition:background-color .15s ease,box-shadow .15s ease} /* names stay plain; the pill shows on hover */
+:where(.wk td:not(.sel)) .wn,.wk thead .wd:not(.on):not(.t) b{color:rgba(245,245,244,.5)} /* only the picked day is white; :where keeps the found and hovered names green */
+@media (hover:hover) and (pointer:fine){:where(.wk td:not(.sel):hover) .wn{color:#F5F5F4}}
 .wn:hover{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
 .wcl .wn{padding-right:2px}
 .wx{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:var(--ri);background:transparent;color:rgba(245,245,244,.6);font-family:inherit;font-size:14px;line-height:1;cursor:pointer}
@@ -1431,7 +1433,7 @@ function vWeek(c) {
   var cell = function (locId, name, ids, d) {
     var ok = inRange(d); // names drag between the cells, «Відновлення» included
     // the cell button lies under the names, so a click anywhere opens the dialog and × on a name takes that person off
-    return '<td class="wcell' + (d === t ? ' td' : '') + '"' + (ok ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
+    return '<td class="wcell' + (d === t ? ' td' : '') + (d === D ? ' sel' : '') + '"' + (ok ? ' data-drop="' + esc(locId + '|' + d) + '"' : '') + '><button class="wc" data-act="cell" data-arg="' + esc(locId + '|' + d) + '" aria-label="' + esc(name + ', ' + wdOf(d).toLowerCase() + ' ' + lg(d) + ': ' + (ids.length ? ids.map(function (id) { return c.pb[id].name; }).join(', ') : 'нікого')) + '"' + (ok ? '' : ' disabled') + '></button><div class="wcl">' +
       (ids.length ? ids.map(function (id) {
         var p = c.pb[id], nt = on[days.indexOf(d)].note[locId + '|' + id];
         return '<span class="wn k' + esc(p.p) + hit(p) + (nt ? ' wnn' : '') + '" data-pid="' + esc(id) + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + (ok ? ' draggable="true" data-drag="' + esc(locId + '|' + id + '|' + d) + '"' : '') + '><span class="wnt">' + esc(p.name) + '</span><button class="wx" data-act="rmChip" data-arg="' + esc(locId + '|' + id + '|' + d) + '" aria-label="' + esc('Прибрати ' + p.name + ' з «' + name + '», ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>×</button></span>';
@@ -1446,7 +1448,7 @@ function vWeek(c) {
     return '<tr class="wab"><th scope="row" class="ln">' + TT + '</th>' + days.map(function (d) {
       var rs = S.data.absences.filter(function (a) { return a.t === TT && onAbs(a, d) && (c.pb[a.personId] || {}).active && mine(a.personId); }).sort(bySort);
       // same as a post cell: a click on the cell adds a record from that day, × deletes one (with undo), a name opens its record
-      return '<td class="wcell' + (d === t ? ' td' : '') + '"><button class="wc" data-act="addOn" data-arg="' + esc(TT + '|' + d) + '" aria-label="' + esc('Додати: ' + tl + ' з ' + lg(d)) + '"></button><div class="wcl">' +
+      return '<td class="wcell' + (d === t ? ' td' : '') + (d === D ? ' sel' : '') + '"><button class="wc" data-act="addOn" data-arg="' + esc(TT + '|' + d) + '" aria-label="' + esc('Додати: ' + tl + ' з ' + lg(d)) + '"></button><div class="wcl">' +
         (rs.length ? rs.map(function (a) {
           var p = c.pb[a.personId];
           return '<span class="wn k' + esc(p.p) + hit(p) + '" data-pid="' + esc(a.personId) + '"><button class="wnt wne" data-act="editAbs" data-arg="' + esc(a.id) + '" title="' + esc(absRange(a)) + '" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '">' + esc(p.name) + '</button><button class="wx" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '">×</button></span>';
@@ -1714,7 +1716,7 @@ function vAdd(c, still) {
 // A name pressed in the phone schedule: where the person is that day and what they do there (a phone has no hover).
 function vWho(c, still) {
   var F = S.fab, p = c.pb[F.id], on = placeOn(F.day)[F.id] || [], nt = postsOn(F.day).note;
-  return dlgHead('wh-t', p.name, still, wdOf(F.day) + ', ' + lg(F.day)) + '<dl class="whl">' + (on.length ? on.map(function (L) {
+  return dlgHead('wh-t', p.name, still, wdOf(F.day) + ', ' + lg(F.day)) + '<dl class="whd">' + (on.length ? on.map(function (L) {
     var n = nt[L + '|' + F.id];
     return '<div><dt>' + esc(L === REC ? REC : c.lb[L].name) + '</dt>' + (n ? '<dd>' + esc(n) + '</dd>' : noteLoc(L) ? '<dd class="no">Не вказано, чим займається</dd>' : '') + '</div>';
   }).join('') : '<div><dd class="no">Цього дня вже ніде не стоїть</dd></div>') + '</dl>' +
