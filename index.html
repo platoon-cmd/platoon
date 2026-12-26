@@ -563,7 +563,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 }
 @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
 /* phone schedule: the week as one list; each day's heading sticks to the top while that day scrolls by */
-.dsec{border-top:1px solid rgba(255,255,255,.08)}
+.dsec>:first-child{border-top:0} /* the line under the search row is enough */
 .wsk{position:sticky;top:var(--sbh,0);z-index:5;background:#121213}
 .dsec{scroll-margin-top:calc(var(--sbh,0px) + var(--wsk,0px))}
 .frl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(245,245,244,.62)}
