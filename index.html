@@ -565,13 +565,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 /* phone schedule: the week as one list; each day's heading sticks to the top while that day scrolls by */
 .dsec{border-top:1px solid rgba(255,255,255,.08)}
 .wsk{position:sticky;top:var(--sbh,0);z-index:5;background:#121213}
-.dsh{position:sticky;top:calc(var(--sbh,0px) + var(--wsk,0px));z-index:4;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;background:#121213;box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .dsec{scroll-margin-top:calc(var(--sbh,0px) + var(--wsk,0px))}
-.dshb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;justify-content:center;padding:0;border:0;background:none;color:#F5F5F4;font:inherit;text-align:left;cursor:pointer}
-.dshb b{font-size:16px;font-weight:600}.dshb span{font-size:12px;color:rgba(245,245,244,.62)}
-.dsec.t .dshb b{color:var(--ac)}
-.dsec.on .dsh{background:#101A13;box-shadow:inset 3px 0 0 var(--ac),0 1px 0 rgba(255,255,255,.06)}
-.dshb:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:var(--ri)}body:not(.kb) .dshb:focus-visible{outline:none}
 .frl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(245,245,244,.62)}
 .frb{min-height:32px;padding:0 10px;border:1px dashed rgba(255,255,255,.2);border-radius:var(--ri);background:none;color:rgba(245,245,244,.82);font:500 12px inherit;font-family:inherit;cursor:pointer}
 .frb:active{transform:scale(.97)}.frb:disabled{opacity:.4}
@@ -606,7 +600,7 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .seg,.fi{background:rgba(0,0,0,.28)}
 .seg button.on{background:var(--ac)}
 .wk thead th{background:#1B1B1D}
-.wsk,.dsh{background:#1A1A1C}.dsec.on .dsh{background:#15201A}
+.wsk{background:#1A1A1C}
 @media (max-width:1100px){.sb{background:#0F0F10}}
 /* statistics: this week or month against the one before, a big number per platoon */
 .dfc{padding:20px}.dfc h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}.dfc p{margin:4px 0 0;font-size:13px;color:rgba(245,245,244,.62)}
@@ -1319,11 +1313,11 @@ function vSkel() {
     (S.tab === 'stats' ? '<div class="cr">' + skb('min(320px,100%)', 44) + '</div>' : '') +
     '<section class="cd"><div class="tb-h"><div class="skt">' + skb('144px', 16) + skb('208px', 12) + '</div></div><div class="' + (week ? 'skw' : '') + '">' + rows + '</div></section></div></div>';
 }
-// where the sidebar turns into a bar stuck to the top, the stuck day headings sit just below it
+// where the sidebar turns into a bar stuck to the top, whatever else sticks sits just below it
 function topBar() {
   var sb = document.querySelector('.sb'), h = sb && sb.getBoundingClientRect && sb.offsetWidth > window.innerWidth / 2 ? sb.offsetHeight : 0;
   if (sb) document.documentElement.style.setProperty('--sbh', h + 'px');
-  var wsk = document.querySelector('.wsk'); // phone: the day strip and search stick too; day headings go under them
+  var wsk = document.querySelector('.wsk'); // phone: the day strip and search stick too; setDay scrolls the list to just below them
   if (wsk) document.documentElement.style.setProperty('--wsk', wsk.offsetHeight + 'px');
 }
 window.addEventListener('resize', topBar);
@@ -1496,12 +1490,12 @@ function weekNav(D) {
 }
 function vSched(c) {
   if (!narrow()) return vWeek(c);
-  // phone: the day picked in the strip above, its heading stuck to the top while it scrolls by
+  // phone: the day picked in the strip above, which stays stuck to the top while the list scrolls
   var D = S.day, t = today(), w = weekRange(D), q = S.q.trim().toLowerCase(), pf = S.wf;
   var act = c.locs.filter(function (l) { return l.active; });
   var mine = function (id) { return !pf || (c.pb[id] || {}).p === pf; }; // «1/2/3 взвод»: only that platoon's names
   var secs = [D].map(function (d) { // only the day picked in the strip, not the whole week
-    var dd = postsOn(d), ok = inRange(d), kind = d === t ? 'сьогодні' : d > t ? 'план' : 'минуле';
+    var dd = postsOn(d), ok = inRange(d);
     var chip = function (p, x, label) { var nt = dd.note[x + '|' + p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '><button class="cb" data-act="who" data-arg="' + esc(x + '|' + p.id + '|' + d) + '" aria-haspopup="dialog">' + bd(p) + esc(p.name) + cake(p, d) + '</button><button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
     var add = function (x, label) { return '<button class="btn sq" aria-label="' + esc('Додати людей: ' + label + ', ' + lg(d)) + '" data-act="cell" data-arg="' + esc(x + '|' + d) + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button>'; };
     var free = [], rows = act.map(function (l) {
@@ -1520,8 +1514,8 @@ function vSched(c) {
         '<span class="until">' + esc(tl) + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : '') + '</span></button><button class="cxb" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '">×</button></span>';
     }).join('') + '</span>') + '<span class="' + (aw.length ? 'n' : 'n z') + '">' + aw.length + '</span><button class="btn sq" aria-label="' + esc('Додати відсутність, ' + lg(d)) + '" data-act="addMenu" data-arg="' + d + '">' + I_PLUS + '</button></div>';
     var freeRow = free.length ? '<div class="frl"><span>Вільні:</span>' + free.map(function (l) { return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + d) + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(d)) + '">' + esc(l.name) + '</button>'; }).join('') + '</div>' : '';
-    return '<section class="dsec' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" id="ds-' + d + '" aria-label="' + esc(wdOf(d) + ', ' + lg(d)) + '"><div class="dsh"><button class="dshb" data-act="pickDay" data-arg="' + d + '"' + (d === D ? ' aria-current="date"' : '') + '><b>' + wdOf(d) + ', ' + lg(d) + '</b><span>' + (ok ? kind + ' · ' + persons(pf ? dd.spp[pf - 1] : dd.n) + ' на локаціях' + (pf ? ' з ' + pf + ' взводу' : '') : 'завантаження…') + '</span></button>' +
-      '<button class="cpi" data-act="copyDay" data-arg="' + d + '" title="Копіювати розклад" aria-label="' + esc('Копіювати розклад на ' + lg(d)) + '"' + (ok ? '' : ' disabled') + '>' + I_COPY + '</button></div>' +
+    return '<section class="dsec' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" id="ds-' + d + '" aria-label="' + esc(wdOf(d) + ', ' + lg(d)) + '">' +
+      (ok ? '' : '<p class="none dnone" role="status">Завантаження…</p>') +
       (rows + freeRow + abs || (q ? '<p class="none dnone">нікого не знайдено</p>' : '')) + '</section>';
   }).join('');
   var html = dayKpis(c, D) + '<section class="cd wl" aria-labelledby="tb-t"><div class="tb-h">' +
@@ -1867,7 +1861,6 @@ var ACT = {
   },
   peN: function (v) { S.pe.name = v; S.pe.err = ''; document.getElementById('pe-err').textContent = ''; }, peP: function (a, el) { S.pe.p = el.value; },
   today: function () { setDay(today()); }, setDay: setDay,
-  pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
   who: function (k, el) { var x = k.split('|'); openDlg({ fab: { locId: x[0], id: x[1], day: x[2] } }, '.dlg .dh .btn', el); },
   // the same dialog as the location's «+», opened on this person's own field; closing it returns to the pressed name
   whoEdit: function () {
