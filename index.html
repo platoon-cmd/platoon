@@ -1394,7 +1394,7 @@ function noteParts(n) {
 // shortcut: the shift hours of «Оперативні чергові» are fixed here, a time in the note replaces them; a column in the «Локації» sheet if they start to vary
 var COPY_AS = { 'черговий офіцер': { name: 'ЧО', sep: ': ' }, 'оперативні чергові': { name: 'ОЧ', time: '07:00-19:00' }, 'побічні задачі': { side: true } };
 // Plain text of one day for the WhatsApp group, as the commander writes it by hand: «10:00 Стрільби (нарізний) - Ганц, Шалом».
-// Side tasks go by their own name, earliest first; «;» in a note parts two tasks of one person. No recovery and no absent, on purpose.
+// Side tasks go by what is written for them, earliest first, and never by the location's name (nothing written: only the callsigns); «;» in a note parts two tasks of one person. No recovery and no absent, on purpose.
 function dayText(D) {
   var c = ctx(), dd = postsOn(D);
   var lines = function (l) {
@@ -1413,8 +1413,8 @@ function dayText(D) {
       // the same remark for everyone belongs to the task, not to each name
       var own = g.who[0].own, all = own && g.who.length > 1 && g.who.every(function (w) { return w.own.toLowerCase() === own.toLowerCase(); });
       var n = all ? [g.n, own].filter(Boolean).join(', ') : g.n;
-      return (g.time ? g.time + ' ' : '') + (as.side && g.n ? g.n + (all ? ' (' + own + ')' : '') : (as.name || l.name) + (n ? ' (' + n + ')' : '')) + (as.sep || ' - ') +
-        g.who.map(function (w) { return w.name + (w.own && !all ? ' (' + w.own + ')' : ''); }).join(', ');
+      var what = as.side ? g.n + (all ? ' (' + own + ')' : '') : (as.name || l.name) + (n ? ' (' + n + ')' : ''), head = [g.time, what.trim()].filter(Boolean).join(' ');
+      return (head ? head + (as.sep || ' - ') : '') + g.who.map(function (w) { return w.name + (w.own && !all ? ' (' + w.own + ')' : ''); }).join(', ');
     }).join('\n');
   };
   var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(lines);
