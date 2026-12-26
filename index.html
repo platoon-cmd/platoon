@@ -1382,34 +1382,43 @@ function busyBtn(act, label, attrs, cls, wait) {
 }
 
 // One-day recoveries read like a location row; longer «Відновлення» records keep the usual edit chip.
-// «ДартсХаб 10:00-16:00» → «10:00-16:00 ДартсХаб»; a note with no time, or with several, stays as written
-function timeFirst(n) {
-  var re = /(^|[\s,;(])((?:з\s+)?\d{1,2}:\d{2}(?:\s*(?:[-–—]|до|по)\s*\d{1,2}:\d{2})?)(?![\d:])/gi, m = n.match(re);
-  if (!m || m.length > 1) return n;
-  var time = '', rest = n.replace(re, function (all, pre, x) { time = x; return pre; }).replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').replace(/^[\s,;.–—-]+|[\s,;–—-]+$/g, '');
-  return time + (rest ? ' ' + rest : '');
+// «ДартсХаб 10:00-16:00 (дронобій)» → its time, the task and a remark about that one person.
+// A note with several separate times has no single time to put first and stays as written.
+function noteParts(n) {
+  var re = /(^|[\s,;(])((?:з\s+)?\d{1,2}:\d{2}(?:\s*(?:[-–—]|до|по)\s*\d{1,2}:\d{2})?)(?![\d:])/gi, m = n.match(re), time = '';
+  if (m && m.length === 1) n = n.replace(re, function (all, pre, x) { time = x; return pre; }).replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').replace(/^[\s,;.–—-]+|[\s,;–—-]+$/g, '');
+  var r = /^(.*?)\s*\(([^()]*)\)$/.exec(n);
+  return { time: time, n: r ? r[1] : n, own: r ? r[2] : '' };
 }
-// Plain text of one day's schedule for the WhatsApp group: locations with names, then recovery. The absent are left out on purpose.
+// How the copied text writes these locations; matched by name like NOT_CLASS.
+// shortcut: the shift hours of «Оперативні чергові» are fixed here, a time in the note replaces them; a column in the «Локації» sheet if they start to vary
+var COPY_AS = { 'черговий офіцер': { name: 'ЧО', sep: ': ' }, 'оперативні чергові': { name: 'ОЧ', time: '07:00-19:00' }, 'побічні задачі': { side: true } };
+// Plain text of one day for the WhatsApp group, as the commander writes it by hand: «10:00 Стрільби (нарізний) - Ганц, Шалом».
+// Side tasks go by their own name, earliest first; «;» in a note parts two tasks of one person. No recovery and no absent, on purpose.
 function dayText(D) {
-  var c = ctx(), dd = postsOn(D), name = function (id) { return (c.pb[id] || {}).name; };
-  // people doing the same share one note
-  var groups = function (L) {
-    var gs = [], at = {};
-    dd.byLoc[L].forEach(function (id) {
-      var n = (dd.note[L + '|' + id] || '').trim(), k = '|' + n.toLowerCase();
-      if (!at[k]) gs.push(at[k] = { n: n, who: [] });
-      at[k].who.push(name(id));
+  var c = ctx(), dd = postsOn(D);
+  var lines = function (l) {
+    var as = COPY_AS[l.name.trim().toLowerCase()] || {}, gs = [], at = {};
+    dd.byLoc[l.id].forEach(function (id) {
+      var n = (dd.note[l.id + '|' + id] || '').trim(), tasks = as.side ? n.split(';').map(function (x) { return x.trim(); }).filter(Boolean) : [n];
+      (tasks.length ? tasks : ['']).forEach(function (x) {
+        var t = noteParts(x), k = (t.time + '|' + t.n).toLowerCase();
+        if (!at[k]) gs.push(at[k] = { time: t.time || as.time || '', n: t.n, who: [] });
+        at[k].who.push({ name: (c.pb[id] || {}).name, own: t.own });
+      });
     });
-    return gs;
+    var mins = function (g) { var m = /(\d+):(\d+)/.exec(g.time); return m ? m[1] * 60 + +m[2] : 1e4; };
+    if (as.side) gs.sort(function (a, b) { return mins(a) - mins(b); });
+    return gs.map(function (g) {
+      // the same remark for everyone belongs to the task, not to each name
+      var own = g.who[0].own, all = own && g.who.length > 1 && g.who.every(function (w) { return w.own.toLowerCase() === own.toLowerCase(); });
+      var n = all ? [g.n, own].filter(Boolean).join(', ') : g.n;
+      return (g.time ? g.time + ' ' : '') + (as.side && g.n ? g.n + (all ? ' (' + own + ')' : '') : (as.name || l.name) + (n ? ' (' + n + ')' : '')) + (as.sep || ' - ') +
+        g.who.map(function (w) { return w.name + (w.own && !all ? ' (' + w.own + ')' : ''); }).join(', ');
+    }).join('\n');
   };
-  // what they do comes first, a line for each: «10:00-16:00 ДартсХаб (Побічні задачі) — Джевік»; with nothing written, «Космос — Куш»
-  var line = function (l) {
-    return groups(l.id).map(function (g) { return (g.n ? timeFirst(g.n) + ' (' + l.name + ')' : l.name) + ' — ' + g.who.join(', '); }).join('\n');
-  };
-  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(line);
-  var rec = absOn(D, c).filter(function (a) { return a.t === REC; });
-  return ['Розклад на ' + lg(D) + ' (' + wdOf(D).toLowerCase() + ')', ''].concat(posts.length ? posts : ['Нікого не поставлено'],
-    rec.length ? ['', 'Відновлення — ' + rec.map(function (a) { return name(a.personId); }).join(', ')] : []).join('\n');
+  var posts = c.locs.filter(function (l) { return (dd.byLoc[l.id] || []).length; }).map(lines);
+  return ['Графік на ' + D.slice(8, 10) + '.' + D.slice(5, 7) + '.' + D.slice(0, 4), ''].concat(posts.length ? posts : ['Нікого не поставлено']).join('\n');
 }
 // execCommand: for pages without the async clipboard (plain http, older browsers)
 function copyOld(t) {
