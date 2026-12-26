@@ -570,6 +570,8 @@ body:not(.kb) .wc:focus-visible{outline:none} /* focus put back after a dialog: 
 .frb{min-height:32px;padding:0 10px;border:1px dashed rgba(255,255,255,.2);border-radius:var(--ri);background:none;color:rgba(245,245,244,.82);font:500 12px inherit;font-family:inherit;cursor:pointer}
 .frb:active{transform:scale(.97)}.frb:disabled{opacity:.4}
 .dnone{padding:12px 16px;margin:0}
+.wsk .cpi{margin:0 11px 0 auto} /* above the «+» buttons of the list */
+@media (max-width:345px){.wsk .seg button{padding-left:6px;padding-right:6px}} /* keeps the icon on the filter's row */
 .wl .tr .n{text-align:right}
 .fbm{display:grid;gap:8px;margin-top:12px}.fbm .btn{justify-content:flex-start;min-height:52px;font-size:15px}
 /* week table: empty cells recede, callsigns and location names the same size */
@@ -1540,7 +1542,8 @@ function vSched(c) {
   }).join('');
   var html = dayKpis(c, D) + '<section class="cd wl" aria-labelledby="tb-t"><div class="tb-h">' +
     '<h2 id="tb-t" class="vh">' + span(w.from, w.to, '–') + '</h2>' + weekNav(D) + '</div>' +
-    '<div class="wsk">' + strip(D, t) + '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) + search('d-q', 'q', S.q) + '</div></div>' + secs + '</section>';
+    '<div class="wsk">' + strip(D, t) + '<div class="tbar">' + seg('Взвод', FILTERS, 'wf', pf) +
+    '<button class="cpi" data-act="copyDay" data-arg="" title="Копіювати розклад" aria-label="' + esc('Копіювати розклад на ' + lg(D)) + '"' + (inRange(D) ? '' : ' disabled') + '>' + I_COPY + '</button>' + search('d-q', 'q', S.q) + '</div></div>' + secs + '</section>';
   return ['Розклад', html];
 }
 
