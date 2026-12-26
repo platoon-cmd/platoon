@@ -180,7 +180,7 @@ button{font:inherit;color:inherit}
 .nth{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding-left:4px;font-size:13px;line-height:1.35}
 .nts{display:grid;gap:16px;align-content:start}
 .nt{display:grid;gap:6px;font-size:14px;font-weight:500}.nt>span{display:flex;align-items:center;gap:8px}
-.wnn .wnt,.chip.wnn{text-decoration:underline dotted rgba(245,245,244,.45);text-underline-offset:3px}
+.wnn .wnt,.chip.wnn .cb{text-decoration:underline dotted rgba(245,245,244,.45);text-underline-offset:3px}
 /* site build: sign-in card; «Вийти» is hidden on the sign-in screen with the export button */
 .lgn{max-width:420px;padding:4px 16px 16px}.whr{display:flex;gap:8px}.whr .fi{flex:1;width:auto}.lgn .err{margin-top:10px}
 
@@ -236,7 +236,10 @@ button{font:inherit;color:inherit}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
 .fi.dt{width:170px;color-scheme:dark}
 .cb{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0;border:0;border-radius:var(--ri);background:transparent;color:inherit;font:inherit;cursor:pointer}
-.cb:hover{text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.cb:hover{text-decoration:underline;text-underline-offset:3px}}
+.chip .cb{position:relative}.chip .cb::before{content:'';position:absolute;inset:-5px 0 -5px -3px} /* the whole chip is the target */
+.whl{margin:0;display:grid}.whl>div{padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}.whl>div:first-child{border-top:0;padding-top:4px}
+.whl dt{font-size:13px;color:rgba(245,245,244,.72)}.whl dd{margin:4px 0 0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.whl dd.no{color:rgba(245,245,244,.62)}
 .until{font:500 12px 'Onest',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(245,245,244,.72)}
 .cxb.cf{width:auto;padding:0 9px;border-radius:var(--ri);font-size:12px;color:#F28B82}
 @media (max-width:760px){.hd h1{font-size:22px}}
@@ -1291,8 +1294,8 @@ function render() {
   ct.className = 'ct' + (vk !== lastView ? ' in' : '');
   ct.innerHTML = v[1];
   lastView = vk;
-  var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : S.fab ? 'f' : '') : '';
-  document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson, f: vAdd })[dk](ctx(), dk === lastDlg) : '';
+  var dk = S.data ? (S.assign ? 'a' : S.sheet ? 's' : S.rm ? 'r' : S.pe ? 'p' : S.fab ? (S.fab.id ? 'w' : 'f') : '') : '';
+  document.getElementById('dlg').innerHTML = dk ? ({ a: vAssign, s: vSheet, r: vRemove, p: vPerson, f: vAdd, w: vWho })[dk](ctx(), dk === lastDlg) : '';
   [].forEach.call(document.querySelectorAll('.plist,.tw'), function (e, i) { if (keep[i]) { e.scrollTop = keep[i][0]; e.scrollLeft = keep[i][1]; } });
   focusKey(fk, sel);
   lastDlg = dk; lastDay = S.day;
@@ -1497,7 +1500,7 @@ function vSched(c) {
   var mine = function (id) { return !pf || (c.pb[id] || {}).p === pf; }; // «1/2/3 взвод»: only that platoon's names
   var secs = [D].map(function (d) { // only the day picked in the strip, not the whole week
     var dd = postsOn(d), ok = inRange(d), kind = d === t ? 'сьогодні' : d > t ? 'план' : 'минуле';
-    var chip = function (p, x, label) { var nt = dd.note[x + '|' + p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '>' + bd(p) + esc(p.name) + cake(p, d) + '<button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
+    var chip = function (p, x, label) { var nt = dd.note[x + '|' + p.id]; return '<span class="chip pc k' + esc(p.p) + (nt ? ' wnn' : '') + '"' + (nt ? ' title="' + esc(p.name + ': ' + nt) + '"' : '') + '><button class="cb" data-act="who" data-arg="' + esc(x + '|' + p.id + '|' + d) + '" aria-haspopup="dialog">' + bd(p) + esc(p.name) + cake(p, d) + '</button><button class="cxb" aria-label="' + esc('Прибрати ' + p.name + ' з ' + label + ', ' + lg(d)) + '" data-act="rmChip" data-arg="' + esc(x + '|' + p.id + '|' + d) + '">×</button></span>'; };
     var add = function (x, label) { return '<button class="btn sq" aria-label="' + esc('Додати людей: ' + label + ', ' + lg(d)) + '" data-act="cell" data-arg="' + esc(x + '|' + d) + '"' + (ok ? '' : ' disabled') + '>' + I_PLUS + '</button>'; };
     var free = [], rows = act.map(function (l) {
       var all = dd.byLoc[l.id] || [], ppl = all.filter(function (id) { return has(c.pb[id].name, q) && mine(id); });
@@ -1670,7 +1673,7 @@ function dlgHead(id, title, still, sub) {
 function dlgActs(act, label) { return '<div class="acts"><button class="btn" data-act="close" data-arg="">Скасувати</button>' + busyBtn(act, label) + '</div></div></div>'; }
 // The dialog's second tab: a full-width field for each person picked on the first one.
 function vNotes(A, c) {
-  return '<div class="nth"><span class="fln">Необовʼязково. Видно при наведенні, у копії та в Excel.</span>' +
+  return '<div class="nth"><span class="fln">Необовʼязково. Видно при ' + (narrow() ? 'натисканні на людину' : 'наведенні') + ', у копії та в Excel.</span>' +
     (A.sel.length > 1 ? '<button class="lnk" data-act="asnFill" data-arg="">Решті так само</button>' : '') + '</div>' +
     '<div class="plist nts">' + A.sel.map(function (id) {
       return '<label class="nt"><span>' + bd(c.pb[id]) + esc(c.pb[id].name) + '</span><input id="asn-' + esc(id) + '" class="fi" maxlength="' + NOTE_MAX + '" placeholder="чим займається" value="' + esc(A.notes[id] || '') + '" data-in="asn" data-arg="' + esc(id) + '" autocomplete="off" enterkeyhint="done"></label>';
@@ -1707,6 +1710,15 @@ function vAdd(c, still) {
   return dlgHead('fb-t', 'Додати · ' + lg(d), still) + '<div class="fbm">' + TYPES.filter(function (TT) { return TT !== REC; }).map(function (TT) { // «Відновлення» is booked from its own row
     return '<button class="btn" data-act="addOn" data-arg="' + esc(TT + '|' + d) + '">' + TT + '</button>';
   }).join('') + '</div></div></div>';
+}
+// A name pressed in the phone schedule: where the person is that day and what they do there (a phone has no hover).
+function vWho(c, still) {
+  var F = S.fab, p = c.pb[F.id], on = placeOn(F.day)[F.id] || [], nt = postsOn(F.day).note;
+  return dlgHead('wh-t', p.name, still, wdOf(F.day) + ', ' + lg(F.day)) + '<dl class="whl">' + (on.length ? on.map(function (L) {
+    var n = nt[L + '|' + F.id];
+    return '<div><dt>' + esc(L === REC ? REC : c.lb[L].name) + '</dt>' + (n ? '<dd>' + esc(n) + '</dd>' : noteLoc(L) ? '<dd class="no">Не вказано, чим займається</dd>' : '') + '</div>';
+  }).join('') : '<div><dd class="no">Цього дня вже ніде не стоїть</dd></div>') + '</dl>' +
+    (on.indexOf(F.locId) >= 0 && noteLoc(F.locId) ? '<div class="acts"><button class="btn pri" data-act="whoEdit" data-arg="">' + (nt[F.locId + '|' + F.id] ? 'Змінити' : 'Вписати') + (on.length > 1 ? ' для «' + esc(c.lb[F.locId].name) + '»' : ', що робить') + '</button></div>' : '') + '</div></div>';
 }
 function sheetSum(SH) {
   return !SH.from ? '' : SH.open ? 'З ' + lg(SH.from) + ', дата повернення невідома. Людина буде ' + ABS_PLACE[SH.t] + ' щодня, доки ви не видалите запис.' :
@@ -1854,6 +1866,14 @@ var ACT = {
   peN: function (v) { S.pe.name = v; S.pe.err = ''; document.getElementById('pe-err').textContent = ''; }, peP: function (a, el) { S.pe.p = el.value; },
   today: function () { setDay(today()); }, setDay: setDay,
   pickDay: function (v) { S.day = v; render(); }, // a day heading in the phone list: its cards, without scrolling
+  who: function (k, el) { var x = k.split('|'); openDlg({ fab: { locId: x[0], id: x[1], day: x[2] } }, '.dlg .dh .btn', el); },
+  // the same dialog as the location's «+», opened on this person's own field; closing it returns to the pressed name
+  whoEdit: function () {
+    var F = S.fab, back = retFocus;
+    ACT.openAssign(F.locId);
+    if (!S.assign) return;
+    retFocus = back; S.assign.tab = 'n'; render(); focusKey('#asn-' + F.id);
+  },
   addMenu: function (d, el) { openDlg({ fab: { day: d || S.day } }, '.fbm .btn', el); },
   prevW: function () { goWeek(-7); }, nextW: function () { goWeek(7); },
   cell: function (k, el) { var i = k.indexOf('|'); S.day = k.slice(i + 1); ACT.openAssign(k.slice(0, i), el); }, prev: function () { setDay(addDays(S.day, -1)); }, next: function () { setDay(addDays(S.day, 1)); },
