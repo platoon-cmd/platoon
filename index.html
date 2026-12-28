@@ -381,6 +381,7 @@ i.sk{display:block;max-width:100%;border-radius:var(--ri);background:rgba(255,25
   .dpk svg{display:none}
   .tb-c .btn.sq{flex:none}
 }
+.kn small{margin-left:8px;font:600 15px/1 'Onest',system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
 @media (max-width:350px){.wnv>.btn:last-child{padding:0 2px;font-size:12px}.dpk .dv{padding:0;font-size:13px}}
 .cake{font-size:14px;line-height:1;margin-left:-2px}
 /* birthdays: reminder strip above the schedule KPIs, short date field in the add form */
@@ -1340,7 +1341,7 @@ var KI = {
 // One-line cards (icon, number, label and note side by side) on every tab.
 function kpis(list, cls) {
   return '<div class="kp sm' + (cls ? ' ' + cls : '') + '" style="--n:' + list.length + '">' + list.map(function (k) {
-    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || TABS[1].d, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
+    return '<div class="cd kc"><span class="ki">' + svg(KI[k[0]] || TABS[1].d, 18) + '</span><span class="kl">' + esc(k[0]) + '</span><span class="' + k[1] + '">' + esc(k[2]) + (k[4] ? '<small>' + esc(k[4]) + '</small>' : '') + '</span><span class="ks" title="' + esc(k[3]) + '">' + esc(k[3]) + '</span></div>';
   }).join('') + '</div>';
 }
 function seg(label, items, act, cur) {
@@ -1611,8 +1612,10 @@ function diffCard(f) {
   var x = prevDiff(), b = x.was[f], d = x.now[f] - b;
   if (!inRange(x.from)) return ['Різниця з ' + x.b[2] + ' ' + x.w[2], 'kn', '…', 'завантаження…'];
   return [d > 0 ? 'Більше занять' : d < 0 ? 'Менше занять' : 'Занять стільки ж', 'kn' + (d > 0 ? ' up' : d < 0 ? ' down' : ''),
-    (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'за ' + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + ' було\u00a0' + b];
+    (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'за ' + (x.from === x.to ? lg(x.from) : span(x.from, x.to, '–')) + ' було\u00a0' + b, pct(d, b)];
 }
+// '+15%' of what was; nothing when there is no change or nothing to compare with
+function pct(d, b) { return d && b ? (d > 0 ? '+' : '−') + Math.max(1, Math.round(Math.abs(d) / b * 100)) + '%' : ''; }
 var DUTY = [['ЧО', 'Черговий офіцер'], ['ОЧ', 'Оперативні чергові']];
 // days with someone on that duty: of one platoon, or of any for p = 0
 function dutyDays(x, k, p) { var d = x.duty[k]; return Object.keys(p ? d[p] : Object.assign({}, d[1], d[2], d[3])).length; }
