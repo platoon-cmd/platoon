@@ -719,24 +719,26 @@ html{scrollbar-gutter:stable}
 @media (max-width:350px){.sb .lo,.sb .lo:hover,.sb .lo:active{width:44px;padding:0;justify-content:center}.sb .lo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* vacations: the year as one row per person; phones get a list by month */
 .vyn{display:flex;align-items:center;gap:8px}.vyn h2{min-width:64px;margin:0;text-align:center;font:500 20px 'Unbounded','Onest',sans-serif;font-variant-numeric:tabular-nums}
-.vyg{padding:0 20px 12px}
-.vyr{display:grid;grid-template-columns:136px minmax(0,1fr) 44px;gap:0 12px;align-items:center;min-height:40px;border-top:1px solid var(--line)}
+.vyg{padding:0 0 12px}
+.vyr{display:grid;grid-template-columns:136px minmax(0,1fr) 44px;gap:0 12px;align-items:center;min-height:40px;padding:0 20px;border-top:1px solid var(--line)}
 .vyr.h{min-height:32px;border-top:0;font-size:12px;color:rgba(var(--tx),.62)}.vyr.s{min-height:56px}.vyr .mut{font-size:12px}
 .vyr .n{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}.vyr.h .n{font-weight:400}
 .vyh{display:flex}.vyh span{min-width:0;text-align:center}
 .vys{display:flex;align-items:flex-end;gap:1px;height:40px}.vys i{min-width:0;border-radius:2px 2px 0 0;background:var(--ac);opacity:.6}.vys i.z{background:rgba(var(--hi),.2)}.vys i.hot{background:var(--rd);opacity:1}
-.vyp{padding:12px 0 6px;border-top:1px solid var(--line);font-size:12px;color:rgba(var(--tx),.62)}
+.vyp{padding:12px 20px 6px;border-top:1px solid var(--line);font-size:12px;color:rgba(var(--tx),.62)}
 .vyb{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:0;border:0;background:none;font-size:14px;text-align:left;cursor:pointer}.vyb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vyt{position:relative;align-self:stretch;display:flex;align-items:center;background:var(--ml)}.vyt .mut{padding:0 8px;background:var(--bg)}
 .vyv{position:absolute;top:8px;bottom:8px;min-width:5px;padding:0;overflow:hidden;border:0;border-radius:var(--ri);background:var(--ac);color:var(--ac-ink);font-size:12px;font-weight:500;cursor:pointer}
-.vyv.op{border-radius:var(--ri) 0 0 var(--ri)}.vyv.hot{background:var(--rd)}.lt .vyv.hot{color:#FFF}
+.vyv.hot{background:var(--rd)}.lt .vyv.hot{color:#FFF}
 .vyv:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-@media (hover:hover){.vyb:hover span:last-child{color:var(--gt)}.vyv:hover{filter:brightness(1.12)}}
+@media (hover:hover){.vyr:not(.h,.s):hover{background:rgba(var(--hi),.05)}.vyr:hover .vyt .mut{background:none}.vyb:hover span:last-child{color:var(--gt)}.vyv:hover{filter:brightness(1.12)}}
 .vyf{display:flex;flex-wrap:wrap;gap:4px 20px}.vyf i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--rd)}
 .vym{padding:12px 16px;border-top:1px solid var(--line)}.vym h3{display:flex;justify-content:space-between;margin:0;font-size:15px;font-weight:600}.vym h3 span{font-weight:400;color:rgba(var(--tx),.62)}.vym.e h3{font-weight:400;color:rgba(var(--tx),.62)}
 .vyl{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;font-size:14px;text-align:left}.vyl i{flex:none;width:4px;height:20px;border-radius:2px;background:var(--ac)}.vyl.hot i{background:var(--rd)}
 .vyl>span:not(.bd){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vyl em{font-style:normal;color:rgba(var(--tx),.72);font-variant-numeric:tabular-nums}
 .vyc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dates.dx{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:end;margin-top:12px}.dx .fl{margin-top:0}.adp{margin-top:12px}#ab-has{margin:12px 4px 0}
+@media (max-width:420px){.dates.dx{grid-template-columns:minmax(0,1fr) 44px}.dx>div{grid-column:1}.dx>.btn{grid-column:2;grid-row:1}}
 </style>
 </head>
 <body>
@@ -826,6 +828,37 @@ function validateAbsence(a, absences, peopleById) {
     }
   }
   return '';
+}
+
+// The vacation plan is a list of its own: { id, personId, from, to }. It only shows when vacations are due; the schedule,
+// presence and statistics know nothing of it, and a trip or any other absence does not get in its way.
+var PLAN_MAX = 3; // vacations a year for one person, by the year they start in
+function plansIn(plans, personId, year) {
+  return plans.filter(function (a) { return a.personId === personId && a.from.slice(0, 4) === year; }).sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+}
+function validatePlan(a, plans, peopleById) {
+  if (!a.personId) return 'Оберіть людину.';
+  if (!a.from) return 'Вкажіть дату початку.';
+  if (!a.to) return 'Вкажіть дату закінчення.';
+  if (a.to < a.from) return 'Дата «по» раніше за дату «з».';
+  if (a.to > addDays(a.from, ABS_MAX_DAYS)) return 'Відпустка довша за рік: перевірте дати.';
+  var name = peopleById[a.personId].name, y = a.from.slice(0, 4);
+  for (var i = 0; i < plans.length; i++) {
+    var c = plans[i];
+    if (c.id !== a.id && c.personId === a.personId && overlaps(c, a)) return name + ' уже має відпустку ' + absRange(c) + '. Змініть дати.';
+  }
+  if (plansIn(plans, a.personId, y).filter(function (x) { return x.id !== a.id; }).length >= PLAN_MAX) return name + ' уже має ' + PLAN_MAX + ' відпустки у ' + y + ' році, більше не можна.';
+  return '';
+}
+// Several at once, all or none. Returns the new list; throws the message, saying which one it is about.
+function applyPlans(plans, recs, peopleById) {
+  recs.forEach(function (r, i) {
+    var msg = validatePlan(r, plans, peopleById);
+    if (msg) throw new Error((recs.length > 1 && r.personId ? (i + 1) + '-а відпустка: ' : '') + msg);
+    var id = r.id !== null ? r.id : plans.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1;
+    plans = plans.filter(function (x) { return x.id !== id; }).concat([{ id: id, personId: r.personId, from: r.from, to: r.to }]);
+  });
+  return plans;
 }
 
 // A schedule edit arrives as {before, ids}: the list the commander saw and the one they saved. Applying only that
@@ -1768,17 +1801,16 @@ function vRoster(c) {
 }
 
 // ---- vacations: the whole year ----
-// The same «Відпустка» records the schedule shows, so one entered here is there too and the other way round.
-var VAC = 'Відпустка', VAC_HOT = 3; // this many people away at once turn red
+// Its own list (S.data.plans, see validatePlan in Rules.js): the schedule and its «Відпустка» records are not touched and not shown.
+var VAC_HOT = 3; // this many people away at once turn red
 function vacYear() { return S.vy || +today().slice(0, 4); }
 // One year: v = each vacation cut to it (i, j: first and last day of the year, n: its days, hot: too many at once), cnt = people away on each day.
-// A record without a return date runs to the end of the year, as in the schedule, but its days are not counted.
 function vacOf(c, y) {
   var a0 = y + '-01-01', z0 = y + '-12-31', len = dayDiff(a0, z0) + 1, cnt = [], v, k;
   for (k = 0; k < len; k++) cnt.push(0);
-  v = S.data.absences.filter(function (a) { return a.t === VAC && (c.pb[a.personId] || {}).active && a.from <= z0 && (a.to || z0) >= a0; }).sort(bySort).map(function (a) {
-    var from = a.from < a0 ? a0 : a.from, to = !a.to || a.to > z0 ? z0 : a.to, o = { a: a, p: c.pb[a.personId], from: from, to: to, i: dayDiff(a0, from), j: dayDiff(a0, to) };
-    o.n = a.to ? o.j - o.i + 1 : 0;
+  v = (S.data.plans || []).filter(function (a) { return (c.pb[a.personId] || {}).active && a.from <= z0 && a.to >= a0; }).sort(bySort).map(function (a) {
+    var from = a.from < a0 ? a0 : a.from, to = a.to > z0 ? z0 : a.to, o = { a: a, p: c.pb[a.personId], from: from, to: to, i: dayDiff(a0, from), j: dayDiff(a0, to) };
+    o.n = o.j - o.i + 1;
     for (k = o.i; k <= o.j; k++) cnt[k]++;
     return o;
   });
@@ -1786,7 +1818,7 @@ function vacOf(c, y) {
   return { v: v, cnt: cnt, len: len, a0: a0, z0: z0 };
 }
 function vacText(o) {
-  return o.p.name + ': ' + (o.a.to ? span(o.a.from, o.a.to, '–') + ', ' + dn(dayDiff(o.a.from, o.a.to) + 1) : 'з ' + lg(o.a.from) + ', без дати повернення') + (o.hot ? '. Одночасно у відпустці до ' + o.max : '');
+  return o.p.name + ': ' + span(o.a.from, o.a.to, '–') + ', ' + dn(dayDiff(o.a.from, o.a.to) + 1) + (o.hot ? '. Одночасно у відпустці до ' + o.max : '');
 }
 function vVac(c) {
   var y = vacYear(), Y = vacOf(c, y), f = S.vf, t = today(), now = +t.slice(0, 4);
@@ -1797,11 +1829,12 @@ function vVac(c) {
   var html = '<section class="cd vy" aria-labelledby="vy-t"><div class="tb-h"><div class="vyn"><button class="btn sq" aria-label="Попередній рік" data-act="vacYr" data-arg="-1">' + I_PREV + '</button><h2 id="vy-t" aria-live="polite">' + y + '</h2>' +
     '<button class="btn sq" aria-label="Наступний рік" data-act="vacYr" data-arg="1">' + I_NEXT + '</button></div><button class="btn" data-act="addVac" data-arg="">Додати відпустку</button></div>' +
     '<div class="tbar">' + seg('Взвод', FILTERS, 'vf', f) + '</div>';
+  if (!S.data.plans) html += '<p class="none dnone" role="status">Щоб план зберігався, оновіть скрипт в Apps Script.</p>'; // the page is newer than the server
   if (narrow()) {
     html += MN.map(function (m, k) {
       var r = monthRange(y + '-' + (k < 9 ? '0' : '') + (k + 1) + '-01'), here = Y.v.filter(function (o) { return (!f || o.p.p === f) && o.from <= r.to && o.to >= r.from; });
       return '<div class="vym' + (here.length ? '' : ' e') + '"><h3>' + m.charAt(0).toUpperCase() + m.slice(1) + '<span>' + (here.length || 'нікого') + '</span></h3>' + here.map(function (o) {
-        return '<button class="vyl' + (o.hot ? ' hot' : '') + '" data-act="editAbs" data-arg="' + esc(o.a.id) + '" aria-label="' + esc(vacText(o)) + '"><i></i>' + bd(o.p) + '<span>' + esc(o.p.name) + '</span><em>' + (o.a.to ? shortDate(o.a.from) + ' – ' + shortDate(o.a.to) : 'з ' + shortDate(o.a.from)) + '</em></button>';
+        return '<button class="vyl' + (o.hot ? ' hot' : '') + '" data-act="editPlan" data-arg="' + esc(o.a.id) + '" aria-label="' + esc(vacText(o)) + '"><i></i>' + bd(o.p) + '<span>' + esc(o.p.name) + '</span><em>' + shortDate(o.a.from) + ' – ' + shortDate(o.a.to) + '</em></button>';
       }).join('') + '</div>';
     }).join('') + (none.length ? '<div class="vym"><h3>Без відпустки<span>' + none.length + '</span></h3><div class="vyc">' + none.map(function (x) { return name(x, 'btn'); }).join('') + '</div></div>' : '');
   } else {
@@ -1818,7 +1851,7 @@ function vVac(c) {
       team.map(function (x, i) {
         var mine = of(x), sum = mine.reduce(function (s, o) { return s + o.n; }, 0);
         return (i && team[i - 1].p === x.p ? '' : '<div class="vyp">' + x.p + ' взвод</div>') + '<div class="vyr">' + name(x, 'vyb') + '<div class="vyt">' + (mine.map(function (o) {
-          return '<button class="vyv' + (o.hot ? ' hot' : '') + (o.a.to ? '' : ' op') + '" style="left:' + pc(o.i) + ';width:' + pc(o.j - o.i + 1) + '" data-act="editAbs" data-arg="' + esc(o.a.id) + '" title="' + esc(vacText(o)) + '" aria-label="' + esc(vacText(o)) + '">' + (o.n >= 8 ? o.n : '') + '</button>';
+          return '<button class="vyv' + (o.hot ? ' hot' : '') + '" style="left:' + pc(o.i) + ';width:' + pc(o.j - o.i + 1) + '" data-act="editPlan" data-arg="' + esc(o.a.id) + '" title="' + esc(vacText(o)) + '" aria-label="' + esc(vacText(o)) + '">' + (o.n >= 8 ? o.n : '') + '</button>';
         }).join('') || '<span class="mut">не заплановано</span>') + '</div><span class="n">' + (sum || '–') + '</span></div>';
       }).join('') + '</div>';
   }
@@ -1890,20 +1923,59 @@ function patchSheet() {
   var g = function (id) { return document.getElementById(id); }, to = g('ab-to');
   S.sheet.err.dates = '';
   g('ab-err').textContent = '';
+  if (S.sheet.plan) {
+    g('ab-sum').textContent = planSum(S.sheet); g('ab-has').textContent = planHas(S.sheet);
+    planPers(S.sheet).forEach(function (p, i) { var el = g('ab-to' + (i || '')); if (el && el.setAttribute) el.setAttribute('min', p.from); });
+    return;
+  }
   g('ab-sum').textContent = sheetSum(S.sheet);
   if (to && to.setAttribute) to.setAttribute('min', S.sheet.from);
 }
+// The dialog's people, one to pick; note: text after a name, by id; those with one are dimmed.
+function whoList(c, SH, note) {
+  return '<p class="fl" id="ab-wl">Хто</p><div class="plist" role="radiogroup" aria-labelledby="ab-wl">' + [1, 2, 3].map(function (pl) {
+    var items = c.R[pl].slice().sort(function (x, y) { return x.name.localeCompare(y.name, 'uk'); }).map(function (x) {
+      var on = SH.personId === x.id, off = !on && note[x.id];
+      return '<label class="pk' + (on ? ' on' : '') + (off ? ' dim' : '') + '"><input type="radio" name="ab-who" class="vh" data-act="pickWho" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' + bd(x) + esc(x.name) + (note[x.id] ? '<span class="pn2">' + esc(note[x.id]) + '</span>' : '') + '</label>';
+    });
+    return items.length ? '<p class="pg">' + pl + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
+  }).join('') + '</div>';
+}
+// ---- vacation plan dialog: one person, up to PLAN_MAX vacations at once. It is S.sheet with plan: true; more = those after the first ----
+function planPers(SH) { return [SH].concat(SH.more); }
+function planSum(SH) {
+  var ok = planPers(SH).filter(function (p) { return p.from && p.to && p.to >= p.from; });
+  return !ok.length ? '' : ok.map(function (p) { return span(p.from, p.to, '–'); }).join(', ') + ' · ' + (ok.length > 1 ? 'разом ' : '') + dn(ok.reduce(function (s, p) { return s + dayDiff(p.from, p.to) + 1; }, 0));
+}
+function planHas(SH) {
+  if (SH.id !== null || !SH.personId || !SH.from) return '';
+  var y = SH.from.slice(0, 4), l = plansIn(S.data.plans || [], SH.personId, y);
+  return l.length ? 'У ' + y + ' році вже заплановано ' + l.length + ' з ' + PLAN_MAX + ': ' + l.map(function (a) { return span(a.from, a.to, '–'); }).join(', ') + '.' : '';
+}
+function vPlan(c, still) {
+  var SH = S.sheet, isNew = SH.id === null, p = c.pb[SH.personId], n = SH.more.length + 1;
+  var rows = planPers(SH).map(function (x, i) {
+    var k = i || '', first = !i;
+    return '<div class="dates' + (first ? '' : ' dx') + '"><div><label class="fl" for="ab-from' + k + '" style="margin-top:0">' + (first ? 'З' : (i + 1) + '-а відпустка, з') + '</label><input id="ab-from' + k + '" type="date" class="fi" value="' + esc(x.from) + '" data-act="from" data-arg="' + k + '"></div>' +
+      '<div><label class="fl" for="ab-to' + k + '" style="margin-top:0">По, включно</label><input id="ab-to' + k + '" type="date" class="fi" value="' + esc(x.to) + '" min="' + esc(x.from) + '" data-act="to" data-arg="' + k + '"></div>' +
+      (first ? '' : '<button class="btn sq" data-act="rmPer" data-arg="' + k + '" aria-label="Прибрати ' + (i + 1) + '-у відпустку">' + I_X + '</button>') + '</div>';
+  }).join('');
+  return dlgHead('sh-t', isNew ? 'Запланувати відпустку' : 'Змінити відпустку', still) +
+    '<p class="lead">Це лише план: на розклад і наявність він не впливає. До ' + PLAN_MAX + ' відпусток на рік.</p>' +
+    (isNew ? whoList(c, SH, {}) : '<p class="fl">Хто</p><div class="who">' + bd(p) + esc(p.name) + '</div>') +
+    '<p class="err" role="alert">' + esc(SH.err.who || '') + '</p>' + rows +
+    (isNew && n < PLAN_MAX ? '<button class="btn adp" data-act="addPer" data-arg="">Додати ще одну відпустку</button>' : '') +
+    '<p id="ab-has" class="lead" aria-live="polite">' + esc(planHas(SH)) + '</p>' +
+    '<p id="ab-err" class="err" role="alert">' + esc(SH.err.dates || '') + '</p><p id="ab-sum" class="sum" aria-live="polite">' + esc(planSum(SH)) + '</p>' +
+    (isNew ? '' : '<button class="btn del" data-act="delPlan" data-arg="' + esc(SH.id) + '"' + (S.busy ? ' disabled' : '') + '>Видалити відпустку</button>') +
+    dlgActs('savePlan', !isNew ? 'Зберегти зміни' : n > 1 ? 'Зберегти ' + pl(n, 'відпустку', 'відпустки', 'відпусток') : 'Зберегти відпустку');
+}
 function vSheet(c, still) {
+  if (S.sheet.plan) return vPlan(c, still);
   var SH = S.sheet, er = SH.err || {}, p = c.pb[SH.personId];
   var away = {}; // already absent on the start date: dimmed like in the schedule, still pickable for other dates
   if (SH.id === null) absOn(SH.from || S.day, c).forEach(function (a) { away[a.personId] = a.t.toLowerCase() + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : ''); });
-  var who = SH.id === null ? '<p class="fl" id="ab-wl">Хто</p><div class="plist" role="radiogroup" aria-labelledby="ab-wl">' + [1, 2, 3].map(function (pl) {
-    var items = c.R[pl].slice().sort(function (x, y) { return x.name.localeCompare(y.name, 'uk'); }).map(function (x) {
-      var on = SH.personId === x.id, off = !on && away[x.id];
-      return '<label class="pk' + (on ? ' on' : '') + (off ? ' dim' : '') + '"><input type="radio" name="ab-who" class="vh" data-act="pickWho" data-arg="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' + bd(x) + esc(x.name) + (away[x.id] ? '<span class="pn2">' + esc(away[x.id]) + '</span>' : '') + '</label>';
-    });
-    return items.length ? '<p class="pg">' + pl + ' взвод</p><div class="pks">' + items.join('') + '</div>' : '';
-  }).join('') + '</div>' : '<p class="fl">Хто</p><div class="who">' + bd(p) + esc(p.name) + '</div>';
+  var who = SH.id === null ? whoList(c, SH, away) : '<p class="fl">Хто</p><div class="who">' + bd(p) + esc(p.name) + '</div>';
   var sum = sheetSum(SH);
   return dlgHead('sh-t', SH.id === null ? 'Додати: ' + SH.t.toLowerCase() : 'Змінити запис', still) +
     '<p class="lead">Внесіть період один раз — до дати повернення людина щодня вважається відсутньою, і в наявності її не рахують.</p>' + who +
@@ -1993,7 +2065,7 @@ function exportXls() {
     c.act.filter(function (x) { return !S.vf || x.p === S.vf; }).sort(function (a, b) { return a.p - b.p || a.name.localeCompare(b.name, 'uk'); }).forEach(function (x) {
       var mine = all.filter(function (o) { return o.p.id === x.id; });
       if (!mine.length) vr.push([x.name, x.fio || '', x.p, 'не заплановано', '', '']);
-      mine.forEach(function (o) { vr.push([x.name, x.fio || '', x.p, dots(o.a.from), o.a.to ? dots(o.a.to) : 'невідомо', o.a.to ? dayDiff(o.a.from, o.a.to) + 1 : '']); });
+      mine.forEach(function (o) { vr.push([x.name, x.fio || '', x.p, dots(o.a.from), dots(o.a.to), dayDiff(o.a.from, o.a.to) + 1]); });
     });
     name = 'vidpustky_' + vy + '.xlsx';
     xlSave(name, xlBook([{ name: 'Відпустки ' + vy, rows: vr, widths: [20, 36, 8, 16, 16, 8] }])).then(saved(name));
@@ -2137,15 +2209,45 @@ var ACT = {
   // from the button or a person's name (then they are picked already); another year starts on its 1 January
   addVac: function (id, el) {
     var y = vacYear(), t = today();
-    openDlg({ sheet: { id: null, t: VAC, personId: id, from: +t.slice(0, 4) === y ? t : y + '-01-01', to: '', open: false, err: {} } }, id ? '#ab-from' : 'input[name="ab-who"]', el);
+    openDlg({ sheet: { plan: true, id: null, personId: id, from: +t.slice(0, 4) === y ? t : y + '-01-01', to: '', more: [], err: {} } }, id ? '#ab-from' : 'input[name="ab-who"]', el);
   },
   editAbs: function (id, el) {
     var a = S.data.absences.filter(function (x) { return String(x.id) === id; })[0];
     if (a) openDlg({ sheet: { id: a.id, t: a.t, personId: a.personId, from: a.from, to: a.to || '', open: !a.to, err: {} } }, '#ab-from', el);
   },
   pickWho: function (id) { S.sheet.personId = id; S.sheet.err.who = ''; render(); },
-  from: function (a, el) { S.sheet.from = el.value; patchSheet(); },
-  to: function (a, el) { S.sheet.to = el.value; patchSheet(); },
+  from: function (k, el) { (k ? S.sheet.more[k - 1] : S.sheet).from = el.value; patchSheet(); },
+  to: function (k, el) { (k ? S.sheet.more[k - 1] : S.sheet).to = el.value; patchSheet(); },
+  // the next vacation starts, until changed, the day after the one before it
+  addPer: function () {
+    var l = planPers(S.sheet), p = l[l.length - 1];
+    if (l.length >= PLAN_MAX) return;
+    S.sheet.more.push({ from: p.to ? addDays(p.to, 1) : '', to: '' });
+    render(); focusKey('#ab-from' + l.length);
+  },
+  rmPer: function (k) { S.sheet.more.splice(k - 1, 1); S.sheet.err = {}; render(); focusKey('.adp'); },
+  editPlan: function (id, el) {
+    var a = (S.data.plans || []).filter(function (x) { return String(x.id) === id; })[0];
+    if (a) openDlg({ sheet: { plan: true, id: a.id, personId: a.personId, from: a.from, to: a.to, more: [], err: {} } }, '#ab-from', el);
+  },
+  savePlan: function () {
+    var s = S.sheet, c = ctx(), recs = planPers(s).map(function (p, i) { return { id: i ? null : s.id, personId: s.personId, from: p.from, to: p.to }; });
+    try { applyPlans(S.data.plans || [], recs, c.pb); } catch (e) { s.err = s.personId ? { dates: e.message } : { who: e.message }; render(); return; }
+    call('apiSavePlans', [recs], function () {
+      closeDlg(); flash((s.id === null ? 'Заплановано: ' : 'Збережено: ') + c.pb[s.personId].name + ', ' + pl(recs.length, 'відпустка', 'відпустки', 'відпусток'));
+    }, function (m) { s.err = { dates: m }; });
+  },
+  delPlan: function (id) {
+    var a = (S.data.plans || []).filter(function (x) { return String(x.id) === id; })[0], c = ctx(), s = S.sheet;
+    if (!a) return;
+    var who = c.pb[a.personId].name + ', ' + span(a.from, a.to, '–');
+    call('apiDeletePlan', [a.id], function () {
+      closeDlg();
+      flash('Відпустку видалено: ' + who, function () {
+        call('apiSavePlans', [[{ id: null, personId: a.personId, from: a.from, to: a.to }]], function () { flash('Відпустку повернуто: ' + who); });
+      });
+    }, function (m) { if (s) s.err = { dates: m }; });
+  },
   openEnd: function (a, el) { S.sheet.open = el.checked; S.sheet.err.dates = ''; render(); },
   saveAbs: function () {
     var s = S.sheet, c = ctx(), rec = { id: s.id, t: s.t, personId: s.personId, from: s.from, to: s.open ? null : s.to };
