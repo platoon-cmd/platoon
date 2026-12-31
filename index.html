@@ -724,7 +724,8 @@ html{scrollbar-gutter:stable}
 .vyr.h{min-height:32px;border-top:0;font-size:12px;color:rgba(var(--tx),.62)}.vyr.s{min-height:56px}.vyr .mut{font-size:12px}
 .vyr .n{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}.vyr.h .n{font-weight:400}
 .vyh{display:flex}.vyh span{min-width:0;text-align:center}
-.vys{display:flex;align-items:flex-end;gap:1px;height:40px}.vys i{min-width:0;border-radius:2px 2px 0 0;background:var(--ac);opacity:.6}.vys i.z{background:rgba(var(--hi),.2)}.vys i.hot{background:var(--rd);opacity:1}
+.vys{display:flex;height:40px}.vys i{min-width:0;display:flex;align-items:flex-end;padding-right:1px}.vys b{flex:1;border-radius:2px 2px 0 0;background:var(--ac);opacity:.6}.vys .z b{background:rgba(var(--hi),.2)}.vys .hot b{background:var(--rd);opacity:1}
+@media (hover:hover){.vys i:hover{background:rgba(var(--hi),.1)}}
 .vyp{padding:12px 20px 6px;border-top:1px solid var(--line);font-size:12px;color:rgba(var(--tx),.62)}
 .vyb{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:0;border:0;background:none;font-size:14px;text-align:left;cursor:pointer}.vyb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vyt{position:relative;align-self:stretch;display:flex;align-items:center;background:var(--ml)}.vyt .mut{padding:0 8px;background:var(--bg)}
@@ -1821,6 +1822,12 @@ function vacOf(c, y) {
 function vacText(o) {
   return o.p.name + ': ' + span(o.a.from, o.a.to, '–') + ', ' + dn(dayDiff(o.a.from, o.a.to) + 1) + (o.hot ? '. Одночасно у відпустці до ' + o.max : '');
 }
+// The hint of one bar: who is away in days i to j of the year, and until when.
+function vacWho(Y, i, j, n) {
+  var on = Y.v.filter(function (o) { return o.i <= j && o.j >= i; }), who = Object.keys(byId(on.map(function (o) { return o.p; }))).length;
+  return span(addDays(Y.a0, i), addDays(Y.a0, j), '–') + ': ' + (who ? persons(who) + (who > n ? ', одночасно до ' + n : '') : 'нікого') +
+    on.map(function (o) { return '\n' + o.p.name + ', ' + shortDate(o.a.from) + ' – ' + shortDate(o.a.to); }).join('');
+}
 function vVac(c) {
   var y = vacYear(), Y = vacOf(c, y), f = S.vf, t = today(), now = +t.slice(0, 4);
   var team = c.act.filter(function (x) { return !f || x.p === f; }).sort(function (a, b) { return a.p - b.p || a.name.localeCompare(b.name, 'uk'); });
@@ -1843,10 +1850,10 @@ function vVac(c) {
     var pc = function (k) { return (k / Y.len * 100).toFixed(3) + '%'; }, at = function (k) { return pc(dayDiff(Y.a0, y + '-' + (k < 9 ? '0' : '') + (k + 1) + '-01')); };
     var mark = function (x, w, col) { return 'transparent ' + x + ',' + col + ' ' + x + ',' + col + ' calc(' + x + ' + ' + w + 'px),transparent calc(' + x + ' + ' + w + 'px)'; };
     var lines = (y === now ? 'linear-gradient(90deg,' + mark(pc(dayDiff(Y.a0, t)), 2, 'var(--ac)') + '),' : '') + 'linear-gradient(90deg,' + MN.map(function (m, k) { return mark(at(k), 1, 'var(--line)'); }).join(',') + ')';
-    var top = Math.max.apply(null, [VAC_HOT].concat(Y.cnt)), bars = '', k, n, d;
+    var top = Math.max.apply(null, [VAC_HOT].concat(Y.cnt)), bars = '', k, n;
     for (k = 0; k < Y.len; k += 7) {
-      n = Math.max.apply(null, Y.cnt.slice(k, k + 7)); d = addDays(Y.a0, k);
-      bars += '<i class="' + (n >= VAC_HOT ? 'hot' : n ? '' : 'z') + '" style="flex:' + Math.min(7, Y.len - k) + ';height:' + (n ? Math.round(n / top * 100) + '%' : '1px') + '" title="' + span(d, addDays(Y.a0, Math.min(k + 6, Y.len - 1)), '–') + ': ' + n + '"></i>';
+      n = Math.max.apply(null, Y.cnt.slice(k, k + 7));
+      bars += '<i class="' + (n >= VAC_HOT ? 'hot' : n ? '' : 'z') + '" style="flex:' + Math.min(7, Y.len - k) + '" title="' + esc(vacWho(Y, k, Math.min(k + 6, Y.len - 1), n)) + '"><b style="height:' + (n ? Math.round(n / top * 100) + '%' : '1px') + '"></b></i>';
     }
     html += '<div class="vyg" style="--ml:' + lines + '"><div class="vyr h"><span></span><div class="vyh">' + MN.map(function (m, k) { return '<span style="flex:' + +monthRange(y + '-' + (k < 9 ? '0' : '') + (k + 1) + '-01').to.slice(8) + ' 1 0">' + m.slice(0, 3) + '</span>'; }).join('') + '</div><span class="n">Днів</span></div>' +
       '<div class="vyr s"><span class="mut">Разом, усі взводи</span><div class="vys" role="img" aria-label="Найбільше одночасно у відпустці: ' + Math.max.apply(null, Y.cnt) + '">' + bars + '</div><span></span></div>' +
