@@ -736,6 +736,7 @@ html{scrollbar-gutter:stable}
 .vym{padding:12px 16px;border-top:1px solid var(--line)}.vym h3{display:flex;justify-content:space-between;margin:0;font-size:15px;font-weight:600}.vym h3 span{font-weight:400;color:rgba(var(--tx),.62)}.vym.e h3{font-weight:400;color:rgba(var(--tx),.62)}
 .vyl{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;font-size:14px;text-align:left}.vyl i{flex:none;width:4px;height:20px;border-radius:2px;background:var(--ac)}.vyl.hot i{background:var(--rd)}
 .vyl>span:not(.bd){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vyl em{font-style:normal;color:rgba(var(--tx),.72);font-variant-numeric:tabular-nums}
+.vyl.cont>span:not(.bd),.vyl.cont em{color:rgba(var(--tx),.62)}.vyl.cont :is(i,.bd){opacity:.6}
 .vyc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .dates.dx{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;align-items:end;margin-top:12px}.dx .fl{margin-top:0}.adp{margin-top:12px}#ab-has{margin:12px 4px 0}
 @media (max-width:420px){.dates.dx{grid-template-columns:minmax(0,1fr) 44px}.dx>div{grid-column:1}.dx>.btn{grid-column:2;grid-row:1}}
@@ -1834,7 +1835,8 @@ function vVac(c) {
     html += MN.map(function (m, k) {
       var r = monthRange(y + '-' + (k < 9 ? '0' : '') + (k + 1) + '-01'), here = Y.v.filter(function (o) { return (!f || o.p.p === f) && o.from <= r.to && o.to >= r.from; });
       return '<div class="vym' + (here.length ? '' : ' e') + '"><h3>' + m.charAt(0).toUpperCase() + m.slice(1) + '<span>' + (here.length || 'нікого') + '</span></h3>' + here.map(function (o) {
-        return '<button class="vyl' + (o.hot ? ' hot' : '') + '" data-act="editPlan" data-arg="' + esc(o.a.id) + '" aria-label="' + esc(vacText(o)) + '"><i></i>' + bd(o.p) + '<span>' + esc(o.p.name) + '</span><em>' + shortDate(o.a.from) + ' – ' + shortDate(o.a.to) + '</em></button>';
+        var cont = o.a.from < r.from; // began in an earlier month, where both dates are: here only its end
+        return '<button class="vyl' + (o.hot ? ' hot' : '') + (cont ? ' cont' : '') + '" data-act="editPlan" data-arg="' + esc(o.a.id) + '" aria-label="' + esc(vacText(o)) + '"><i></i>' + bd(o.p) + '<span>' + esc(o.p.name) + '</span><em>' + (cont ? 'до ' : shortDate(o.a.from) + ' – ') + shortDate(o.a.to) + '</em></button>';
       }).join('') + '</div>';
     }).join('') + (none.length ? '<div class="vym"><h3>Без відпустки<span>' + none.length + '</span></h3><div class="vyc">' + none.map(function (x) { return name(x, 'btn'); }).join('') + '</div></div>' : '');
   } else {
