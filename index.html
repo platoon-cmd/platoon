@@ -703,6 +703,8 @@ html{scrollbar-gutter:stable}
 @keyframes spn{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.spn{animation:skP 1s ease-in-out infinite alternate}}
 @media (max-width:760px){.hr .btn[data-act="export"]{padding:0;gap:0;margin-right:-12px}.ki svg,.kp.sm .ki svg{width:18px;height:18px}.wnv .btn.sq{width:44px}}
+/* phone: the people away, a row per type under «Відсутні» */
+.tr.ab{min-height:0;border-top:0;padding-top:0;padding-left:36px}.tr.ab b,.tr.ab .n{font-size:13px;color:rgba(var(--tx),.72)}
 /* light theme: no glow on white, softer shadows */
 .lt :is(.pri,.seg button.on,.wd.t,.mb i){box-shadow:none}.lt .kn.up{text-shadow:none}.lt .ki svg{filter:none}
 .lt .dlg{box-shadow:0 24px 80px rgba(0,0,0,.25)}.lt .ov.side .dlg{box-shadow:-16px 0 40px rgba(0,0,0,.1)}
@@ -1569,11 +1571,16 @@ function vSched(c) {
     if (rec.length) rows += '<div class="tr"><b>' + REC + '</b><span class="chips">' + rec.map(function (id) { return chip(c.pb[id], REC, 'відновлення'); }).join('') + '</span><span class="n">' + rec.length + '</span>' + add(REC, REC) + '</div>';
     else if (!q && !recAll.length) free.push({ id: REC, name: REC });
     var aw = absOn(d, c).filter(function (a) { return !(a.t === REC && a.from === d && a.to === d) && has(c.pb[a.personId].name, q) && mine(a.personId); }).sort(bySort);
-    var off = S.absOff && !q, abs = !(aw.length || !q) ? '' : '<div class="' + (aw.length ? 'tr' : 'tr e') + '"><b><button class="wahb" data-act="absFold" data-arg="' + d + '" aria-expanded="' + !off + '">' + I_NEXT + 'Відсутні</button></b>' + (off ? '<span class="chips"></span>' : '<span class="chips">' + aw.map(function (a) {
-      var p = c.pb[a.personId], tl = a.t.toLowerCase();
-      return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
-        '<span class="until">' + esc(tl) + (a.to && a.t !== REC ? ' до ' + shortDate(a.to) : '') + '</span></button><button class="cxb" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '">×</button></span>';
-    }).join('') + '</span>') + '<span class="' + (aw.length ? 'n' : 'n z') + '">' + aw.length + '</span><button class="btn sq" aria-label="' + esc('Додати відсутність, ' + lg(d)) + '" data-act="addMenu" data-arg="' + d + '">' + I_PLUS + '</button></div>';
+    // «Відсутні» with its number, and when open a row per type that has people that day, like the week table's
+    var off = S.absOff && !q, abs = !(aw.length || !q) ? '' : '<div class="tr e"><b><button class="wahb" data-act="absFold" data-arg="' + d + '" aria-expanded="' + !off + '">' + I_NEXT + 'Відсутні</button></b><span class="chips"></span><span class="' + (aw.length ? 'n' : 'n z') + '">' + aw.length + '</span><button class="btn sq" aria-label="' + esc('Додати відсутність, ' + lg(d)) + '" data-act="addMenu" data-arg="' + d + '">' + I_PLUS + '</button></div>' +
+      (off ? [] : TYPES).map(function (TT) {
+        var rs = aw.filter(function (a) { return a.t === TT; }), tl = TT.toLowerCase();
+        return !rs.length ? '' : '<div class="tr ab"><b>' + TT + '</b><span class="chips">' + rs.map(function (a) {
+          var p = c.pb[a.personId];
+          return '<span class="chip pc k' + esc(p.p) + '"><button class="cb" aria-label="' + esc('Змінити запис: ' + p.name + ', ' + tl + ' ' + absRange(a)) + '" data-act="editAbs" data-arg="' + esc(a.id) + '">' + bd(p) + esc(p.name) +
+            (a.to && TT !== REC ? '<span class="until">до ' + shortDate(a.to) + '</span>' : '') + '</button><button class="cxb" aria-label="' + esc('Прибрати з ' + lg(d) + ': ' + p.name + ', ' + tl) + '" data-act="delAbsDay" data-arg="' + esc(a.id + '|' + d) + '">×</button></span>';
+        }).join('') + '</span><span class="n">' + rs.length + '</span></div>';
+      }).join('');
     var freeRow = free.length ? '<div class="frl"><span>Вільні:</span>' + free.map(function (l) { return '<button class="frb" data-act="cell" data-arg="' + esc(l.id + '|' + d) + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc('Додати людей: ' + l.name + ', ' + lg(d)) + '">' + esc(l.name) + '</button>'; }).join('') + '</div>' : '';
     return '<section class="dsec' + (d === D ? ' on' : '') + (d === t ? ' t' : '') + '" id="ds-' + d + '" aria-label="' + esc(wdOf(d) + ', ' + lg(d)) + '">' +
       (ok ? '' : '<p class="none dnone" role="status">Завантаження…</p>') +
