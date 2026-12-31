@@ -1919,17 +1919,19 @@ function sheetSum(SH) {
     SH.to && SH.to >= SH.from ? lg(SH.from) + ' – ' + lg(SH.to) + ' · ' + dn(Math.round((new Date(SH.to) - new Date(SH.from)) / 864e5) + 1) + '. В наявності знову з ' + lg(addDays(SH.to, 1)) + '.' : '';
 }
 // Date inputs are never rebuilt while typing (a rebuild drops the active date segment): patch only dependent text.
+// Even writing the same min again makes the browser drop a half-typed year («2» of 2027), so it is written only when it changes.
+function setMin(el, v) { if (el && el.setAttribute && el.getAttribute('min') !== v) el.setAttribute('min', v); }
 function patchSheet() {
-  var g = function (id) { return document.getElementById(id); }, to = g('ab-to');
+  var g = function (id) { return document.getElementById(id); };
   S.sheet.err.dates = '';
   g('ab-err').textContent = '';
   if (S.sheet.plan) {
     g('ab-sum').textContent = planSum(S.sheet); g('ab-has').textContent = planHas(S.sheet);
-    planPers(S.sheet).forEach(function (p, i) { var el = g('ab-to' + (i || '')); if (el && el.setAttribute) el.setAttribute('min', p.from); });
+    planPers(S.sheet).forEach(function (p, i) { setMin(g('ab-to' + (i || '')), p.from); });
     return;
   }
   g('ab-sum').textContent = sheetSum(S.sheet);
-  if (to && to.setAttribute) to.setAttribute('min', S.sheet.from);
+  setMin(g('ab-to'), S.sheet.from);
 }
 // The dialog's people, one to pick; note: text after a name, by id; those with one are dimmed.
 function whoList(c, SH, note) {
